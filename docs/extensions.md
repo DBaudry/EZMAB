@@ -140,13 +140,26 @@ rule. `RevenueEstimator` offers greedy, UCB/LCB and KL-UCB/LCB estimates. This i
 composable component rather than a standalone policy that returns incomplete
 probabilities. `RevenueBanditPolicy` implements the pure bandit selection rule.
 LagrangeBwK and BanditQ use their own allocation updates; the log-barrier simplex
-solver is bracketed and checked through its optimality conditions. RevenueETC
+solver is bracketed and checked through its optimality conditions. `LagrangeBwK`
+defaults to the noncontextual covering instance of Slivkins et al.'s
+LagrangeCBwLC framework, with EXP3.P, Hedge, and a time resource. `eta` sets the
+Lagrangian radius; `delta` sets EXP3.P's confidence level (default `1/max(2,T)`).
+`variant="archived"` explicitly retains the old fairbandits equations, including
+their discrepancies. `BanditQ` retains the author's bandit-feedback equations
+with `V=sqrt(T)`. See the [paper comparison](revenue-paper-audit.md) for formulas,
+independent checks and finite-budget results. RevenueETC
 keeps separate phase counts and estimates. AnytimeRevenueETC handles zero
 constraints and zero-probability phases explicitly.
 
 `run_revenue` reports per-arm cumulative realized revenue, target shortfall,
 allocations, and a **signed feasible-oracle expected-reward gap**. Negative gaps
 are valid if a learner earns more by violating targets; inspect shortfalls too.
+It also reports cumulative expected revenue, its pathwise target shortfall,
+cumulative per-round revenue shortfalls, and cumulative per-round excess regret.
+Expected metrics use reference means only in evaluation. The paper's long-term
+metrics put the positive part **after** averaging over repetitions; this differs
+from averaging the pathwise `expected_revenue_shortfall`. The audit driver
+reports both, with explicit names.
 Finite-horizon experiments do not establish unconditional revenue guarantees.
 
 ## Extension points

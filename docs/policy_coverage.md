@@ -137,6 +137,7 @@ The audit parses every Python file and notebook code cell without importing arch
 - Nonstationary fixes include counting every restart-boundary pull, updating selection probabilities immediately, applying CUSUM only to the observed arm, and using the same window for counts and comparison blocks.
 - IDS fixes include a correct zero-information fallback, analytic mixture optimization, finite zero-gap KG guards, symmetric finite-model ties and stable predictive information. Optional commitment is explicit and disabled by default; sampled posterior vectors are refreshed for all arms rather than cached across decisions.
 - Linear Bayes-UCB starts with a finite quantile; LinUCB has no unlogged first reward. Revenue estimators define their confidence constant and handle zero constraints/phases; the log-barrier solver is bracketed.
+- The [revenue paper audit](revenue-paper-audit.md) corrects LagrangeBwK's dual update order, constraint scaling, missing time resource and payoff normalization. `variant="archived"` retains the historical adaptation and its frozen trace. BanditQ also passes independent checks against the author's MATLAB equations; its short-horizon shortfall remains.
 
 ## Excluded from the runtime package
 

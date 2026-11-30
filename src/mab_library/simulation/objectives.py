@@ -71,6 +71,15 @@ def run_nonstationary(environment, policy, horizon, *, seed=None):
 
 
 def run_revenue(environment, policy, horizon, *, seed=None):
+    """Record realized revenue and allocation-based paper metrics separately.
+
+    Expected metrics use the environment's reference means only for evaluation.
+    They remain random across runs because the allocations depend on history.
+    """
+    if hasattr(policy, "minimum_revenues") and not np.array_equal(
+        policy.minimum_revenues, environment.minimum_revenues
+    ):
+        raise ValueError("policy and environment minimum revenue targets differ")
     allocations = []
     actions, rewards = collect(
         environment,
@@ -89,10 +98,30 @@ def run_revenue(environment, policy, horizon, *, seed=None):
         - cumulative,
     )
     best = environment.oracle_allocation @ environment.means
+    expected_revenue = p * environment.means
+    cumulative_expected_revenue = np.cumsum(expected_revenue, axis=0)
+    targets = np.arange(1, len(actions) + 1)[:, None] * environment.minimum_revenues
+    required = np.divide(
+        environment.minimum_revenues,
+        environment.means,
+        out=np.zeros(environment.n_arms),
+        where=environment.means > 0,
+    )
+    gaps = environment.means.max() - environment.means
     metrics = {
         "allocations": p,
         "cumulative_revenue": cumulative,
         "revenue_shortfall": shortfall,
+        "cumulative_expected_revenue": cumulative_expected_revenue,
+        "expected_revenue_shortfall": np.maximum(
+            0, targets - cumulative_expected_revenue
+        ),
+        "cumulative_per_round_revenue_shortfall": np.cumsum(
+            np.maximum(0, environment.minimum_revenues - expected_revenue), axis=0
+        ),
+        "cumulative_per_round_excess_regret": np.cumsum(
+            np.maximum(0, p - required) @ gaps
+        ),
         "feasible_oracle_reward_gap": np.cumsum(best - p @ environment.means),
     }
     return ObjectiveResult(

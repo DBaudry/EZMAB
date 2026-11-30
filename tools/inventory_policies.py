@@ -290,6 +290,12 @@ def mapping(path, cls, method):
             kind = "component"
         if cls.name == "GeneralAlgo":
             kind = "abstract"
+        if cls.name == "LagrangeBwK":
+            parameters["variant"] = "archived"
+            notes.append(
+                "Historical adaptation retained explicitly; the default corrects the "
+                "dual update order, resource scaling, time resource and payoff range."
+            )
     if target is None:
         raise ValueError(f"Unmapped policy: {path}:{cls.name}.{name}")
     if name in ("kl_ucb", "kl_ucb_bs"):

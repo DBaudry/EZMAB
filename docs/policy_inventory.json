@@ -623,8 +623,12 @@
       "sha256": "129c74016d56bb08c035ff527c8520603ea1c216952ff34a29902d18d09f9500",
       "kind": "policy",
       "target": "LagrangeBwK",
-      "parameters": {},
-      "notes": []
+      "parameters": {
+        "variant": "archived"
+      },
+      "notes": [
+        "Historical adaptation retained explicitly; the default corrects the dual update order, resource scaling, time resource and payoff range."
+      ]
     },
     {
       "source": "Context/Revenue_guaranteeing_bandits/fairbandits/algo.py",

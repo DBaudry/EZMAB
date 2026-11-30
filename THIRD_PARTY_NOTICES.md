@@ -11,6 +11,13 @@ TBD**. Their original BSD 3-Clause notices are preserved verbatim in `LICENSES/`
 and included in distribution metadata. The latter placeholder is retained as it
 appears upstream; authorship metadata should be resolved before public release.
 
+The independent BanditQ regression reference in `tests/test_revenue_papers.py`
+adapts Abhishek Sinha's MATLAB equations from
+`abhishek-sinha-tifr/BanditQ_UAI24`, commit
+`54fc54f44782728663296940a4f748fc21aef695`. Its MIT notice is preserved in
+`LICENSES/BanditQ-MIT.txt`. The reference uses its own Newton solver; the runtime
+continues to use the maintained bracketed simplex solver.
+
 Other inspected snapshots and the external SGB checkout are identified by source
 path and function hash in the inventory. No blanket license is inferred from
 those sources. A project-wide license and final attribution review remain release

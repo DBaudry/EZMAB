@@ -6,20 +6,27 @@ repositories and the external SGB checkout. The public catalogue has 101 concret
 policy classes, with additional behavior expressed through explicit components
 and parameters. The original snapshots remain local and unchanged.
 
+The subsequent [revenue paper audit](revenue-paper-audit.md) compares BanditQ
+against the author's MATLAB equations and corrects the LagrangeBwK covering
+adaptation. Its [comparison results](validation/revenue-paper-audit.json) use the
+same 2,000-pull, 80-seed budget and preserve the original implementation as an
+explicit archived variant.
+
 ## Checks completed
 
 | Check | Result |
 | --- | --- |
-| Python 3.10, NumPy 1.26.3, source | 1,406 tests passed |
-| Python 3.10, NumPy 2.2.6, source | 1,406 tests passed |
-| Installed wheel, NumPy 1.26.3, outside checkout | 1,406 tests passed |
-| Installed wheel, NumPy 2.2.6, outside checkout | 1,406 tests passed |
+| Python 3.10, NumPy 1.26.3, source | 1,434 tests passed |
+| Python 3.10, NumPy 2.2.6, source | 1,434 tests passed |
+| Installed wheel, NumPy 1.26.3, outside checkout | 1,434 tests passed |
+| Installed wheel, NumPy 2.2.6, outside checkout | 1,434 tests passed |
 | Historical references | All 170 stationary traces retained; two allocation traces added |
+| Revenue paper references | 600 BanditQ updates against author equations; 800 covering-game updates against Slivkins' equations |
 | Public policies | Every one of the 101 concrete classes executes with a compatible reward/model configuration |
 | Source coverage audit | 357 mapped entry points; no unmapped methods, parse failures or additional notebook policy classes |
 | Small comparison drivers | Subsampling, stationary families, and all 45 extension configurations |
-| Wheel contents | All 77 Python modules present; upstream notices included; Context, tests and outputs excluded |
-| Source distribution | Complete fixtures/docs/recipes/tools; 1,405 passed, one archive-audit check skipped without Context |
+| Wheel contents | All 77 Python modules match source; upstream BSD/MIT notices included; Context, tests and outputs excluded |
+| Source distribution (initial migration) | Complete fixtures/docs/recipes/tools; 1,405 passed, one archive-audit check skipped without Context |
 | Local archive integrity | All 1,787 non-Git Context files match the initial SHA256 snapshot |
 
 Tests cover exact pull budgets, partial queues, one-arm cases, resets, independent
@@ -51,11 +58,14 @@ descriptive because its reward variance is infinite.
 The revenue run is a concrete release concern: BanditQ receives about **15.0**
 units on the first arm against a **100**-unit target, a mean shortfall of about
 **85.0** at this budget. Its signed reward gap is negative because it allocates
-more pulls to the more profitable arm. Two independent frozen allocation traces
-verify BanditQ and LagrangeBwK against the archived update equations. Passing
-those checks does not make the finite-horizon shortfall acceptable. Set and test
-a constraint-violation tolerance, and review the reward/constraint tradeoff before
-using revenue guarantees in an application.
+more pulls to the more profitable arm. Two historical frozen allocation traces
+verify BanditQ and the archived LagrangeBwK variant against the old equations.
+The subsequent independent author-code comparison finds no BanditQ update error;
+its shortfall remains. Correcting LagrangeBwK reduces expected first-arm
+shortfall from about **41.1 to 28.2** on a separate problem requiring 60% allocation
+to that arm. The corrections improve that case but do not eliminate its shortfall,
+and the comparison does not show uniform improvement on every metric. Set and
+test an application-specific constraint tolerance before deployment.
 
 These runs validate execution and evaluation. They do not establish that one
 method is uniformly better, reproduce every paper figure, or prove revenue

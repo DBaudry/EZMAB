@@ -14,7 +14,10 @@ DATA = json.loads(
 @pytest.mark.parametrize("case", DATA["cases"], ids=lambda case: case["policy"])
 def test_allocation_matches_archived_play_update_trace(case):
     cls = {"BanditQ": BanditQ, "LagrangeBwK": LagrangeBwK}[case["policy"]]
-    policy = cls(2, case["minimum_revenues"], horizon=case["horizon_parameter"])
+    parameters = {"variant": "archived"} if case["policy"] == "LagrangeBwK" else {}
+    policy = cls(
+        2, case["minimum_revenues"], horizon=case["horizon_parameter"], **parameters
+    )
     rng = np.random.default_rng(case["seed"])
     for step in case["steps"]:
         arm = policy.select(rng)
