@@ -1,6 +1,3 @@
-# Historical repositories stay local; the library is self-contained.
-/Context/
-
 # Local workspace settings and repository-cleanup reports.
 /.agents/
 /.codex/

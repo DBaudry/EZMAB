@@ -65,7 +65,7 @@ class RevenueEstimator:
 
 @dataclass(frozen=True)
 class MinimumRevenueAllocation:
-    """The archived Fair rule returns a sub-probability allocation.
+    """Minimum-revenue estimates define a sub-probability allocation.
 
     FairRevenuePolicy assigns its remaining mass with an exploitation rule.
     normalize=False attempts KL optimism before normalizing an excess request.

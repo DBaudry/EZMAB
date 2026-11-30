@@ -1,4 +1,4 @@
-"""Scalar reward laws used across the archived experiments.
+"""Scalar reward laws for bandit simulation.
 
 All sampling uses the caller's Generator. Parameters describe the actual law;
 reported moments include truncation, clipping and between-component variance.
@@ -167,7 +167,7 @@ class ClippedGaussian:
 
 
 class FiniteSupport:
-    """Categorical scalar rewards (the legacy ArmFinite/ArmMultinomial)."""
+    """Categorical scalar rewards on an explicit finite support."""
 
     def __init__(self, values, probabilities=None):
         values = np.asarray(values, dtype=float)
@@ -263,7 +263,7 @@ class GaussianParetoTail(Mixture):
     """Density-continuous splice of a Gaussian body and Type I Pareto tail.
 
     The body is conditional on X <= breakpoint, and the tail starts there.
-    Unlike the legacy contamination sampler this really replaces the tail.
+    The conditional body and replacement tail have a continuous density.
     """
 
     def __init__(self, loc=0.0, scale=1.0, breakpoint=2.0, shape=3.0):
@@ -289,7 +289,7 @@ class GaussianExponentialTail(Mixture):
 
 
 def clipped_gaussian_mixture(means, stds, weights=None, *, lower=0.0, upper=1.0):
-    """Legacy ArmBimodTG, generalized to any number of components."""
+    """Mixture of clipped Gaussian reward laws."""
     means, stds = tuple(means), tuple(stds)
     if len(means) != len(stds):
         raise ValueError("means and stds must have the same length")
@@ -297,7 +297,7 @@ def clipped_gaussian_mixture(means, stds, weights=None, *, lower=0.0, upper=1.0)
 
 
 def conditioned_gaussian_mixture(means, stds, weights=None, *, lower=0.0, upper=1.0):
-    """Condition a Gaussian mixture on an interval (legacy ArmCBTG).
+    """Condition a Gaussian mixture on an interval.
 
     Conditioning changes component weights as well as each component's law.
     """

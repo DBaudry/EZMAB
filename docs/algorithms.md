@@ -79,20 +79,20 @@ variances. Gaussian TS accepts scalar or per-arm observation variances directly.
 `EmpiricalKLUCB` instead inverts an empirical oracle on the observations.
 `CachedEmpiricalKLUCB(n_arms,horizon=...)` uses a fixed horizon budget and
 recomputes only arms whose observations have changed, exactly matching full
-recomputation with that fixed budget. It replaces the broken historical proxy.
+recomputation with that fixed budget.
 
 `MOSS(horizon=T)` uses `max(0,log(T/(K*n)))` in its confidence bound. Without a
 horizon, it uses the current pull count for an anytime variant. Its default
 Gaussian confidence has radius `sqrt(2*budget/n)`; use `exploration=sqrt(2)` to
-recover the historical radius `sqrt(4*budget/n)` with rho=1. `RobustUCB` is the
-historical light-tail index `mean+sqrt(f(t)*log(t)/n)`, default f=log.
+select radius `sqrt(4*budget/n)` with rho=1. `RobustUCB` is the
+light-tail index `mean+sqrt(f(t)*log(t)/n)`, default f=log.
 `UCBTuned` implements the bounded UCB1-Tuned empirical variance index.
 `BayesUCB` maximizes a posterior quantile, default probability `1-1/(t+1)`;
 the posterior component must provide `quantile(stats, probability)`.
 
 `IMED` minimizes `n*divergence + log(n)`. `MED` draws an arm with probabilities
 proportional to `exp(-n*divergence)`, evaluated with stable log weights.
-`count_correction=True` applies the historical MED_exp factor `1/(1+1/n)`.
+`count_correction=True` applies an additional factor `1/(1+1/n)`.
 Both accept `initial_pulls`, default 1 per arm.
 
 Mean divergences accept `(observed_mean, best_empirical_mean)`. Empirical
@@ -106,12 +106,12 @@ uncentered power-moment bound on the whole real line using a convex dual.
 It requires `pip install 'ezmab[optimization]'` (CVXPY and a compatible
 solver, default CLARABEL). Solver failures are surfaced.
 
-`PowerMoment(centered=True)` uses the historical h-MED **target-centered
+`PowerMoment(centered=True)` uses the h-MED **target-centered
 comparison**: shift observations by the target, then constrain the absolute
 moment about zero. This is a distinct oracle from optimization over every law
 whose moment about its own unknown mean is bounded. `HMED` uses this comparison
 by default. Empirical violations of the configured moment model return zero
-divergence to encourage exploration, as in the source algorithm. Expensive
+divergence to encourage exploration. Expensive
 moment optimization is kept out of the standard comparison configuration.
 
 ## Thompson sampling
@@ -153,7 +153,7 @@ anchor. The anchor has unit concentration by default; `prior_weight` changes
 it explicitly. NPTS starts directly from the anchor-only laws, without forced
 observations. `NPTSStar` uses the candidate rule after every arm has been
 observed, and the ordinary NPTS rule beforehand. Reference means use actual
-observations, correcting the historical pseudo-count shrinkage.
+observations; anchors do not change their counts or normalization.
 
 A Dirichlet law whose support values are all identical returns that value
 exactly, after drawing its weights. This preserves random-stream consumption
@@ -196,7 +196,7 @@ default sigma=1 and independent normal weights. Custom weights take `(rng,size)`
 
 SDA leader ties use maximum count, then reward sum, then retention of the
 previous eligible leader, then a random tie break. RB/LB/IB/LDS compare only
-strictly lower-count challengers. `RBSDA` retains the legacy exclusive upper
+strictly lower-count challengers. `RBSDA` defaults to an exclusive upper
 bound on block starts; `include_last_block=True` includes the final block.
 `LBSDA` uses the latest block. `WRSDA` uses BESA duels without replacement,
 including equal-count arms. `IBSDA` marks previously used indices until the
@@ -206,9 +206,8 @@ one-dimensional Sobol fraction each round, starting at sequence index 1.
 `SSMC` compares all contiguous leader blocks when the leader changes and the
 latest block while it persists. `SSMCStar` uses disjoint blocks on leader
 changes. Both allow equal-count comparisons. SSMC defaults to sqrt(log(round))
-forced exploration; the other subsampling variants default to none. The source
-SSMC* reset its block cache inside every round; the migrated behavior does not
-pretend that cache eliminated comparisons.
+forced exploration; the other subsampling variants default to none. Block caches
+are updated when the leader changes or new leader data become available.
 
 `BESA` uses a shuffled elimination tournament. Each duel subsamples the arm with
 more observations without replacement to match the smaller history. Ties are

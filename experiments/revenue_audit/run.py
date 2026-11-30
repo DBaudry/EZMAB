@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare archived and corrected revenue policies at a modest fixed budget."""
+"""Compare revenue-policy update variants at a modest fixed budget."""
 
 import argparse
 import json

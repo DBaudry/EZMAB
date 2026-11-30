@@ -90,8 +90,8 @@ class _RoundComparison(_SDA):
 class SSMC(_RoundComparison):
     """Subsample-mean comparison; on leader changes scan all contiguous blocks.
 
-    While the leader persists, compare only the latest block, as in the archived
-    optimized implementation. Unlike SDA, SSMC also compares equal-count arms.
+    While the leader persists, compare only the latest block.
+    Unlike SDA, SSMC also compares equal-count arms.
     """
 
     compare_equal_counts = True
@@ -187,7 +187,7 @@ class LDSSDA(_RoundComparison):
     def __init__(self, n_arms, **kwargs):
         super().__init__(n_arms, **kwargs)
         self._sobol = qmc.Sobol(d=1, scramble=False)
-        self._sobol.fast_forward(1)  # historical sequence starts at index 1
+        self._sobol.fast_forward(1)  # start the sequence at index 1
 
     def _prepare(self, leader):
         # random(1) warns for non-power-of-two totals; the sequence is intentional.

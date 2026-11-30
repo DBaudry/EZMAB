@@ -9,10 +9,10 @@ from ezmab.policies.base import Policy, _random_argmax
 def pareto_ucb_scores(
     histories, horizon, b=100, D=1e-4, E=1e-4, delta=0.1, tail_fraction=None
 ):
-    """Historical second-order Pareto index; logs prevent overflow.
+    """Second-order Pareto index; logs prevent overflow.
 
-    Samples below 1 are clipped for tail estimation, as in the source.
-    The source's zero-tail-size bug is corrected with at least one order statistic.
+    Samples below 1 are clipped for tail estimation.
+    Tail estimation uses at least one order statistic.
     """
     r = horizon ** (-1 / (2 * b + 1)) if tail_fraction is None else tail_fraction
     scores = []

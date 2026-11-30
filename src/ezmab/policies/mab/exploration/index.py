@@ -1,4 +1,4 @@
-"""Adapters for user-supplied historical index functions."""
+"""Adapters for user-supplied index functions."""
 
 import numpy as np
 from ezmab._validation import integer

@@ -32,7 +32,7 @@ class CVaRNPTS(_CVaRPolicy):
 
 
 class CVaRBootstrap(_CVaRPolicy):
-    """Legacy CVAR_NPTSb: bootstrap CVaR mixed with a Beta(1,n) upper bonus."""
+    """Bootstrap CVaR mixed with a Beta(1,n) upper bonus."""
 
     def select(self, rng):
         arm = self._unpulled_arm()

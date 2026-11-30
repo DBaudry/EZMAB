@@ -30,14 +30,14 @@ def test_catalog_covers_every_public_concrete_policy_once():
 
 
 @pytest.mark.parametrize("entry", DATA["policies"], ids=lambda p: p["name"])
-def test_documented_setting_family_and_legacy_imports(entry):
+def test_documented_setting_family_and_compatibility_imports(entry):
     name = entry["name"]
     cls = getattr(policies, name)
     assert cls.__module__ == entry["module"]
     setting = "ezmab.policies." + entry["setting"]
     family = setting + "." + entry["family"]
     assert entry["module"].rsplit(".", 1)[0] == family
-    for module_name in [setting, family, entry["module"], entry["legacy_module"]]:
+    for module_name in [setting, family, entry["module"], entry["compatibility_module"]]:
         assert getattr(importlib.import_module(module_name), name) is cls
     assert getattr(ezmab, name) is cls
 
@@ -83,10 +83,11 @@ def test_generated_policy_readmes_and_bibliography_are_current():
         assert f"\n## {entry['name']}\n" in readme.read_text(encoding="utf-8")
 
 
-def test_catalog_local_links_resolve():
-    # Guard the extra directory depth of the per-setting READMEs and source links.
-    paths = [ROOT / "docs/policies/README.md", ROOT / "docs/references.md"]
-    paths.extend((ROOT / "docs/policies").glob("*/README.md"))
+def test_repository_documentation_links_resolve():
+    # Local documentation links must resolve in a packaged source tree.
+    paths = [ROOT / "README.md", ROOT / "THIRD_PARTY_NOTICES.md"]
+    paths.extend((ROOT / "docs").rglob("*.md"))
+    paths.extend((ROOT / "experiments").rglob("README.md"))
     for path in paths:
         for target in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
             if target.startswith(("http://", "https://", "#")):

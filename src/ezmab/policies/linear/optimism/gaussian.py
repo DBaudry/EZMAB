@@ -23,7 +23,7 @@ class LinearUCB(_LinearPolicy):
 class LinearBayesUCB(_LinearPolicy):
     def select(self, rng):
         mean, std = self.predictions()
-        # t=1 at the first recorded pull, avoiding the archived ppf(0) bug.
+        # t=1 at the first recorded pull keeps the quantile finite.
         t = self.stats.n_observations + 1
         return _random_argmax(mean + norm.ppf(t / (t + 1)) * std, rng)
 

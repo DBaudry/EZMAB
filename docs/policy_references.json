@@ -768,7 +768,6 @@
       "setting": "mab",
       "family": "optimism",
       "module": "ezmab.policies.mab.optimism.ucb",
-      "legacy_module": "ezmab.policies.confidence.ucb",
       "relationship": "algorithm",
       "description": "Empirical mean plus a configurable upper confidence bound.",
       "notes": "Default known Gaussian observation variance is one. The default index also has the UCB1 form for [0,1] rewards; exploration constants are configurable.",
@@ -780,16 +779,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "UCB1"
-      ]
+      "compatibility_module": "ezmab.policies.confidence.ucb"
     },
     {
       "name": "UCBTuned",
       "setting": "mab",
       "family": "optimism",
       "module": "ezmab.policies.mab.optimism.ucb",
-      "legacy_module": "ezmab.policies.confidence.ucb",
       "relationship": "algorithm",
       "description": "UCB1-Tuned, using bounded empirical variance.",
       "notes": "Assumes known support [0,1] by default; this is UCB1-Tuned, not the distinct UCB-V algorithm.",
@@ -801,16 +797,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "UCB_Tuned"
-      ]
+      "compatibility_module": "ezmab.policies.confidence.ucb"
     },
     {
       "name": "KLUCB",
       "setting": "mab",
       "family": "optimism",
       "module": "ezmab.policies.mab.optimism.ucb",
-      "legacy_module": "ezmab.policies.confidence.ucb",
       "relationship": "algorithm",
       "description": "Optimistic inversion of a supplied mean KL divergence.",
       "notes": "Gaussian variance one is the default. Bernoulli, Exponential and Poisson KL are explicit choices; their assumptions are independent of the reward generator.",
@@ -832,18 +825,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "klUCB",
-        "kl_ucb",
-        "kl_ucb_bs"
-      ]
+      "compatibility_module": "ezmab.policies.confidence.ucb"
     },
     {
       "name": "EmpiricalKLUCB",
       "setting": "mab",
       "family": "optimism",
       "module": "ezmab.policies.mab.optimism.ucb",
-      "legacy_module": "ezmab.policies.confidence.ucb",
       "relationship": "algorithm",
       "description": "KL-UCB with an empirical distribution and a bounded K-inf oracle.",
       "notes": "Default support [0,1]. Changing support or moment constraints changes the model class.",
@@ -860,17 +848,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "KL_UCB",
-        "empirical_KL_UCB"
-      ]
+      "compatibility_module": "ezmab.policies.confidence.ucb"
     },
     {
       "name": "CachedEmpiricalKLUCB",
       "setting": "mab",
       "family": "optimism",
       "module": "ezmab.policies.mab.optimism.ucb",
-      "legacy_module": "ezmab.policies.confidence.ucb",
       "relationship": "implementation_variant",
       "description": "Empirical KL-UCB with a fixed-horizon budget and exact reuse of unchanged arm indices.",
       "notes": "The cache is an implementation optimization of this repository, not a separately attributed published algorithm. A fixed budget is essential to its exact cache reuse.",
@@ -887,16 +871,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "KL_UCB_proxy"
-      ]
+      "compatibility_module": "ezmab.policies.confidence.ucb"
     },
     {
       "name": "MOSS",
       "setting": "mab",
       "family": "optimism",
       "module": "ezmab.policies.mab.optimism.ucb",
-      "legacy_module": "ezmab.policies.confidence.ucb",
       "relationship": "algorithm",
       "description": "Minimax Optimal Strategy in the Stochastic case.",
       "notes": "The horizon-based budget is max(0,log(T/(K*n))). The current-time substitute used when horizon is omitted is an explicit anytime adaptation; confidence scales remain configurable.",
@@ -908,16 +889,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "MOSS"
-      ]
+      "compatibility_module": "ezmab.policies.confidence.ucb"
     },
     {
       "name": "RobustUCB",
       "setting": "mab",
       "family": "optimism",
       "module": "ezmab.policies.mab.optimism.ucb",
-      "legacy_module": "ezmab.policies.confidence.ucb",
       "relationship": "algorithm",
       "description": "Distribution-oblivious light-tail UCB with a slowly growing exploration multiplier.",
       "notes": "This name refers to the light-tail rule in Ashutosh et al., not to a truncated-mean or median-of-means robust UCB. Default f(t)=log(t).",
@@ -929,16 +907,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "R_UCB_LT"
-      ]
+      "compatibility_module": "ezmab.policies.confidence.ucb"
     },
     {
       "name": "BayesUCB",
       "setting": "mab",
       "family": "optimism",
       "module": "ezmab.policies.mab.optimism.bayes",
-      "legacy_module": "ezmab.policies.confidence.bayes",
       "relationship": "algorithm",
       "description": "Select the largest posterior quantile.",
       "notes": "The maintained quantile schedule is configurable and need not equal the paper’s asymptotic tuning. Gaussian variance one and a flat improper mean prior are the ordinary MAB defaults.",
@@ -950,16 +925,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "BayesUCB"
-      ]
+      "compatibility_module": "ezmab.policies.confidence.bayes"
     },
     {
       "name": "IMED",
       "setting": "mab",
       "family": "divergence",
       "module": "ezmab.policies.mab.divergence.imed",
-      "legacy_module": "ezmab.policies.divergence.imed",
       "relationship": "algorithm",
       "description": "Minimize the count-weighted divergence to the empirical best mean plus log(count).",
       "notes": "IMED uses a supplied mean divergence, Gaussian variance one by default. EmpiricalIMED uses a distribution-level K-inf, bounded in [0,1] by default. Model-specific guarantees require the matching oracle.",
@@ -971,16 +943,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "IMED"
-      ]
+      "compatibility_module": "ezmab.policies.divergence.imed"
     },
     {
       "name": "EmpiricalIMED",
       "setting": "mab",
       "family": "divergence",
       "module": "ezmab.policies.mab.divergence.imed",
-      "legacy_module": "ezmab.policies.divergence.imed",
       "relationship": "algorithm",
       "description": "Minimize the count-weighted divergence to the empirical best mean plus log(count).",
       "notes": "IMED uses a supplied mean divergence, Gaussian variance one by default. EmpiricalIMED uses a distribution-level K-inf, bounded in [0,1] by default. Model-specific guarantees require the matching oracle.",
@@ -992,19 +961,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "empirical_IMED"
-      ]
+      "compatibility_module": "ezmab.policies.divergence.imed"
     },
     {
       "name": "MED",
       "setting": "mab",
       "family": "divergence",
       "module": "ezmab.policies.mab.divergence.imed",
-      "legacy_module": "ezmab.policies.divergence.imed",
       "relationship": "algorithm",
       "description": "Randomized minimum empirical divergence: sampling weights proportional to exp(-count*divergence).",
-      "notes": "MED defaults to known unit-variance Gaussian KL; EmpiricalMED defaults to bounded [0,1] K-inf. count_correction and cache_tolerance are explicit historical variants; caching with a positive tolerance is approximate.",
+      "notes": "Defaults to known unit-variance Gaussian KL. count_correction applies a factor 1/(1+1/n); cache_tolerance is explicit, and positive tolerances give approximate caching.",
       "references": [
         {
           "key": "med2011",
@@ -1018,20 +984,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "MED",
-        "MED_exp"
-      ]
+      "compatibility_module": "ezmab.policies.divergence.imed"
     },
     {
       "name": "EmpiricalMED",
       "setting": "mab",
       "family": "divergence",
       "module": "ezmab.policies.mab.divergence.imed",
-      "legacy_module": "ezmab.policies.divergence.imed",
       "relationship": "algorithm",
       "description": "Randomized minimum empirical divergence: sampling weights proportional to exp(-count*divergence).",
-      "notes": "MED defaults to known unit-variance Gaussian KL; EmpiricalMED defaults to bounded [0,1] K-inf. count_correction and cache_tolerance are explicit historical variants; caching with a positive tolerance is approximate.",
+      "notes": "Defaults to bounded [0,1] K-inf. count_correction applies a factor 1/(1+1/n); cache_tolerance is explicit, and positive tolerances give approximate caching.",
       "references": [
         {
           "key": "med2011",
@@ -1045,20 +1007,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Generic_MED",
-        "MED"
-      ]
+      "compatibility_module": "ezmab.policies.divergence.imed"
     },
     {
       "name": "HMED",
       "setting": "mab",
       "family": "divergence",
       "module": "ezmab.policies.mab.divergence.imed",
-      "legacy_module": "ezmab.policies.divergence.imed",
       "relationship": "adaptation",
       "description": "Empirical MED with a supplied moment-constrained divergence.",
-      "notes": "The default target-centered comparison oracle is the historical centered variant. It does not optimize over every law with a moment about its own unknown mean; the precise constraint is documented in docs/algorithms.md.",
+      "notes": "The default target-centered comparison does not optimize over every law with a moment about its own unknown mean. The precise constraint is documented in docs/algorithms.md.",
       "references": [
         {
           "key": "recipe2023",
@@ -1067,16 +1025,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "h_MED"
-      ]
+      "compatibility_module": "ezmab.policies.divergence.imed"
     },
     {
       "name": "ThompsonSampling",
       "setting": "mab",
       "family": "sampling.thompson",
       "module": "ezmab.policies.mab.sampling.thompson.thompson",
-      "legacy_module": "ezmab.policies.sampling.thompson.thompson",
       "relationship": "algorithm",
       "description": "Posterior probability matching through independent draws of arm means.",
       "notes": "The posterior component determines the model and prior. Default: known Gaussian variance one, improper flat mean prior and one initial pull per arm. See the named presets below for prior-specific references.",
@@ -1110,21 +1065,20 @@
       "variants": [
         {
           "name": "star=True (TS*)",
-          "relationship": "historical variant",
+          "relationship": "implementation variant",
           "references": [
             "recipe2023"
           ],
           "notes": "Candidate-set selection around the empirical leader; this is distinct from ordinary posterior argmax."
         }
       ],
-      "historical_names": []
+      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
     },
     {
       "name": "BernoulliThompsonSampling",
       "setting": "mab",
       "family": "sampling.thompson",
       "module": "ezmab.policies.mab.sampling.thompson.thompson",
-      "legacy_module": "ezmab.policies.sampling.thompson.thompson",
       "relationship": "algorithm",
       "description": "Beta–Bernoulli Thompson sampling.",
       "notes": "Default Beta(1,1) prior. These analyses concern Bernoulli TS; they should not be transferred unchanged to arbitrary reward models or to every custom Beta prior.",
@@ -1151,17 +1105,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "TS",
-        "TS_star"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
     },
     {
       "name": "GaussianThompsonSampling",
       "setting": "mab",
       "family": "sampling.thompson",
       "module": "ezmab.policies.mab.sampling.thompson.thompson",
-      "legacy_module": "ezmab.policies.sampling.thompson.thompson",
       "relationship": "algorithm",
       "description": "Gaussian mean posterior sampling with known observation variance.",
       "notes": "Default variance one and improper flat mean prior. Agrawal–Goyal’s Gaussian sampler is a related prior/regularization choice, not a statement that all constructor defaults reproduce their sampler. Unknown-variance Gaussian TS is not implemented; see Honda–Takemura (2014) in related work.",
@@ -1183,17 +1133,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "TS",
-        "TS_star"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
     },
     {
       "name": "ExponentialThompsonSampling",
       "setting": "mab",
       "family": "sampling.thompson",
       "module": "ezmab.policies.mab.sampling.thompson.thompson",
-      "legacy_module": "ezmab.policies.sampling.thompson.thompson",
       "relationship": "algorithm",
       "description": "Gamma posterior on an exponential rate, inverted to draw a mean.",
       "notes": "Default improper 1/rate prior (shape=rate=0), matching the exponential Jeffreys prior. Requires positive rewards and initial observations.",
@@ -1210,16 +1156,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "TS"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
     },
     {
       "name": "PoissonThompsonSampling",
       "setting": "mab",
       "family": "sampling.thompson",
       "module": "ezmab.policies.mab.sampling.thompson.thompson",
-      "legacy_module": "ezmab.policies.sampling.thompson.thompson",
       "relationship": "algorithm",
       "description": "Gamma–Poisson conjugate sampling of the arm mean.",
       "notes": "Default Gamma(shape=1,rate=1) is proper and is not the Poisson Jeffreys prior (shape=1/2,rate=0). The cited Jeffreys-prior optimality result does not automatically cover this default.",
@@ -1236,14 +1179,13 @@
         }
       ],
       "variants": [],
-      "historical_names": []
+      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
     },
     {
       "name": "FiniteThompsonSampling",
       "setting": "mab",
       "family": "sampling.thompson",
       "module": "ezmab.policies.mab.sampling.thompson.thompson",
-      "legacy_module": "ezmab.policies.sampling.thompson.thompson",
       "relationship": "adaptation",
       "description": "Dirichlet posterior sampling on a known finite support.",
       "notes": "The implementation accepts arbitrary explicit finite support. The original paper gives multinomial/grid constructions; assumptions and support must be supplied rather than inferred.",
@@ -1255,14 +1197,13 @@
         }
       ],
       "variants": [],
-      "historical_names": []
+      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
     },
     {
       "name": "BinarizedThompsonSampling",
       "setting": "mab",
       "family": "sampling.thompson",
       "module": "ezmab.policies.mab.sampling.thompson.thompson",
-      "legacy_module": "ezmab.policies.sampling.thompson.thompson",
       "relationship": "adaptation",
       "description": "Beta–Bernoulli sampling after a support transformation.",
       "notes": "Binarized TS uses a Bernoulli coin with the normalized reward as success probability. Rademacher TS uses the exact {-1,1} transform. Raw observations remain in the public logs.",
@@ -1274,17 +1215,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "TS",
-        "TS_binarized"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
     },
     {
       "name": "RademacherThompsonSampling",
       "setting": "mab",
       "family": "sampling.thompson",
       "module": "ezmab.policies.mab.sampling.thompson.thompson",
-      "legacy_module": "ezmab.policies.sampling.thompson.thompson",
       "relationship": "adaptation",
       "description": "Beta–Bernoulli sampling after a support transformation.",
       "notes": "Binarized TS uses a Bernoulli coin with the normalized reward as success probability. Rademacher TS uses the exact {-1,1} transform. Raw observations remain in the public logs.",
@@ -1296,16 +1233,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "TS"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
     },
     {
       "name": "BinarizedPolicy",
       "setting": "mab",
       "family": "sampling.thompson",
       "module": "ezmab.policies.mab.sampling.thompson.thompson",
-      "legacy_module": "ezmab.policies.sampling.thompson.thompson",
       "relationship": "framework",
       "description": "Reusable bounded-to-Bernoulli adapter around an explicitly supplied policy.",
       "notes": "This is an implementation adapter, not an independently published bandit algorithm.",
@@ -1317,18 +1251,15 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Index_Policy_Binarized"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
     },
     {
       "name": "BinarizedIMED",
       "setting": "mab",
       "family": "divergence",
       "module": "ezmab.policies.mab.divergence.binarized",
-      "legacy_module": "ezmab.policies.divergence.binarized",
       "relationship": "adaptation",
-      "description": "Historical IMED preset applied to stochastically binarized rewards.",
+      "description": "IMED applied to stochastically binarized rewards.",
       "notes": "This composition is not the empirical-distribution IMED policy of Honda–Takemura; the binarization deliberately discards reward-distribution information.",
       "references": [
         {
@@ -1343,16 +1274,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "IMED"
-      ]
+      "compatibility_module": "ezmab.policies.divergence.binarized"
     },
     {
       "name": "NPTS",
       "setting": "mab",
       "family": "sampling.dirichlet",
       "module": "ezmab.policies.mab.sampling.dirichlet.npts",
-      "legacy_module": "ezmab.policies.sampling.dirichlet.npts",
       "relationship": "algorithm",
       "description": "Dirichlet reweighting of observed rewards and an optimistic upper anchor.",
       "notes": "Known support [0,1], anchor 1 and anchor concentration one by default. Prior weights are separate from real observation counts.",
@@ -1364,20 +1292,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "NPTS",
-        "non_parametric_TS"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
     },
     {
       "name": "NPTSStar",
       "setting": "mab",
       "family": "sampling.dirichlet",
       "module": "ezmab.policies.mab.sampling.dirichlet.npts",
-      "legacy_module": "ezmab.policies.sampling.dirichlet.npts",
       "relationship": "implementation_variant",
-      "description": "Historical candidate-set variant of NPTS.",
-      "notes": "Retained as NPTS_star from the archive. Its star selection rule is explicit; it is not presented as an additional independently verified publication.",
+      "description": "Candidate-set variant of NPTS.",
+      "notes": "Uses an explicit star selection rule. No separate published-paper identity is assigned to this variant.",
       "references": [
         {
           "key": "riou2020",
@@ -1391,16 +1315,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "NPTS_star"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
     },
     {
       "name": "DirichletDueling",
       "setting": "mab",
       "family": "sampling.dirichlet",
       "module": "ezmab.policies.mab.sampling.dirichlet.npts",
-      "legacy_module": "ezmab.policies.sampling.dirichlet.npts",
       "relationship": "algorithm",
       "description": "Leader/challenger duels using Dirichlet-weighted reward histories and an adaptive anchor.",
       "notes": "BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.",
@@ -1412,14 +1333,13 @@
         }
       ],
       "variants": [],
-      "historical_names": []
+      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
     },
     {
       "name": "BDS",
       "setting": "mab",
       "family": "sampling.dirichlet",
       "module": "ezmab.policies.mab.sampling.dirichlet.npts",
-      "legacy_module": "ezmab.policies.sampling.dirichlet.npts",
       "relationship": "algorithm",
       "description": "Leader/challenger duels using Dirichlet-weighted reward histories and an adaptive anchor.",
       "notes": "BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.",
@@ -1431,16 +1351,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "BDS"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
     },
     {
       "name": "QDS",
       "setting": "mab",
       "family": "sampling.dirichlet",
       "module": "ezmab.policies.mab.sampling.dirichlet.npts",
-      "legacy_module": "ezmab.policies.sampling.dirichlet.npts",
       "relationship": "algorithm",
       "description": "Leader/challenger duels using Dirichlet-weighted reward histories and an adaptive anchor.",
       "notes": "BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.",
@@ -1452,16 +1369,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "QDS"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
     },
     {
       "name": "RDS",
       "setting": "mab",
       "family": "sampling.dirichlet",
       "module": "ezmab.policies.mab.sampling.dirichlet.npts",
-      "legacy_module": "ezmab.policies.sampling.dirichlet.npts",
       "relationship": "algorithm",
       "description": "Leader/challenger duels using Dirichlet-weighted reward histories and an adaptive anchor.",
       "notes": "BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.",
@@ -1473,18 +1387,15 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "RDS"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
     },
     {
       "name": "GeneralizedNPTS",
       "setting": "mab",
       "family": "sampling.dirichlet",
       "module": "ezmab.policies.mab.sampling.dirichlet.npts",
-      "legacy_module": "ezmab.policies.sampling.dirichlet.npts",
       "relationship": "prototype",
-      "description": "Historical configurable Dirichlet-dueling prototype with several anchor rules.",
+      "description": "Configurable Dirichlet-dueling prototype with several anchor rules.",
       "notes": "fixed, gap, pos_gap, ratio_gap, ratio_gap_ssize and constant are implementation variants. No separate published guarantee is assigned to every anchor choice.",
       "references": [
         {
@@ -1494,16 +1405,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Generalized_NPTS"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
     },
     {
       "name": "HNPTS",
       "setting": "mab",
       "family": "sampling.dirichlet",
       "module": "ezmab.policies.mab.sampling.dirichlet.npts",
-      "legacy_module": "ezmab.policies.sampling.dirichlet.npts",
       "relationship": "algorithm",
       "description": "Moment-aware nonparametric sampling using exponential weights and an h-moment feasibility test.",
       "notes": "The maintained centered comparison uses the supplied h, bound and slack. The moment model, centering and initialization are part of the algorithm specification.",
@@ -1515,16 +1423,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "h_NPTS"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
     },
     {
       "name": "ConstrainedDS",
       "setting": "mab",
       "family": "sampling.dirichlet",
       "module": "ezmab.policies.mab.sampling.dirichlet.npts",
-      "legacy_module": "ezmab.policies.sampling.dirichlet.npts",
       "relationship": "prototype",
       "description": "Uncentered, constraint-tested Dirichlet-sampling prototype from unifying-npts.",
       "notes": "Uses h_inverse(B) as anchor and tests improvement and moment feasibility. It is not identified with the centered h-NPTS rule or given a separate published-paper identity.",
@@ -1536,16 +1441,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "DS"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
     },
     {
       "name": "BootstrapThompsonSampling",
       "setting": "mab",
       "family": "sampling.resampling",
       "module": "ezmab.policies.mab.sampling.resampling.bootstrap",
-      "legacy_module": "ezmab.policies.sampling.resampling.bootstrap",
       "relationship": "adaptation",
       "description": "Empirical bootstrap sampling, with optional artificial prior observations.",
       "notes": "The default is vanilla resampling with no artificial prior. This is a shared bootstrap mechanism, not a claim that the default is the full bootstrap-prior construction analyzed in the cited technical note.",
@@ -1557,20 +1459,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Bootstrapped_TS",
-        "vanilla_bootstrap"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.resampling.bootstrap"
     },
     {
       "name": "PHE",
       "setting": "mab",
       "family": "sampling.resampling",
       "module": "ezmab.policies.mab.sampling.resampling.bootstrap",
-      "legacy_module": "ezmab.policies.sampling.resampling.bootstrap",
       "relationship": "algorithm",
       "description": "Perturbed-History Exploration using artificial rewards.",
-      "notes": "The historical pseudo-count offset is explicit: floor(a*n)+artificial_offset, default offset one. The paper’s exact pseudo-reward counts and exploration conditions must be selected when reproducing its results.",
+      "notes": "Artificial pseudo-reward count is floor(a*n)+artificial_offset, default offset one. Exact pseudo-reward counts and exploration conditions are explicit inputs.",
       "references": [
         {
           "key": "phe2019",
@@ -1579,16 +1477,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "PHE"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.resampling.bootstrap"
     },
     {
       "name": "ReBoot",
       "setting": "mab",
       "family": "sampling.resampling",
       "module": "ezmab.policies.mab.sampling.resampling.bootstrap",
-      "legacy_module": "ezmab.policies.sampling.resampling.bootstrap",
       "relationship": "algorithm",
       "description": "Residual bootstrap exploration with artificial residuals for variance inflation.",
       "notes": "sigma controls the artificial residual scale and weight_func supplies the bootstrap weights.",
@@ -1600,16 +1495,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "ReBoot"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.resampling.bootstrap"
     },
     {
       "name": "ReBootG",
       "setting": "mab",
       "family": "sampling.resampling",
       "module": "ezmab.policies.mab.sampling.resampling.bootstrap",
-      "legacy_module": "ezmab.policies.sampling.resampling.bootstrap",
       "relationship": "implementation_variant",
       "description": "Efficient Gaussian draw equivalent to the Gaussian-weight ReBoot perturbation.",
       "notes": "This is a computational specialization, not a second independently originating algorithm.",
@@ -1621,16 +1513,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "ReBootG"
-      ]
+      "compatibility_module": "ezmab.policies.sampling.resampling.bootstrap"
     },
     {
       "name": "RBSDA",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.sda",
-      "legacy_module": "ezmab.policies.subsampling.sda",
       "relationship": "algorithm",
       "description": "Subsampling dueling algorithms with different independent leader-history samplers.",
       "notes": "Random-block endpoint conventions, Sobol sequence starts and forced exploration remain explicit implementation choices. WR-SDA is not the multi-arm BESA tournament.",
@@ -1642,17 +1531,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "RB_SDA",
-        "SSMC_draw_time"
-      ]
+      "compatibility_module": "ezmab.policies.subsampling.sda"
     },
     {
       "name": "WRSDA",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.dueling",
-      "legacy_module": "ezmab.policies.subsampling.dueling",
       "relationship": "algorithm",
       "description": "Subsampling dueling algorithms with different independent leader-history samplers.",
       "notes": "Random-block endpoint conventions, Sobol sequence starts and forced exploration remain explicit implementation choices. WR-SDA is not the multi-arm BESA tournament.",
@@ -1664,17 +1549,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SSMC_BESA_step",
-        "WR_SDA"
-      ]
+      "compatibility_module": "ezmab.policies.subsampling.dueling"
     },
     {
       "name": "LDSSDA",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.dueling",
-      "legacy_module": "ezmab.policies.subsampling.dueling",
       "relationship": "algorithm",
       "description": "Subsampling dueling algorithms with different independent leader-history samplers.",
       "notes": "Random-block endpoint conventions, Sobol sequence starts and forced exploration remain explicit implementation choices. WR-SDA is not the multi-arm BESA tournament.",
@@ -1686,17 +1567,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "LDS",
-        "LDS_SDA"
-      ]
+      "compatibility_module": "ezmab.policies.subsampling.dueling"
     },
     {
       "name": "LBSDA",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.sda",
-      "legacy_module": "ezmab.policies.subsampling.sda",
       "relationship": "algorithm",
       "description": "Stationary last-block subsampling duels.",
       "notes": "",
@@ -1713,17 +1590,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "LB",
-        "LB_SDA"
-      ]
+      "compatibility_module": "ezmab.policies.subsampling.sda"
     },
     {
       "name": "LimitedMemorySDA",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.limited_memory",
-      "legacy_module": "ezmab.policies.nonstationary.subsampling",
       "relationship": "algorithm",
       "description": "Stationary LB-SDA retaining only a prescribed number of recent rewards per arm.",
       "notes": "Memory limitation is not nonstationarity adaptation; the canonical home is mab.subsampling. The memory schedule is explicit.",
@@ -1735,16 +1608,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "LB_SDA_LM"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.subsampling"
     },
     {
       "name": "BESA",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.dueling",
-      "legacy_module": "ezmab.policies.subsampling.dueling",
       "relationship": "algorithm",
       "description": "Best Empirical Sampled Average using a randomized elimination tournament.",
       "notes": "Each duel matches the smaller history size by subsampling the larger history without replacement.",
@@ -1756,19 +1626,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "BESA"
-      ]
+      "compatibility_module": "ezmab.policies.subsampling.dueling"
     },
     {
       "name": "SSMC",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.dueling",
-      "legacy_module": "ezmab.policies.subsampling.dueling",
       "relationship": "algorithm",
       "description": "Subsample-Mean Comparison using low-scoring contiguous leader blocks.",
-      "notes": "Forced exploration and Bernoulli shortcuts are explicit; the maintained policy corrects archived cache behavior.",
+      "notes": "Forced exploration and Bernoulli shortcuts are explicit. Block comparisons are cached while the leader persists.",
       "references": [
         {
           "key": "ssmc2020",
@@ -1777,19 +1644,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SSMC"
-      ]
+      "compatibility_module": "ezmab.policies.subsampling.dueling"
     },
     {
       "name": "SSMCStar",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.dueling",
-      "legacy_module": "ezmab.policies.subsampling.dueling",
       "relationship": "implementation_variant",
-      "description": "Archived disjoint-block variant of subsample-mean comparison.",
-      "notes": "The SSMC_star label identifies a historical implementation variant; no separate paper origin is asserted.",
+      "description": "Disjoint-block variant of subsample-mean comparison.",
+      "notes": "Uses disjoint blocks when the leader changes. No separate paper origin is asserted.",
       "references": [
         {
           "key": "ssmc2020",
@@ -1798,19 +1662,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SSMC_star"
-      ]
+      "compatibility_module": "ezmab.policies.subsampling.dueling"
     },
     {
       "name": "IBSDA",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.dueling",
-      "legacy_module": "ezmab.policies.subsampling.dueling",
       "relationship": "prototype",
-      "description": "Historical SDA sampler that avoids reusing observation indices until its pool is exhausted.",
-      "notes": "The original IB_SDA docstring explicitly states that this sampler was not introduced in the SDA paper.",
+      "description": "SDA sampler that avoids reusing observation indices until its pool is exhausted.",
+      "notes": "A reusable index-pool sampler; no independently verified paper origin is assigned to this prototype.",
       "references": [
         {
           "key": "sda2020",
@@ -1819,19 +1680,15 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "IB_SDA",
-        "SSMC_id_chunks"
-      ]
+      "compatibility_module": "ezmab.policies.subsampling.dueling"
     },
     {
       "name": "UpperBonusRBSDA",
       "setting": "mab",
       "family": "subsampling",
       "module": "ezmab.policies.mab.subsampling.upper_bonus",
-      "legacy_module": "ezmab.policies.subsampling.upper_bonus",
       "relationship": "prototype",
-      "description": "Archived bounded RB-SDA variant with an upper-support bonus.",
+      "description": "Bounded RB-SDA variant with an upper-support bonus.",
       "notes": "Default support [0,1]. This local composition has no separately verified publication.",
       "references": [
         {
@@ -1846,16 +1703,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "RB_SDA_UB"
-      ]
+      "compatibility_module": "ezmab.policies.subsampling.upper_bonus"
     },
     {
       "name": "SGB",
       "setting": "mab",
       "family": "policy_gradient",
       "module": "ezmab.policies.mab.policy_gradient.sgb",
-      "legacy_module": "ezmab.policies.policy_gradient.sgb",
       "relationship": "algorithm",
       "description": "Softmax stochastic-gradient bandit update.",
       "notes": "The basic gradient rule predates the 2025 analysis. Constant rate, optional baseline, reward transform and prior-free uniform start are explicit; arbitrary rates are not claimed to have logarithmic regret.",
@@ -1872,19 +1726,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SGB"
-      ]
+      "compatibility_module": "ezmab.policies.policy_gradient.sgb"
     },
     {
       "name": "ScheduledSGB",
       "setting": "mab",
       "family": "policy_gradient",
       "module": "ezmab.policies.mab.policy_gradient.sgb",
-      "legacy_module": "ezmab.policies.policy_gradient.sgb",
       "relationship": "implementation_variant",
       "description": "SGB with a user-supplied time-dependent learning-rate schedule.",
-      "notes": "This implements the archived SGB_decay interface; a chosen schedule does not inherit the constant-rate paper’s theorem automatically.",
+      "notes": "Uses a supplied learning-rate schedule. A chosen schedule does not inherit the constant-rate paper’s theorem automatically.",
       "references": [
         {
           "key": "sutton2018",
@@ -1898,16 +1749,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SGB_decay"
-      ]
+      "compatibility_module": "ezmab.policies.policy_gradient.sgb"
     },
     {
       "name": "SAMBA",
       "setting": "mab",
       "family": "policy_gradient",
       "module": "ezmab.policies.mab.policy_gradient.sgb",
-      "legacy_module": "ezmab.policies.policy_gradient.sgb",
       "relationship": "algorithm",
       "description": "Stochastic gradient updates directly on sampling probabilities.",
       "notes": "Uses bounded [0,1] learning rewards. Apply the explicit affine transform for Rademacher observations.",
@@ -1919,16 +1767,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SAMBA"
-      ]
+      "compatibility_module": "ezmab.policies.policy_gradient.sgb"
     },
     {
       "name": "RandomPolicy",
       "setting": "mab",
       "family": "exploration",
       "module": "ezmab.policies.mab.exploration.simple",
-      "legacy_module": "ezmab.policies.exploration.simple",
       "relationship": "baseline",
       "description": "Independent uniform allocation.",
       "notes": "A generic baseline; no unique originating research paper is claimed.",
@@ -1940,17 +1785,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "DummyPolicy",
-        "RandomPolicy"
-      ]
+      "compatibility_module": "ezmab.policies.exploration.simple"
     },
     {
       "name": "ExploreThenCommit",
       "setting": "mab",
       "family": "exploration",
       "module": "ezmab.policies.mab.exploration.simple",
-      "legacy_module": "ezmab.policies.exploration.simple",
       "relationship": "baseline",
       "description": "Fixed round-robin exploration followed by empirical-mean commitment.",
       "notes": "This is the generic fixed-budget template, not every adaptive stopping rule studied in the cited paper.",
@@ -1967,16 +1808,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "ExploreCommit"
-      ]
+      "compatibility_module": "ezmab.policies.exploration.simple"
     },
     {
       "name": "IndexPolicy",
       "setting": "mab",
       "family": "exploration",
       "module": "ezmab.policies.mab.exploration.index",
-      "legacy_module": "ezmab.policies.exploration.index",
       "relationship": "framework",
       "description": "Generic deterministic or stochastic index callback adapter.",
       "notes": "The supplied index defines the algorithm; this class itself has no distinct originating paper.",
@@ -1988,16 +1826,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Index_Policy"
-      ]
+      "compatibility_module": "ezmab.policies.exploration.index"
     },
     {
       "name": "CVaRNPTS",
       "setting": "risk",
       "family": "sampling",
       "module": "ezmab.policies.risk.sampling.cvar",
-      "legacy_module": "ezmab.policies.risk.cvar",
       "relationship": "algorithm",
       "description": "Score a Dirichlet-reweighted reward law by lower-tail reward CVaR.",
       "notes": "Default known support [0,1], anchor 1. The risk level alpha is the worst-tail mass; alpha=1 gives the mean.",
@@ -2009,16 +1844,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "CVAR_NPTS"
-      ]
+      "compatibility_module": "ezmab.policies.risk.cvar"
     },
     {
       "name": "CVaRThompsonSampling",
       "setting": "risk",
       "family": "sampling",
       "module": "ezmab.policies.risk.sampling.cvar",
-      "legacy_module": "ezmab.policies.risk.cvar",
       "relationship": "algorithm",
       "description": "Dirichlet posterior sampling on an explicit known finite support, scored by CVaR.",
       "notes": "",
@@ -2030,19 +1862,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "CVAR_multinomial_TS"
-      ]
+      "compatibility_module": "ezmab.policies.risk.cvar"
     },
     {
       "name": "CVaRBootstrap",
       "setting": "risk",
       "family": "sampling",
       "module": "ezmab.policies.risk.sampling.cvar",
-      "legacy_module": "ezmab.policies.risk.cvar",
       "relationship": "prototype",
-      "description": "Archived empirical-CVaR bootstrap with a Beta upper bonus.",
-      "notes": "The CVAR_NPTSb heuristic is retained separately from B-CVTS; no distinct published optimality statement is assigned to it.",
+      "description": "Empirical-CVaR bootstrap with a Beta upper bonus.",
+      "notes": "This heuristic differs from B-CVTS; no distinct published optimality statement is assigned to it.",
       "references": [
         {
           "key": "cvar2021",
@@ -2051,19 +1880,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "CVAR_NPTSb"
-      ]
+      "compatibility_module": "ezmab.policies.risk.cvar"
     },
     {
       "name": "BrownUCB",
       "setting": "risk",
       "family": "optimism",
       "module": "ezmab.policies.risk.optimism.cvar",
-      "legacy_module": "ezmab.policies.risk.cvar",
       "relationship": "adaptation",
       "description": "CVaR estimate plus an upper confidence bonus derived from a concentration bound.",
-      "notes": "Brown supplies the concentration inequality, not a bandit policy named BrownUCB. The archive corrects the inequality direction used for the optimistic comparator.",
+      "notes": "Brown supplies the concentration inequality rather than a bandit policy named BrownUCB. This policy adds the resulting bonus to the empirical reward CVaR.",
       "references": [
         {
           "key": "brown2007",
@@ -2082,19 +1908,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Brown_UCB"
-      ]
+      "compatibility_module": "ezmab.policies.risk.cvar"
     },
     {
       "name": "MARAB",
       "setting": "risk",
       "family": "optimism",
       "module": "ezmab.policies.risk.optimism.cvar",
-      "legacy_module": "ezmab.policies.risk.cvar",
       "relationship": "adaptation",
-      "description": "Historical optimistic empirical-CVaR confidence index labeled Marab.",
-      "notes": "The archived and maintained rule adds an exploration bonus. The original risk-averse MARAB subtracts a confidence term; this retained variant is not an exact reproduction of that algorithm.",
+      "description": "Optimistic empirical-CVaR index with a configurable bonus.",
+      "notes": "This implementation adds an exploration bonus. The risk-averse MARAB in the cited paper subtracts a confidence term; these are distinct selection rules.",
       "references": [
         {
           "key": "marab2013",
@@ -2103,19 +1926,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Marab"
-      ]
+      "compatibility_module": "ezmab.policies.risk.cvar"
     },
     {
       "name": "CVaRUCB",
       "setting": "risk",
       "family": "optimism",
       "module": "ezmab.policies.risk.optimism.cvar",
-      "legacy_module": "ezmab.policies.risk.cvar",
       "relationship": "algorithm",
       "description": "Distributionally optimistic CVaR index from a shifted empirical CDF.",
-      "notes": "Known support [0,1] by default. The maintained evaluator clips the optimistic CDF to valid probabilities, correcting an archived boundary error.",
+      "notes": "Known support [0,1] by default. The optimistic CDF is clipped to valid probabilities.",
       "references": [
         {
           "key": "tamkin2019",
@@ -2124,19 +1944,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "CVAR_UCB"
-      ]
+      "compatibility_module": "ezmab.policies.risk.cvar"
     },
     {
       "name": "CVaRRBSDA",
       "setting": "risk",
       "family": "subsampling",
       "module": "ezmab.policies.risk.subsampling.cvar",
-      "legacy_module": "ezmab.policies.risk.cvar",
       "relationship": "prototype",
-      "description": "Archived adaptation of random-block subsampling duels to empirical CVaR.",
-      "notes": "Optional upper_bonus controls the historical bounded-support bonus. A separate published CVaR-SDA guarantee is not asserted.",
+      "description": "Random-block subsampling duels comparing empirical CVaR.",
+      "notes": "Optional upper_bonus controls the bounded-support bonus. A separate published CVaR-SDA guarantee is not asserted.",
       "references": [
         {
           "key": "sda2020",
@@ -2150,16 +1967,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "CVAR_RB_SDA"
-      ]
+      "compatibility_module": "ezmab.policies.risk.cvar"
     },
     {
       "name": "UniformExploration",
       "setting": "extreme",
       "family": "exploration",
       "module": "ezmab.policies.extreme.exploration.etc",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "baseline",
       "description": "Deterministic round-robin allocation used as an extreme-reward baseline.",
       "notes": "This differs from independently uniform random allocation; there is no unique research-paper origin.",
@@ -2171,16 +1985,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Uniform_Exploration"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "ExtremeExploreThenCommit",
       "setting": "extreme",
       "family": "exploration",
       "module": "ezmab.policies.extreme.exploration.etc",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "baseline",
       "description": "Explore each arm a fixed number of times, then commit using a supplied statistic.",
       "notes": "The default statistic is the maximum. These generic baselines are not the QoMax-ETC algorithm unless its batch statistic is supplied.",
@@ -2192,16 +2003,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "ETC"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "SimpleExtremeETC",
       "setting": "extreme",
       "family": "exploration",
       "module": "ezmab.policies.extreme.exploration.etc",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "baseline",
       "description": "Explore each arm a fixed number of times, then commit using a supplied statistic.",
       "notes": "The default statistic is the maximum. These generic baselines are not the QoMax-ETC algorithm unless its batch statistic is supplied.",
@@ -2213,16 +2021,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "simple_ETC"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "QoMaxETC",
       "setting": "extreme",
       "family": "exploration",
       "module": "ezmab.policies.extreme.exploration.etc",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "algorithm",
       "description": "Explore then commit using a quantile of independent batch maxima.",
       "notes": "",
@@ -2234,16 +2039,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "QoMax_ETC"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "MoMaxETC",
       "setting": "extreme",
       "family": "exploration",
       "module": "ezmab.policies.extreme.exploration.etc",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "implementation_variant",
       "description": "Median-of-maxima specialization of QoMaxETC.",
       "notes": "MoMax is quantile 0.5 of the same block-maxima statistic, not a separate originating paper.",
@@ -2255,16 +2057,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "MoMax_ETC"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "QoMaxSDA",
       "setting": "extreme",
       "family": "subsampling",
       "module": "ezmab.policies.extreme.subsampling.sda",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "algorithm",
       "description": "Adaptive extreme-bandit subsampling with quantile-of-maxima comparisons.",
       "notes": "Conceptual batch lengths and actual observations are tracked separately. Stopping within a batch still respects the pull horizon.",
@@ -2281,16 +2080,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "QoMax_SDA"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "MoMaxSDA",
       "setting": "extreme",
       "family": "subsampling",
       "module": "ezmab.policies.extreme.subsampling.sda",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "implementation_variant",
       "description": "Median-of-maxima specialization of QoMaxSDA.",
       "notes": "Uses quantile 0.5 in the shared QoMax-SDA implementation.",
@@ -2302,16 +2098,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "MoMax_SDA"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "MaxMedian",
       "setting": "extreme",
       "family": "order_statistics",
       "module": "ezmab.policies.extreme.order_statistics.max_median",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "algorithm",
       "description": "Extreme-reward exploration using robust order statistics.",
       "notes": "",
@@ -2323,16 +2116,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "MaxMedian"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "ThresholdAscent",
       "setting": "extreme",
       "family": "optimism",
       "module": "ezmab.policies.extreme.optimism.threshold",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "algorithm",
       "description": "Adaptive global reward thresholds with exceedance-count confidence bounds.",
       "notes": "",
@@ -2344,16 +2134,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Threshold_Ascent"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "ExtremeHunter",
       "setting": "extreme",
       "family": "optimism",
       "module": "ezmab.policies.extreme.optimism.pareto",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "algorithm",
       "description": "Optimistic tail-index allocation under a second-order Pareto model.",
       "notes": "Explicit tail, confidence and exploration parameters are part of the model. The implementation uses log-space calculations; arbitrary reward laws do not inherit Pareto-tail guarantees.",
@@ -2370,16 +2157,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "ExtremeHunter"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "ExtremeETC",
       "setting": "extreme",
       "family": "optimism",
       "module": "ezmab.policies.extreme.optimism.pareto",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "algorithm",
       "description": "Explore then commit using the second-order Pareto tail index.",
       "notes": "",
@@ -2396,19 +2180,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "ExtremeETC"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "SMAX",
       "setting": "extreme",
       "family": "subsampling",
       "module": "ezmab.policies.extreme.subsampling.sda",
-      "legacy_module": "ezmab.policies.extreme.maxima",
       "relationship": "prototype",
       "description": "Local subsample-maximum adaptation of last-block SDA.",
-      "notes": "SMAX is explicitly described as a basic LB-SDA adaptation in the archived code; no standalone originating paper is assigned.",
+      "notes": "Compares a challenger maximum with the latest equally sized leader block. No standalone originating paper is assigned to this adaptation.",
       "references": [
         {
           "key": "limited2021",
@@ -2422,16 +2203,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SMAX"
-      ]
+      "compatibility_module": "ezmab.policies.extreme.maxima"
     },
     {
       "name": "SlidingWindowUCB",
       "setting": "nonstationary",
       "family": "optimism",
       "module": "ezmab.policies.nonstationary.optimism.ucb",
-      "legacy_module": "ezmab.policies.nonstationary.forgetting",
       "relationship": "algorithm",
       "description": "UCB with global-window or exponentially discounted sufficient statistics.",
       "notes": "Confidence functions and exploration budgets are configurable. The library’s log(effective sample size) default is a documented adaptation, not the paper’s exact exploration constants.",
@@ -2443,16 +2221,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SW_UCB"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
     },
     {
       "name": "DiscountedUCB",
       "setting": "nonstationary",
       "family": "optimism",
       "module": "ezmab.policies.nonstationary.optimism.ucb",
-      "legacy_module": "ezmab.policies.nonstationary.forgetting",
       "relationship": "algorithm",
       "description": "UCB with global-window or exponentially discounted sufficient statistics.",
       "notes": "Confidence functions and exploration budgets are configurable. The library’s log(effective sample size) default is a documented adaptation, not the paper’s exact exploration constants.",
@@ -2464,19 +2239,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "D_UCB"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
     },
     {
       "name": "SlidingWindowKLUCB",
       "setting": "nonstationary",
       "family": "optimism",
       "module": "ezmab.policies.nonstationary.optimism.ucb",
-      "legacy_module": "ezmab.policies.nonstationary.forgetting",
       "relationship": "adaptation",
       "description": "Windowed or discounted KL-UCB combination.",
-      "notes": "Default divergence is Bernoulli by historical convention. These compositions are not assigned a separate single originating publication.",
+      "notes": "Default divergence is Bernoulli. This composition is not assigned a separate single originating publication.",
       "references": [
         {
           "key": "switching2011",
@@ -2490,19 +2262,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SW_klUCB"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
     },
     {
       "name": "DiscountedKLUCB",
       "setting": "nonstationary",
       "family": "optimism",
       "module": "ezmab.policies.nonstationary.optimism.ucb",
-      "legacy_module": "ezmab.policies.nonstationary.forgetting",
       "relationship": "adaptation",
       "description": "Windowed or discounted KL-UCB combination.",
-      "notes": "Default divergence is Bernoulli by historical convention. These compositions are not assigned a separate single originating publication.",
+      "notes": "Default divergence is Bernoulli. This composition is not assigned a separate single originating publication.",
       "references": [
         {
           "key": "switching2011",
@@ -2516,19 +2285,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "D_klUCB"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
     },
     {
       "name": "SlidingWindowThompsonSampling",
       "setting": "nonstationary",
       "family": "sampling",
       "module": "ezmab.policies.nonstationary.sampling.thompson",
-      "legacy_module": "ezmab.policies.nonstationary.forgetting",
       "relationship": "algorithm",
       "description": "Thompson sampling based on observations in the last global window.",
-      "notes": "Supports Beta–Bernoulli and known-variance Gaussian posteriors. The Gaussian default is an archived specialization; choose the posterior and prior explicitly for a particular paper model.",
+      "notes": "Supports Beta–Bernoulli and known-variance Gaussian posteriors. Choose the posterior and prior explicitly for a particular paper model.",
       "references": [
         {
           "key": "window2020",
@@ -2542,17 +2308,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "SW_TS",
-        "SW_TS_gaussian"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
     },
     {
       "name": "DiscountedThompsonSampling",
       "setting": "nonstationary",
       "family": "sampling",
       "module": "ezmab.policies.nonstationary.sampling.thompson",
-      "legacy_module": "ezmab.policies.nonstationary.forgetting",
       "relationship": "adaptation",
       "description": "Thompson sampling with discounted observation counts and sums.",
       "notes": "The supplied base prior stays fixed while observations decay. This distinction matters relative to versions that discount prior parameters as well; Gaussian and Beta–Bernoulli choices are explicit.",
@@ -2569,17 +2331,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "DTS",
-        "DTS_gaussian"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
     },
     {
       "name": "EXP3S",
       "setting": "nonstationary",
       "family": "adversarial",
       "module": "ezmab.policies.nonstationary.adversarial.exp3",
-      "legacy_module": "ezmab.policies.nonstationary.adversarial",
       "relationship": "algorithm",
       "description": "Exponential weights with fixed share for a changing best arm.",
       "notes": "Requires bounded learning rewards, [0,1] by default. Share, learning rate and exploration are explicit inputs.",
@@ -2591,16 +2349,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "EXP3S"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.adversarial"
     },
     {
       "name": "RestartedEXP3",
       "setting": "nonstationary",
       "family": "adversarial",
       "module": "ezmab.policies.nonstationary.adversarial.exp3",
-      "legacy_module": "ezmab.policies.nonstationary.adversarial",
       "relationship": "algorithm",
       "description": "Periodically restarted exponential-weights bandit.",
       "notes": "The restart period and exploration determine the variation-budget tuning; every restart-boundary pull is counted.",
@@ -2617,16 +2372,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "REXP3"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.adversarial"
     },
     {
       "name": "CUSUMUCB",
       "setting": "nonstationary",
       "family": "optimism",
       "module": "ezmab.policies.nonstationary.optimism.detection",
-      "legacy_module": "ezmab.policies.nonstationary.detection",
       "relationship": "adaptation",
       "description": "Per-arm CUSUM detection followed by reset of the affected arm’s UCB learning state.",
       "notes": "The library exposes warmup, drift and threshold directly and accepts bounded rewards. This local specialization is not a claim to reproduce every detector calibration in the paper.",
@@ -2638,16 +2390,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "CUSUM"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.detection"
     },
     {
       "name": "MonitoredUCB",
       "setting": "nonstationary",
       "family": "optimism",
       "module": "ezmab.policies.nonstationary.optimism.detection",
-      "legacy_module": "ezmab.policies.nonstationary.detection",
       "relationship": "algorithm",
       "description": "Periodic monitoring and a two-half-window change detector with global restart.",
       "notes": "Monitoring frequency, even window length and detection threshold are explicit. Audit counts are preserved across learning resets.",
@@ -2659,16 +2408,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "M_UCB"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.detection"
     },
     {
       "name": "SlidingWindowSDA",
       "setting": "nonstationary",
       "family": "subsampling",
       "module": "ezmab.policies.nonstationary.subsampling.sda",
-      "legacy_module": "ezmab.policies.nonstationary.subsampling",
       "relationship": "algorithm",
       "description": "Global-window last-block subsampling with eligible-leader and diversity rules.",
       "notes": "",
@@ -2682,7 +2428,7 @@
       "variants": [
         {
           "name": "diversity=False",
-          "relationship": "historical baseline",
+          "relationship": "implementation baseline",
           "references": [
             "limited2021"
           ],
@@ -2690,7 +2436,7 @@
         },
         {
           "name": "random_blocks=True, diversity=False",
-          "relationship": "historical variant",
+          "relationship": "implementation variant",
           "references": [
             "sda2020",
             "limited2021"
@@ -2698,18 +2444,13 @@
           "notes": "Windowed RB-SDA comparison rule."
         }
       ],
-      "historical_names": [
-        "LB_SDA",
-        "LB_SDA_baseline",
-        "RB_SDA"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.subsampling"
     },
     {
       "name": "ForgettingIndexPolicy",
       "setting": "nonstationary",
       "family": "exploration",
       "module": "ezmab.policies.nonstationary.exploration.index",
-      "legacy_module": "ezmab.policies.nonstationary.forgetting",
       "relationship": "framework",
       "description": "Generic callback adapter operating on forgetting statistics.",
       "notes": "The user-supplied index defines the policy; this adapter is not a separately published algorithm.",
@@ -2721,17 +2462,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Index_Policy",
-        "Index_Policy_Discount"
-      ]
+      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
     },
     {
       "name": "InformationDirectedSampling",
       "setting": "bayesian",
       "family": "information",
       "module": "ezmab.policies.bayesian.information.ids",
-      "legacy_module": "ezmab.policies.bayesian.ids",
       "relationship": "algorithm",
       "description": "Choose actions by balancing squared posterior expected regret and information gain.",
       "notes": "BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.",
@@ -2743,14 +2480,13 @@
         }
       ],
       "variants": [],
-      "historical_names": []
+      "compatibility_module": "ezmab.policies.bayesian.ids"
     },
     {
       "name": "BernoulliIDS",
       "setting": "bayesian",
       "family": "information",
       "module": "ezmab.policies.bayesian.information.ids",
-      "legacy_module": "ezmab.policies.bayesian.ids",
       "relationship": "algorithm",
       "description": "Choose actions by balancing squared posterior expected regret and information gain.",
       "notes": "BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.",
@@ -2762,18 +2498,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "IDS_approx",
-        "IDS_sample",
-        "VIDS_sample"
-      ]
+      "compatibility_module": "ezmab.policies.bayesian.ids"
     },
     {
       "name": "GaussianVIDS",
       "setting": "bayesian",
       "family": "information",
       "module": "ezmab.policies.bayesian.information.ids",
-      "legacy_module": "ezmab.policies.bayesian.ids",
       "relationship": "algorithm",
       "description": "Choose actions by balancing squared posterior expected regret and information gain.",
       "notes": "BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.",
@@ -2785,17 +2516,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "VIDS_approx",
-        "VIDS_sample"
-      ]
+      "compatibility_module": "ezmab.policies.bayesian.ids"
     },
     {
       "name": "FiniteModelIDS",
       "setting": "bayesian",
       "family": "information",
       "module": "ezmab.policies.bayesian.information.ids",
-      "legacy_module": "ezmab.policies.bayesian.ids",
       "relationship": "algorithm",
       "description": "Choose actions by balancing squared posterior expected regret and information gain.",
       "notes": "BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.",
@@ -2807,19 +2534,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "IDS"
-      ]
+      "compatibility_module": "ezmab.policies.bayesian.ids"
     },
     {
       "name": "GPUCB",
       "setting": "bayesian",
       "family": "optimism",
       "module": "ezmab.policies.bayesian.optimism.gp",
-      "legacy_module": "ezmab.policies.bayesian.knowledge",
       "relationship": "adaptation",
       "description": "Upper posterior confidence bound for independent Gaussian arms.",
-      "notes": "This is the diagonal-kernel/independent-arm specialization, not a general kernel GP implementation. Proper priors are required; tuned is an explicit historical heuristic.",
+      "notes": "This is the diagonal-kernel/independent-arm specialization, not a general kernel GP implementation. Proper priors are required; tuned selects an explicit exploration heuristic.",
       "references": [
         {
           "key": "gpucb2010",
@@ -2828,20 +2552,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "GPUCB",
-        "Tuned_GPUCB"
-      ]
+      "compatibility_module": "ezmab.policies.bayesian.knowledge"
     },
     {
       "name": "GaussianKnowledgeGradient",
       "setting": "bayesian",
       "family": "knowledge_gradient",
       "module": "ezmab.policies.bayesian.knowledge_gradient.knowledge",
-      "legacy_module": "ezmab.policies.bayesian.knowledge",
       "relationship": "algorithm",
       "description": "Online knowledge-gradient allocation with Gaussian beliefs.",
-      "notes": "optimized=True retains an archived KG* approximation with finite guards. It is not an exact implementation of every optimized KG policy.",
+      "notes": "optimized=True selects a KG* approximation with finite guards, rather than an exact implementation of every optimized KG policy.",
       "references": [
         {
           "key": "kg2012",
@@ -2850,20 +2570,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "KG",
-        "KG_star"
-      ]
+      "compatibility_module": "ezmab.policies.bayesian.knowledge"
     },
     {
       "name": "BernoulliKnowledgeGradient",
       "setting": "bayesian",
       "family": "knowledge_gradient",
       "module": "ezmab.policies.bayesian.knowledge_gradient.knowledge",
-      "legacy_module": "ezmab.policies.bayesian.knowledge",
       "relationship": "adaptation",
       "description": "Beta–Bernoulli one-step knowledge-gradient adaptation.",
-      "notes": "The Bernoulli formula and optimized=True KG* approximation are retained from the archive. The Gaussian KG theorem is not attributed to this Bernoulli specialization.",
+      "notes": "Provides a one-step Bernoulli formula and an optimized=True KG* approximation. The Gaussian KG theorem does not establish a guarantee for this specialization.",
       "references": [
         {
           "key": "kg2012",
@@ -2877,17 +2593,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Approx_KG_star",
-        "KG"
-      ]
+      "compatibility_module": "ezmab.policies.bayesian.knowledge"
     },
     {
       "name": "LinearThompsonSampling",
       "setting": "linear",
       "family": "sampling",
       "module": "ezmab.policies.linear.sampling.thompson",
-      "legacy_module": "ezmab.policies.linear.gaussian",
       "relationship": "adaptation",
       "description": "Draw one shared Gaussian regression parameter and score all known action features.",
       "notes": "Fixed action features and explicit proper Gaussian prior/noise variance. The default posterior scale does not automatically reproduce the paper’s frequentist variance inflation.",
@@ -2904,16 +2616,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "TS"
-      ]
+      "compatibility_module": "ezmab.policies.linear.gaussian"
     },
     {
       "name": "LinearUCB",
       "setting": "linear",
       "family": "optimism",
       "module": "ezmab.policies.linear.optimism.gaussian",
-      "legacy_module": "ezmab.policies.linear.gaussian",
       "relationship": "algorithm",
       "description": "Ridge linear prediction plus alpha times its posterior/design standard deviation.",
       "notes": "Uses known fixed features. The constant alpha is explicit; a data-dependent theoretical confidence schedule is not inferred automatically.",
@@ -2925,16 +2634,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "LinUCB"
-      ]
+      "compatibility_module": "ezmab.policies.linear.gaussian"
     },
     {
       "name": "LinearBayesUCB",
       "setting": "linear",
       "family": "optimism",
       "module": "ezmab.policies.linear.optimism.gaussian",
-      "legacy_module": "ezmab.policies.linear.gaussian",
       "relationship": "adaptation",
       "description": "Posterior-quantile optimism with a shared linear Gaussian posterior.",
       "notes": "The finite-action quantile schedule is the library’s explicit specialization of Bayes-UCB.",
@@ -2946,19 +2652,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "BayesUCB"
-      ]
+      "compatibility_module": "ezmab.policies.linear.gaussian"
     },
     {
       "name": "LinearGPUCB",
       "setting": "linear",
       "family": "optimism",
       "module": "ezmab.policies.linear.optimism.gaussian",
-      "legacy_module": "ezmab.policies.linear.gaussian",
       "relationship": "adaptation",
       "description": "GP-UCB-style optimism from a shared finite-dimensional linear posterior.",
-      "notes": "This is the linear-kernel specialization with known fixed features; tuned retains a historical exploration heuristic.",
+      "notes": "This is the linear-kernel specialization with known fixed features; tuned selects an exploration heuristic.",
       "references": [
         {
           "key": "gpucb2010",
@@ -2967,17 +2670,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "GPUCB",
-        "Tuned_GPUCB"
-      ]
+      "compatibility_module": "ezmab.policies.linear.gaussian"
     },
     {
       "name": "LinearVIDS",
       "setting": "linear",
       "family": "information",
       "module": "ezmab.policies.linear.information.ids",
-      "legacy_module": "ezmab.policies.linear.gaussian",
       "relationship": "algorithm",
       "description": "Variance-based information-directed allocation using shared-parameter posterior draws.",
       "notes": "Draws reflect correlations across arms. Monte Carlo moments, deterministic/randomized allocation and optional commitment are explicit.",
@@ -2989,16 +2688,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "VIDS_sample"
-      ]
+      "compatibility_module": "ezmab.policies.linear.gaussian"
     },
     {
       "name": "RevenueBanditPolicy",
       "setting": "revenue",
       "family": "optimism",
       "module": "ezmab.policies.revenue.optimism.allocation",
-      "legacy_module": "ezmab.policies.revenue.allocation",
       "relationship": "adaptation",
       "description": "Pure base-bandit allocation using a supplied revenue estimator.",
       "notes": "This supplies the exploitation component of RGB. On its own it does not enforce per-arm revenue constraints.",
@@ -3015,16 +2711,13 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "Bandit"
-      ]
+      "compatibility_module": "ezmab.policies.revenue.allocation"
     },
     {
       "name": "FairRevenuePolicy",
       "setting": "revenue",
       "family": "optimism",
       "module": "ezmab.policies.revenue.optimism.allocation",
-      "legacy_module": "ezmab.policies.revenue.allocation",
       "relationship": "algorithm",
       "description": "Combine a minimum-revenue target allocation with a base-bandit exploitation rule.",
       "notes": "MinimumRevenueAllocation is the shared target-allocation component, not a standalone full policy. The default greedy target corresponds to the SGOC-style rule.",
@@ -3061,19 +2754,16 @@
           "notes": "Use LCB/KL-LCB target estimates and normalize=False to attempt optimistic fallback."
         }
       ],
-      "historical_names": [
-        "FairBandit"
-      ]
+      "compatibility_module": "ezmab.policies.revenue.allocation"
     },
     {
       "name": "RevenueETC",
       "setting": "revenue",
       "family": "exploration",
       "module": "ezmab.policies.revenue.exploration.etc",
-      "legacy_module": "ezmab.policies.revenue.allocation",
       "relationship": "algorithm",
       "description": "Four-phase revenue explore-then-commit rule with separate estimation phases.",
-      "notes": "Phase counts, initialization and fixed horizon are explicit; consult the migration notes for historical corrections.",
+      "notes": "Phase counts, initialization and fixed horizon are explicit. The four phases maintain separate estimates.",
       "references": [
         {
           "key": "revenue2024",
@@ -3082,19 +2772,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "ETC"
-      ]
+      "compatibility_module": "ezmab.policies.revenue.allocation"
     },
     {
       "name": "AnytimeRevenueETC",
       "setting": "revenue",
       "family": "exploration",
       "module": "ezmab.policies.revenue.exploration.etc",
-      "legacy_module": "ezmab.policies.revenue.allocation",
       "relationship": "prototype",
-      "description": "Historical anytime mixture of revenue-estimation and exploitation phases.",
-      "notes": "ETCAnytime from the companion source is retained; it is not identified with the fixed-horizon P-SGOC theorem.",
+      "description": "Anytime mixture of revenue-estimation and exploitation phases.",
+      "notes": "This anytime extension is distinct from the fixed-horizon P-SGOC algorithm.",
       "references": [
         {
           "key": "revenue2024",
@@ -3103,19 +2790,16 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "ETCAnytime"
-      ]
+      "compatibility_module": "ezmab.policies.revenue.allocation"
     },
     {
       "name": "LagrangeBwK",
       "setting": "revenue",
       "family": "primal_dual",
       "module": "ezmab.policies.revenue.primal_dual.allocation",
-      "legacy_module": "ezmab.policies.revenue.allocation",
       "relationship": "adaptation",
       "description": "Noncontextual covering specialization of the LagrangeCBwLC primal–dual framework.",
-      "notes": "Default uses EXP3.P, Hedge, a time resource and normalized payoffs. The class name is historical: covering requires the later Slivkins framework. eta uses a documented budget-dependent regret proxy, not a finite-sample certificate.",
+      "notes": "Default uses EXP3.P, Hedge, a time resource and normalized payoffs. Covering constraints use the LagrangeCBwLC framework; eta uses a budget-dependent regret proxy rather than a finite-sample certificate.",
       "references": [
         {
           "key": "lagrange2023",
@@ -3131,26 +2815,23 @@
       "variants": [
         {
           "name": "variant=\"archived\"",
-          "relationship": "historical adaptation",
+          "relationship": "implementation variant",
           "references": [
             "revenue2024"
           ],
-          "notes": "Preserves the original fairbandits equations, including the discrepancies identified in docs/revenue-paper-audit.md."
+          "notes": "Selects an unscaled comparison game without the time resource; its update order and payoff normalization differ from the default. See docs/revenue-paper-audit.md."
         }
       ],
-      "historical_names": [
-        "LagrangeBwK"
-      ]
+      "compatibility_module": "ezmab.policies.revenue.allocation"
     },
     {
       "name": "BanditQ",
       "setting": "revenue",
       "family": "primal_dual",
       "module": "ezmab.policies.revenue.primal_dual.allocation",
-      "legacy_module": "ezmab.policies.revenue.allocation",
       "relationship": "algorithm",
       "description": "Virtual revenue queues coupled to adaptive scale-free bandit learning.",
-      "notes": "Uses V=sqrt(horizon) and [0,1] library rewards. Independent update checks match the author’s MATLAB implementation; this is not a per-round revenue guarantee.",
+      "notes": "Uses V=sqrt(horizon) and [0,1] library rewards. Independent Newton/FTRL checks verify the update equations; this is not a per-round revenue guarantee.",
       "references": [
         {
           "key": "banditq2024",
@@ -3164,9 +2845,7 @@
         }
       ],
       "variants": [],
-      "historical_names": [
-        "BanditQ"
-      ]
+      "compatibility_module": "ezmab.policies.revenue.allocation"
     }
   ],
   "related_work": [

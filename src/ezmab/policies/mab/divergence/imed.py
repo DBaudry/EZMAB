@@ -70,7 +70,7 @@ class IMED(_DivergencePolicy):
 class MED(_DivergencePolicy):
     """Draw with probabilities proportional to exp(-n*divergence).
 
-    ``count_correction=True`` applies the historical MED_exp factor 1/(1+1/n).
+    ``count_correction=True`` applies an additional factor 1/(1+1/n).
     """
 
     def __init__(

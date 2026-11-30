@@ -459,7 +459,7 @@ def test_exp3_restart_boundaries_account_for_every_pull():
     assert policy.stats.n_observations == 12
 
 
-def test_affine_divergence_and_source_phe_zero_offset():
+def test_affine_divergence_and_phe_zero_offset():
     from ezmab.components import AffineDivergence, BernoulliKL
 
     divergence = AffineDivergence()
@@ -603,7 +603,7 @@ def test_windows_shorter_than_arm_count_initialize_every_arm_and_do_not_starve(c
     ],
     ids=lambda policy: type(policy).__name__,
 )
-def test_historical_named_variants_execute_and_reset(policy):
+def test_policy_variants_execute_and_reset(policy):
     env = mab.StationaryBandit([mab.Bernoulli(0.3), mab.Bernoulli(0.8)])
     first = mab.run(env, policy, 100, seed=19)
     second = mab.run(env, policy, 100, seed=19)

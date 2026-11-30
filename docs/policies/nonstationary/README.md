@@ -6,9 +6,9 @@
 
 Track changing arms through global windows, discounting, detection, restarts or subsampling. Dynamic pseudo-regret uses the best arm at each pull. Stationary memory-limited SDA is indexed under mab instead.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
-| Policy | Family | Source relationship |
+| Policy | Family | Paper relationship |
 | --- | --- | --- |
 | [SlidingWindowUCB](#slidingwindowucb) | `optimism` | algorithm |
 | [DiscountedUCB](#discounteducb) | `optimism` | algorithm |
@@ -41,8 +41,6 @@ Sources:
 
 - [Garivier and Moulines (2011)](../../references.md#switching2011) — origin; SW-UCB and D-UCB.
 
-Historical entry points: `SW_UCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## DiscountedUCB
 
 UCB with global-window or exponentially discounted sufficient statistics.
@@ -61,13 +59,11 @@ Sources:
 
 - [Garivier and Moulines (2011)](../../references.md#switching2011) — origin; SW-UCB and D-UCB.
 
-Historical entry points: `D_UCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## SlidingWindowKLUCB
 
 Windowed or discounted KL-UCB combination.
 
-**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.nonstationary.optimism import SlidingWindowKLUCB
@@ -75,7 +71,7 @@ from ezmab.policies.nonstationary.optimism import SlidingWindowKLUCB
 
 [Implementation](../../../src/ezmab/policies/nonstationary/optimism/ucb.py)
 
-Default divergence is Bernoulli by historical convention. These compositions are not assigned a separate single originating publication.
+Default divergence is Bernoulli. This composition is not assigned a separate single originating publication.
 
 Sources:
 
@@ -83,13 +79,11 @@ Sources:
 
 - [Garivier and Cappé (2011)](../../references.md#klucb2011) — building block; KL confidence inversion.
 
-Historical entry points: `SW_klUCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## DiscountedKLUCB
 
 Windowed or discounted KL-UCB combination.
 
-**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.nonstationary.optimism import DiscountedKLUCB
@@ -97,7 +91,7 @@ from ezmab.policies.nonstationary.optimism import DiscountedKLUCB
 
 [Implementation](../../../src/ezmab/policies/nonstationary/optimism/ucb.py)
 
-Default divergence is Bernoulli by historical convention. These compositions are not assigned a separate single originating publication.
+Default divergence is Bernoulli. This composition is not assigned a separate single originating publication.
 
 Sources:
 
@@ -105,13 +99,11 @@ Sources:
 
 - [Garivier and Cappé (2011)](../../references.md#klucb2011) — building block; KL confidence inversion.
 
-Historical entry points: `D_klUCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## CUSUMUCB
 
 Per-arm CUSUM detection followed by reset of the affected arm’s UCB learning state.
 
-**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.nonstationary.optimism import CUSUMUCB
@@ -124,8 +116,6 @@ The library exposes warmup, drift and threshold directly and accepts bounded rew
 Sources:
 
 - [Liu et al. (2018)](../../references.md#cusum2018) — origin; CUSUM-UCB / CD-UCB framework.
-
-Historical entry points: `CUSUM`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## MonitoredUCB
 
@@ -145,8 +135,6 @@ Sources:
 
 - [Cao et al. (2019)](../../references.md#monitor2019) — origin; M-UCB.
 
-Historical entry points: `M_UCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## SlidingWindowThompsonSampling
 
 Thompson sampling based on observations in the last global window.
@@ -159,7 +147,7 @@ from ezmab.policies.nonstationary.sampling import SlidingWindowThompsonSampling
 
 [Implementation](../../../src/ezmab/policies/nonstationary/sampling/thompson.py)
 
-Supports Beta–Bernoulli and known-variance Gaussian posteriors. The Gaussian default is an archived specialization; choose the posterior and prior explicitly for a particular paper model.
+Supports Beta–Bernoulli and known-variance Gaussian posteriors. Choose the posterior and prior explicitly for a particular paper model.
 
 Sources:
 
@@ -167,13 +155,11 @@ Sources:
 
 - [Thompson (1933)](../../references.md#thompson1933) — building block.
 
-Historical entry points: `SW_TS`, `SW_TS_gaussian`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## DiscountedThompsonSampling
 
 Thompson sampling with discounted observation counts and sums.
 
-**Family:** `sampling`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `sampling`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.nonstationary.sampling import DiscountedThompsonSampling
@@ -188,8 +174,6 @@ Sources:
 - [Raj and Kalyani (2017)](../../references.md#discounted2017) — building block; Discounted Thompson sampling.
 
 - [Thompson (1933)](../../references.md#thompson1933) — building block.
-
-Historical entry points: `DTS`, `DTS_gaussian`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## EXP3S
 
@@ -208,8 +192,6 @@ Requires bounded learning rewards, [0,1] by default. Share, learning rate and ex
 Sources:
 
 - [Auer et al. (2002)](../../references.md#exp32002) — origin; Section 8: Exp3.S.
-
-Historical entry points: `EXP3S`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## RestartedEXP3
 
@@ -231,8 +213,6 @@ Sources:
 
 - [Auer et al. (2002)](../../references.md#exp32002) — building block; Exp3.
 
-Historical entry points: `REXP3`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## SlidingWindowSDA
 
 Global-window last-block subsampling with eligible-leader and diversity rules.
@@ -249,11 +229,9 @@ Sources:
 
 - [Baudry et al. (2021)](../../references.md#limited2021) — origin; Section 4: SW-LB-SDA.
 
-**Variant `diversity=False`** (historical baseline): SW-LB-SDA baseline without diversity. Sources: [Baudry et al. (2021)](../../references.md#limited2021).
+**Variant `diversity=False`** (implementation baseline): SW-LB-SDA baseline without diversity. Sources: [Baudry et al. (2021)](../../references.md#limited2021).
 
-**Variant `random_blocks=True, diversity=False`** (historical variant): Windowed RB-SDA comparison rule. Sources: [Baudry et al. (2020)](../../references.md#sda2020), [Baudry et al. (2021)](../../references.md#limited2021).
-
-Historical entry points: `LB_SDA`, `LB_SDA_baseline`, `RB_SDA`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
+**Variant `random_blocks=True, diversity=False`** (implementation variant): Windowed RB-SDA comparison rule. Sources: [Baudry et al. (2020)](../../references.md#sda2020), [Baudry et al. (2021)](../../references.md#limited2021).
 
 ## ForgettingIndexPolicy
 
@@ -272,5 +250,3 @@ The user-supplied index defines the policy; this adapter is not a separately pub
 Sources:
 
 - [Garivier and Moulines (2011)](../../references.md#switching2011) — building block; Windowed and discounted estimates.
-
-Historical entry points: `Index_Policy`, `Index_Policy_Discount`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.

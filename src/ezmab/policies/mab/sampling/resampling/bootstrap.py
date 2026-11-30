@@ -10,7 +10,7 @@ from ezmab.policies.base import Policy, _random_argmax
 class BootstrapThompsonSampling(Policy):
     """Resample histories, optionally augmented with freshly drawn prior data.
 
-    ``prior_size=0`` is the legacy vanilla_bootstrap. A prior is a reward law
+    ``prior_size=0`` uses only observed rewards. A prior is a reward law
     with sample(rng,size), not a callable using NumPy's global RNG.
     """
 
@@ -66,7 +66,7 @@ class ReBoot(Policy):
     """Residual bootstrap with two artificial residuals, scale sigma=1.
 
     A custom weight sampler accepts (rng, size). ``gaussian=True`` integrates
-    independent standard normal weights analytically (legacy ReBootG).
+    independent standard normal weights analytically.
     """
 
     def __init__(self, n_arms, sigma=1.0, *, gaussian=False, weights=None):

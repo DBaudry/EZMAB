@@ -4,7 +4,7 @@
 
 Start with a setting, then choose a policy family. The code follows the same hierarchy under `ezmab.policies.<setting>.<family>`. `optimism` contains confidence and posterior-quantile methods; shared statistical tools live in `ezmab.components`.
 
-This index covers **101 public policies** and **56 references**. Sources were checked against papers, proceedings or author manuscripts on 2026-11-30. The abstract `Policy` interface is shared infrastructure. The [historical inventory](../policy_coverage.md) separately maps all 357 archived entry points, including duplicate names and components.
+This index covers **101 public policies** and **56 references**. Sources were checked against papers, proceedings or author manuscripts on 2026-11-30. The abstract `Policy` interface is shared infrastructure.
 
 [Full bibliography](../references.md) · [BibTeX](../references.bib) · [Machine-readable catalog](../policy_references.json) · [Defaults and assumptions](../algorithms.md)
 
@@ -20,7 +20,7 @@ This index covers **101 public policies** and **56 references**. Sources were ch
 
 ## How to read the references
 
-An **origin** reference introduces an algorithm; an **analysis** reference studies it. A **building block** supplies a bound, posterior or optimization rule. Adaptations, implementation variants and historical prototypes are labeled individually. Generic baselines and adapters receive background references without inventing a unique origin. A citation is separate from code licensing; see [third-party notices](../../THIRD_PARTY_NOTICES.md).
+An **origin** reference introduces an algorithm; an **analysis** reference studies it. A **building block** supplies a bound, posterior or optimization rule. Adaptations, implementation variants and experimental prototypes are labeled individually. Generic baselines and adapters receive background references without inventing a unique origin. A citation is separate from code licensing; see [third-party notices](../../THIRD_PARTY_NOTICES.md).
 
 Thompson sampling references depend on the reward model and prior. The MAB README distinguishes Bernoulli, known-variance Gaussian, Exponential, Poisson and finite-support implementations. Ordinary Gaussian TS defaults to known variance one and an improper flat mean prior; bounded NPTS defaults to support [0,1] and anchor 1.
 
@@ -36,6 +36,6 @@ from ezmab.policies.nonstationary.optimism import SlidingWindowUCB
 from ezmab.policies.risk.sampling import CVaRNPTS
 ```
 
-Top-level and previous family imports within `ezmab` resolve to the same class objects through compatibility reexports. See the [package rename notes](../migration.md#package-name) when updating older package imports. New code should use the setting hierarchy. Limited-memory stationary SDA lives in `mab.subsampling`; sliding-window SDA lives in `nonstationary.subsampling`.
+Top-level and previous family imports within `ezmab` resolve to the same class objects through compatibility reexports. New code should use the setting hierarchy. Limited-memory stationary SDA lives in `mab.subsampling`; sliding-window SDA lives in `nonstationary.subsampling`.
 
-Edit `docs/policy_references.json` to add or correct an entry, then run `python tools/generate_policy_docs.py`. `python tools/generate_policy_docs.py --check` detects stale documentation. Tests require every public policy to have an entry and verify canonical and legacy imports. No historical checkout or network access is needed to generate or validate this catalog.
+Edit `docs/policy_references.json` to add or correct an entry, then run `python tools/generate_policy_docs.py`. `python tools/generate_policy_docs.py --check` detects stale documentation. Tests require every public policy to have an entry and verify canonical and compatibility imports. Generation and validation use only files included in this repository.

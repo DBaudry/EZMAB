@@ -1,14 +1,8 @@
 {
-  "description": "Freeze traces from selected historical algorithms; no central policy imports.\n\nSource imports/drivers are never executed. Only inspected AST definitions are\ncompiled; Generator bridges replace global randomness and removed np.int.\nThe inner-product bridge returns constant Dirichlet support exactly, avoiding\nplatform-dependent artificial ties from normalization/reduction round-off.\nThe optional SGB source path is needed only when regenerating this fixture.\n",
+  "description": "Seeded regression cases with fixed inputs and expected actions, rewards or allocations.",
   "numpy_version": "1.26.3",
   "numerical_conventions": {
     "constant_dirichlet_support": "Return the exact support value after drawing weights; do not use rounded normalization to break ties."
-  },
-  "source_sha256": {
-    "Context/the_ultimate_npts/code/MAB/tracker.py": "815187cd7958c00a82213d2eae50e1488b3b3ecf5cbf6e56849902b9b675e6de",
-    "Context/the_ultimate_npts/code/MAB/utils.py": "7c005154cf3f611eb06b9debee22cdc987a8f72fd94e03140650825369a3558b",
-    "Context/the_ultimate_npts/code/MAB/MAB.py": "c4a71f11bd142726e1e9b979c7416a11777352a3666babdb6e3d13ce97054890",
-    "/home/dbaudry/Desktop/SGB/MAB/MAB.py": "66f15bdee77b7a1f4db9108f39a3c17c5eee739953cfba260c4a5a4934b9e234"
   },
   "problems": {
     "bounded": {
@@ -2269,7 +2263,7 @@
       ]
     },
     {
-      "policy": "Generalized_NPTS",
+      "policy": "GeneralizedNPTS",
       "problem": "bounded",
       "seed": 7,
       "horizon": 50,
@@ -2379,7 +2373,7 @@
       ]
     },
     {
-      "policy": "Generalized_NPTS",
+      "policy": "GeneralizedNPTS",
       "problem": "bounded",
       "seed": 42,
       "horizon": 50,
@@ -2489,7 +2483,7 @@
       ]
     },
     {
-      "policy": "Generalized_NPTS",
+      "policy": "GeneralizedNPTS",
       "problem": "gaussian",
       "seed": 7,
       "horizon": 50,
@@ -2599,7 +2593,7 @@
       ]
     },
     {
-      "policy": "Generalized_NPTS",
+      "policy": "GeneralizedNPTS",
       "problem": "gaussian",
       "seed": 42,
       "horizon": 50,
@@ -2709,7 +2703,7 @@
       ]
     },
     {
-      "policy": "Generalized_NPTS",
+      "policy": "GeneralizedNPTS",
       "problem": "ties",
       "seed": 7,
       "horizon": 50,
@@ -2819,7 +2813,7 @@
       ]
     },
     {
-      "policy": "Generalized_NPTS",
+      "policy": "GeneralizedNPTS",
       "problem": "ties",
       "seed": 42,
       "horizon": 50,
@@ -2929,7 +2923,7 @@
       ]
     },
     {
-      "policy": "vanilla_bootstrap",
+      "policy": "BootstrapThompsonSampling",
       "problem": "bounded",
       "seed": 7,
       "horizon": 50,
@@ -3039,7 +3033,7 @@
       ]
     },
     {
-      "policy": "vanilla_bootstrap",
+      "policy": "BootstrapThompsonSampling",
       "problem": "bounded",
       "seed": 42,
       "horizon": 50,
@@ -3149,7 +3143,7 @@
       ]
     },
     {
-      "policy": "vanilla_bootstrap",
+      "policy": "BootstrapThompsonSampling",
       "problem": "gaussian",
       "seed": 7,
       "horizon": 50,
@@ -3259,7 +3253,7 @@
       ]
     },
     {
-      "policy": "vanilla_bootstrap",
+      "policy": "BootstrapThompsonSampling",
       "problem": "gaussian",
       "seed": 42,
       "horizon": 50,
@@ -3369,7 +3363,7 @@
       ]
     },
     {
-      "policy": "vanilla_bootstrap",
+      "policy": "BootstrapThompsonSampling",
       "problem": "ties",
       "seed": 7,
       "horizon": 50,
@@ -3479,7 +3473,7 @@
       ]
     },
     {
-      "policy": "vanilla_bootstrap",
+      "policy": "BootstrapThompsonSampling",
       "problem": "ties",
       "seed": 42,
       "horizon": 50,
@@ -6229,7 +6223,7 @@
       ]
     },
     {
-      "policy": "SGB_decay",
+      "policy": "ScheduledSGB",
       "problem": "bounded",
       "seed": 7,
       "horizon": 50,
@@ -6339,7 +6333,7 @@
       ]
     },
     {
-      "policy": "SGB_decay",
+      "policy": "ScheduledSGB",
       "problem": "bounded",
       "seed": 42,
       "horizon": 50,
@@ -6449,7 +6443,7 @@
       ]
     },
     {
-      "policy": "SGB_decay",
+      "policy": "ScheduledSGB",
       "problem": "gaussian",
       "seed": 7,
       "horizon": 50,
@@ -6559,7 +6553,7 @@
       ]
     },
     {
-      "policy": "SGB_decay",
+      "policy": "ScheduledSGB",
       "problem": "gaussian",
       "seed": 42,
       "horizon": 50,
@@ -6669,7 +6663,7 @@
       ]
     },
     {
-      "policy": "SGB_decay",
+      "policy": "ScheduledSGB",
       "problem": "ties",
       "seed": 7,
       "horizon": 50,
@@ -6779,7 +6773,7 @@
       ]
     },
     {
-      "policy": "SGB_decay",
+      "policy": "ScheduledSGB",
       "problem": "ties",
       "seed": 42,
       "horizon": 50,

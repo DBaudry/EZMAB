@@ -94,10 +94,10 @@ Top-level imports remain convenient; family packages expose the same public
 classes. The canonical hierarchy is setting first, then selection family: for example,
 `policies.mab.optimism`, `policies.nonstationary.optimism`, and
 `policies.risk.sampling`. Shared `components` remain independent of settings.
-There is no `baselines` policy category. [Migration notes](migration.md)
-map archived implementations to maintained modules and explain intentional
-differences. Tests use frozen historical traces, so source and wheel checks do
-not need `Context/` or the external SGB checkout.
+Tests use checked-in reward tapes and expected action/allocation sequences,
+independent mathematical references, and property checks. Package installation,
+documentation generation and tests use only repository files and declared
+dependencies.
 
 `examples/` contains small demonstrations. `experiments/` holds thin configured
 drivers; 2,000 pulls and 80 independent repetitions are the standard reproduction
@@ -105,7 +105,6 @@ budget. Solver checks and automated smoke tests use smaller horizons.
 
 Structured observations, allocation vectors, changing environments, CVaR and
 extreme objectives use dedicated environments, policy state and comparators.
-`Context/` remains unchanged and excluded from package/test discovery.
 
 ## Objective and structure extensions
 

@@ -1,4 +1,4 @@
-"""One-pull revenue policies, including paper and archived implementations."""
+"""Revenue-constrained allocation policies."""
 
 import numpy as np
 from ezmab.components.revenue import RevenueEstimator, MinimumRevenueAllocation
@@ -7,7 +7,7 @@ from ezmab.policies.revenue._base import _RevenuePolicy
 
 
 class RevenueBanditPolicy(_RevenuePolicy):
-    """Archived Bandit rule; the estimator can be greedy, UCB or KL-UCB."""
+    """Revenue selection rule with a greedy, UCB or KL-UCB estimator."""
 
     def __init__(self, n_arms, minimum_revenues, *, estimator=None):
         super().__init__(n_arms, minimum_revenues)

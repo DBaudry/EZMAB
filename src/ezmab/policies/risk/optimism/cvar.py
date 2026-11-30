@@ -22,7 +22,7 @@ class BrownUCB(_CVaRPolicy):
 
 
 class MARAB(_CVaRPolicy):
-    """Historical MARAB index, with explicit horizon and coefficient C."""
+    """Optimistic empirical-CVaR index, with explicit horizon and coefficient C."""
 
     def __init__(
         self, n_arms, alpha=0.1, *, horizon=2000, C=1e-4, support=BoundedSupport()
@@ -52,7 +52,7 @@ class MARAB(_CVaRPolicy):
 class CVaRUCB(_CVaRPolicy):
     """Optimistic CVaR under a one-sided DKW empirical CDF band.
 
-    Corrects negative CDF probabilities in the original implementation.
+    CDF probabilities are clipped to their valid range.
     """
 
     def __init__(self, n_arms, alpha=0.1, *, horizon=2000, support=BoundedSupport()):

@@ -1,4 +1,4 @@
-"""SGB and SAMBA action rules from the local Desktop/SGB snapshot."""
+"""Stochastic gradient bandits and direct probability-gradient updates."""
 
 import numpy as np
 
@@ -67,7 +67,7 @@ class SGB(Policy):
 
 
 class ScheduledSGB(SGB):
-    """The legacy SGB_decay interface with an explicit eta(t) schedule."""
+    """Stochastic gradient bandits with an explicit eta(t) schedule."""
 
     def __init__(self, n_arms, eta, **kwargs):
         if not callable(eta):

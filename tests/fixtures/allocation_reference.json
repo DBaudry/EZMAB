@@ -1,6 +1,4 @@
 {
-  "source": "Context/Revenue_guaranteeing_bandits/fairbandits/algo.py",
-  "sha256": "014d70cfc8843dc80ff7800b3cd909efeef26de46d0e857ee628fc505dbd6c27",
   "numpy": "1.26.3",
   "cases": [
     {
@@ -825,5 +823,6 @@
         }
       ]
     }
-  ]
+  ],
+  "description": "Seeded regression cases with fixed inputs and expected actions, rewards or allocations."
 }

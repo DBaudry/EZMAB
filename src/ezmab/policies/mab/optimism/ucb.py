@@ -19,7 +19,7 @@ class UCB(Policy):
 
     After pulling each arm once, the index is
     ``mean + exploration * sqrt(2 * log(total_pulls) / arm_pulls)``.
-    ``exploration`` sets the reward scale; the default is the historical UCB1
+    ``exploration`` sets the reward scale; the default is the UCB1
     baseline for rewards in [0, 1]. For Gaussian rewards it can be set to a
     known upper bound on the arms' standard deviations.
     """
@@ -157,7 +157,7 @@ class MOSS(UCB):
 class CachedEmpiricalKLUCB(EmpiricalKLUCB):
     """Fixed-horizon KL-UCB with exact caching of unchanged arm indices.
 
-    Replaces the broken legacy KL_UCB_proxy branch. All dirty arms are updated;
+    All arms with changed observations are updated;
     changing empirical reference values cannot leave stale indices behind.
     """
 
@@ -205,7 +205,7 @@ class CachedEmpiricalKLUCB(EmpiricalKLUCB):
 
 
 class RobustUCB(UCB):
-    """Legacy R_UCB_LT: mean + sqrt(f(t)*log(t)/n), default f=log."""
+    """Light-tail index: mean + sqrt(f(t)*log(t)/n), default f=log."""
 
     def __init__(self, n_arms, growth=np.log):
         self.growth = growth

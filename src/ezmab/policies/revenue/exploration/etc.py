@@ -1,4 +1,4 @@
-"""One-pull revenue policies, including paper and archived implementations."""
+"""Revenue-constrained allocation policies."""
 
 import numpy as np
 from ezmab._validation import integer

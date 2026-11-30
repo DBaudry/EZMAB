@@ -1,112 +1,66 @@
 # Validation and release work
 
-This is the 0.2.0 migration candidate. All historical executable policy families
-are represented; the source inventory covers 357 entry points across eleven local
-repositories and the external SGB checkout. The public catalogue has 101 concrete
-policy classes, with additional behavior expressed through explicit components
-and parameters. The original snapshots remain local and unchanged.
+EZ MAB 0.2.0 provides 101 public concrete policy classes across seven settings.
+The [policy catalog](policies/README.md) records assumptions, variants and links
+to the [bibliography](references.md). Optional behavior is expressed through
+explicit components and parameters.
 
-The subsequent [revenue paper audit](revenue-paper-audit.md) compares BanditQ
-against the author's MATLAB equations and corrects the LagrangeBwK covering
-adaptation. Its [comparison results](validation/revenue-paper-audit.json) use the
-same 2,000-pull, 80-seed budget and preserve the original implementation as an
-explicit archived variant.
-
-The [policy attribution catalog](policies/README.md) now indexes all 101 policies
-across seven settings and 56 references. Each setting has its own README, with
-separate source roles and explicit historical variants. Model-specific TS entries
-distinguish known variance and prior assumptions. Honda–Takemura's unknown-variance
-Gaussian analysis is related work; that posterior is not currently implemented.
-
-Canonical packages follow setting then family (`mab.optimism`,
-`nonstationary.optimism`, `risk.sampling`, etc.). Previous imports reexport the
-same class objects. A structural comparison against the preceding commit found
-no changes to any of the 120 policy/helper class and function bodies, apart from
-import paths. All 170 stationary reference traces remain frozen.
+Installation, documentation generation, examples, configured experiments and
+tests use only the repository and declared dependencies. Test fixtures include
+all reward inputs, seeds and expected actions or allocations. Optional CVXPY
+checks require the `optimization` extra.
 
 ## Checks completed
 
 | Check | Result |
 | --- | --- |
-| Python 3.10, NumPy 1.26.3, source | 1,539 tests passed |
-| Python 3.10, NumPy 2.2.6, source | 1,539 tests passed |
-| Installed wheel, NumPy 1.26.3, outside checkout | 1,539 tests passed |
-| Installed wheel, NumPy 2.2.6, outside checkout | 1,539 tests passed |
-| Historical references | All 170 stationary traces retained; two allocation traces added |
-| Revenue paper references | 600 BanditQ updates against author equations; 800 covering-game updates against Slivkins' equations |
-| Attribution and import compatibility | All 101 policies catalogued; canonical/previous imports agree; generated READMEs/BibTeX current; local documentation links resolve |
-| Public policies | Every one of the 101 concrete classes executes with a compatible reward/model configuration |
-| Source coverage audit | 357 mapped entry points; no unmapped methods, parse failures or additional notebook policy classes |
-| Small comparison drivers | Subsampling, stationary families, and all 45 extension configurations |
-| Wheel contents | All 149 Python modules match source; upstream BSD/MIT notices included; Context, tests and outputs excluded |
-| Source distribution contents | All 149 runtime modules, complete fixtures/docs/recipes/tools, setting READMEs and BibTeX; Context/outputs excluded |
-| Local archive integrity | All 1,787 non-Git Context files match the initial SHA256 snapshot |
+| Python 3.10, NumPy 1.26.3, source | 1,180 tests passed |
+| Python 3.10, NumPy 2.2.6, source | 1,180 tests passed |
+| Installed wheel tested using the source distribution's tests | 1,180 tests passed |
+| Frozen regression cases | 170 stationary action/reward cases and two allocation cases retained |
+| Independent revenue checks | 600 BanditQ updates and 800 covering-game updates |
+| Policy catalog | Every public policy has a reference record and import checks |
+| Examples and comparison drivers | Small pull budgets exercise standard and extended objectives |
+| Distribution contents | Runtime modules, type marker and required license notices; tests/docs/recipes included in the source distribution |
 
 Tests cover exact pull budgets, partial queues, one-arm cases, resets, independent
-random streams, posterior updates, CVaR fractional atoms and endpoints, negative
-maxima, suffix-maximum queries, global-window expiration, discounting, detection,
-IDS mixture optimality against dense searches, analytic posterior moments, exact
-finite-model mutual information, tiny-prior underflow, linear posterior sharing,
-allocation simplex conditions, revenue references, recipes and saved result replay.
-The large comparison inputs are deliberately modest: 2,000 pulls × 80 repetitions.
-
-The extended implementations intentionally fix several archived errors, so they
-are not all byte-for-byte action-trace replicas. Existing stationary reference
-fixtures remain frozen. New extensions are checked against independent analytic
-cases and mathematical invariants, plus configured experiments. See
-[coverage and corrections](policy_coverage.md) and [assumptions](extensions.md).
+random streams, posterior updates, CVaR fractional atoms, suffix maxima, forgetting,
+change detection, IDS allocation, posterior moments, finite-model information,
+linear parameter sharing, revenue metrics, solver optimality, JSON recipes and
+saved result replay. Documentation checks validate local links and generated
+policy entries.
 
 ## Representative comparisons
 
-The extension driver runs seven representative configurations at the standard
-budget: CVaRNPTS, QoMaxSDA, sliding-window Bernoulli TS, Gaussian VIDS, linear TS,
-finite-model IDS and BanditQ. Full numeric trajectories, independent seeds,
-standard errors, recipes and source hashes are saved locally under
-`outputs/extensions-final-validation/`, which is intentionally ignored by Git.
-The [checked-in summary](validation/extension-summary.json) records the source
-hash, software versions and final metrics. A median/quantile summary is included
-for extreme rewards; sample standard errors for the shape-1.5 Pareto scenario are
-descriptive because its reward variance is infinite.
+The standard comparison budget is 2,000 pulls × 80 independent repetitions.
+[Extension results](validation/extension-summary.json) summarize seven example
+configurations: CVaRNPTS, QoMaxSDA, sliding-window TS, Gaussian VIDS, linear TS,
+finite-model IDS and BanditQ. The [revenue guide](revenue-paper-audit.md) explains
+its separate [comparison results](validation/revenue-paper-audit.json).
 
-The revenue run is a concrete release concern: BanditQ receives about **15.0**
-units on the first arm against a **100**-unit target, a mean shortfall of about
-**85.0** at this budget. Its signed reward gap is negative because it allocates
-more pulls to the more profitable arm. Two historical frozen allocation traces
-verify BanditQ and the archived LagrangeBwK variant against the old equations.
-The subsequent independent author-code comparison finds no BanditQ update error;
-its shortfall remains. Correcting LagrangeBwK reduces expected first-arm
-shortfall from about **41.1 to 28.2** on a separate problem requiring 60% allocation
-to that arm. The corrections improve that case but do not eliminate its shortfall,
-and the comparison does not show uniform improvement on every metric. Set and
-test an application-specific constraint tolerance before deployment.
+Reports include software versions and implementation hashes. Experiment drivers
+write full trajectories and parameters into a new output directory chosen by
+the caller. Tests use short runs; longer comparisons assess finite-budget
+behavior rather than reproducing every paper figure.
 
-These runs validate execution and evaluation. They do not establish that one
-method is uniformly better, reproduce every paper figure, or prove revenue
-constraints over every finite horizon. Heavy-tailed maxima in particular need
-careful uncertainty reporting.
+Revenue target shortfalls remain an application concern. In the first saved
+revenue example, BanditQ has mean realized shortfall about 85 against a 100-unit
+first-arm target. The default LagrangeBwK reduces expected shortfall on a problem
+requiring 60% first-arm allocation, but still misses that requirement at this
+budget. Evaluate application-specific tolerances alongside reward. Extreme
+rewards also need suitable uncertainty reporting when their variance is infinite.
 
 ## Before publishing a release
 
-1. Review the documented corrections and model assumptions, especially lower-tail
-   CVaR, Pareto-tail confidence, IDS quadrature/Monte Carlo approximations, KG*
-   approximations, source SSMC shortcuts, and revenue target feasibility/finite-horizon shortfall. Add small
-   independently reproduced paper cases for the methods selected for publication.
-2. Confirm GitHub CI is green after this push, including Python 3.13 and its
-   current NumPy/SciPy resolution. Only Python 3.10 was available locally. CI runs
-   source and isolated-wheel tests plus all comparison smoke drivers. Private
-   Actions results are not available through the current unauthenticated API.
-3. Settle the project-wide license and review the new paper attribution catalog. Upstream BSD notices
-   are included; the revenue source still names its copyright holder `TBD`.
-   No blanket license has been assigned to all historical sources. Paper citations
-   and code licensing are tracked separately.
-4. Review the public constructor/metric API and document a versioning policy.
-   Add a changelog and a tagged-release workflow to rebuild/check the sdist and wheel,
-   then use a test package index before publishing to the intended registry.
-5. Profile policies at the actual intended workload. Empirical/Dirichlet histories,
-   dense linear covariance solves, posterior sampling and optional convex solvers
-   have different costs. Choose supported defaults from measurements; the current
-   2,000-pull validation budget is not a scaling benchmark.
-
-Historical datasets, research notebooks, paper PDFs and generated experiment
-outputs remain outside the distributable library. Movie-feature matrices and
-empirical reward samples are explicit user/experiment inputs.
+1. Review model assumptions and implementation variants for the policies selected
+   for deployment, including support bounds, Pareto tails, IDS integration, KG*
+   approximations and revenue target feasibility.
+2. Confirm CI on Python 3.10/3.13 and NumPy 1/2, including isolated-wheel tests.
+   Only Python 3.10 is available in the local validation environment.
+3. Settle the project-wide license and review the included third-party notices.
+   Paper attribution and code licensing are maintained separately.
+4. Review the public constructor and metric API, document a versioning policy,
+   add a changelog, and automate tagged source/wheel builds before publishing.
+5. Profile intended workloads. Stored histories, covariance solves, posterior
+   sampling and convex optimization have different memory and runtime costs;
+   the validation budget is not a scaling benchmark.

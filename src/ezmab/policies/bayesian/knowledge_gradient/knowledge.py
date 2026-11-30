@@ -23,7 +23,7 @@ class GaussianKnowledgeGradient(GPUCB):
         noise_var = np.broadcast_to(self.posterior.observation_variance, mean.shape)
         remaining = max(0, self.horizon - self.stats.n_observations)
         if self.optimized:
-            # Preserve the archived KG* approximation (eta denotes noise std).
+            # KG* approximation; eta denotes the noise standard deviation.
             r = delta**2 / var
             lower = (
                 np.sqrt(noise_var) / (4 * var) * (-1 + r + np.sqrt(1 + 6 * r + r * r))
@@ -45,7 +45,7 @@ class GaussianKnowledgeGradient(GPUCB):
 
 
 class BernoulliKnowledgeGradient(Policy):
-    """Empirical Bernoulli KG and Approx_KG_star from the IDS archive."""
+    """Empirical Bernoulli KG with an optional KG* approximation."""
 
     def __init__(self, n_arms, horizon=2000, *, optimized=False):
         super().__init__(n_arms)

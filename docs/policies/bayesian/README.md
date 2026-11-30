@@ -6,9 +6,9 @@
 
 Independent-arm and finite latent-model policies driven by posterior information or value of information. These policies require proper priors where their posterior calculations depend on prior uncertainty.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
-| Policy | Family | Source relationship |
+| Policy | Family | Paper relationship |
 | --- | --- | --- |
 | [InformationDirectedSampling](#informationdirectedsampling) | `information` | algorithm |
 | [BernoulliIDS](#bernoulliids) | `information` | algorithm |
@@ -54,8 +54,6 @@ Sources:
 
 - [Russo and Van Roy (2018)](../../references.md#ids2018) — origin; Information ratio, variance surrogate and finite-model algorithms.
 
-Historical entry points: `IDS_approx`, `IDS_sample`, `VIDS_sample`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## GaussianVIDS
 
 Choose actions by balancing squared posterior expected regret and information gain.
@@ -73,8 +71,6 @@ BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance su
 Sources:
 
 - [Russo and Van Roy (2018)](../../references.md#ids2018) — origin; Information ratio, variance surrogate and finite-model algorithms.
-
-Historical entry points: `VIDS_approx`, `VIDS_sample`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## FiniteModelIDS
 
@@ -94,13 +90,11 @@ Sources:
 
 - [Russo and Van Roy (2018)](../../references.md#ids2018) — origin; Information ratio, variance surrogate and finite-model algorithms.
 
-Historical entry points: `IDS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## GPUCB
 
 Upper posterior confidence bound for independent Gaussian arms.
 
-**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.bayesian.optimism import GPUCB
@@ -108,13 +102,11 @@ from ezmab.policies.bayesian.optimism import GPUCB
 
 [Implementation](../../../src/ezmab/policies/bayesian/optimism/gp.py)
 
-This is the diagonal-kernel/independent-arm specialization, not a general kernel GP implementation. Proper priors are required; tuned is an explicit historical heuristic.
+This is the diagonal-kernel/independent-arm specialization, not a general kernel GP implementation. Proper priors are required; tuned selects an explicit exploration heuristic.
 
 Sources:
 
 - [Srinivas et al. (2010)](../../references.md#gpucb2010) — origin; Finite-action GP-UCB.
-
-Historical entry points: `GPUCB`, `Tuned_GPUCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## GaussianKnowledgeGradient
 
@@ -128,19 +120,17 @@ from ezmab.policies.bayesian.knowledge_gradient import GaussianKnowledgeGradient
 
 [Implementation](../../../src/ezmab/policies/bayesian/knowledge_gradient/knowledge.py)
 
-optimized=True retains an archived KG* approximation with finite guards. It is not an exact implementation of every optimized KG policy.
+optimized=True selects a KG* approximation with finite guards, rather than an exact implementation of every optimized KG policy.
 
 Sources:
 
 - [Ryzhov et al. (2012)](../../references.md#kg2012) — origin; Online Gaussian KG.
 
-Historical entry points: `KG`, `KG_star`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## BernoulliKnowledgeGradient
 
 Beta–Bernoulli one-step knowledge-gradient adaptation.
 
-**Family:** `knowledge_gradient`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `knowledge_gradient`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.bayesian.knowledge_gradient import BernoulliKnowledgeGradient
@@ -148,12 +138,10 @@ from ezmab.policies.bayesian.knowledge_gradient import BernoulliKnowledgeGradien
 
 [Implementation](../../../src/ezmab/policies/bayesian/knowledge_gradient/knowledge.py)
 
-The Bernoulli formula and optimized=True KG* approximation are retained from the archive. The Gaussian KG theorem is not attributed to this Bernoulli specialization.
+Provides a one-step Bernoulli formula and an optimized=True KG* approximation. The Gaussian KG theorem does not establish a guarantee for this specialization.
 
 Sources:
 
 - [Ryzhov et al. (2012)](../../references.md#kg2012) — building block; Online knowledge-gradient principle.
 
 - [Russo and Van Roy (2018)](../../references.md#ids2018) — implementation source; Bayesian comparison methods.
-
-Historical entry points: `Approx_KG_star`, `KG`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.

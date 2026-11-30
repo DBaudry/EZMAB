@@ -1,4 +1,4 @@
-"""RB-SDA-UB from the CVaR archive, maximizing mean bounded rewards."""
+"""RB-SDA with an upper-support bonus for bounded mean rewards."""
 
 from ezmab.components.constraints import BoundedSupport
 from ezmab.policies.mab.subsampling.dueling import _RoundComparison
@@ -21,7 +21,7 @@ class UpperBonusRBSDA(_RoundComparison):
         start = int(rng.integers(int(self.stats.counts[leader]) - size))
         block = self.stats.history.block_mean(leader, start, size)
         bonus = rng.beta(1, size)
-        rng.beta(1, self.stats.counts[leader])  # archived unused leader bonus draw
+        rng.beta(1, self.stats.counts[leader])  # consume the leader bonus draw to preserve decision-stream order
         challenger = (1 - bonus) * self.stats.means[arm] + bonus * self.support.upper
         return challenger >= block
 

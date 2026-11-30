@@ -1,4 +1,4 @@
-"""Random-block and last-block SDA from the NeurIPS 2020 code snapshot."""
+"""Random-block and last-block subsampling duels with queued rounds."""
 
 from abc import abstractmethod
 from collections import deque
@@ -113,13 +113,13 @@ class _SDA(Policy):
 
 
 class RBSDA(_SDA):
-    """Random-block SDA with the historical sampler as its default.
+    """Random-block SDA with an explicit block-endpoint convention.
 
     A challenger with fewer pulls than the leader compares its empirical mean
     with an equally sized contiguous leader block. ``include_last_block=False``
-    preserves the source's exclusive upper bound on block starts. Set it to
+    uses an exclusive upper bound on block starts. Set it to
     True to sample uniformly from every possible contiguous block instead.
-    Forced exploration is disabled by default, matching the source snapshot.
+    Forced exploration is disabled by default.
     """
 
     def __init__(

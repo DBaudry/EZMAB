@@ -20,10 +20,9 @@ All bounded CVaR policies validate rewards against known support [0,1] by defaul
 with a Beta upper bonus. `CVaRThompsonSampling` requires the known finite support,
 with positive Dirichlet concentrations. Brown-UCB, MARAB and CVaR-UCB retain their
 separate confidence constructions; MARAB and CVaR-UCB take an explicit horizon.
-`CVaRRBSDA(upper_bonus=False)` disables the archived upper bonus.
+`CVaRRBSDA(upper_bonus=False)` disables the upper bonus.
 
-`run_cvar` reports cumulative arm-CVaR gaps. This is the archived **CVaR
-pseudo-regret**, not the CVaR of the learner's entire reward sequence.
+`run_cvar` reports cumulative arm-CVaR gaps. This is **CVaR pseudo-regret**, not the CVaR of the learner's entire reward sequence.
 
 ## Extreme rewards
 
@@ -35,11 +34,11 @@ median or selected quantile of batch maxima.
 
 `MaxMedian` uses the ceil(n_arm / minimum_count)-th largest observation.
 `ThresholdAscent` uses global top-reward thresholds and a Chernoff confidence
-index. `ExtremeHunter` and `ExtremeETC` implement the archived second-order Pareto
+index. `ExtremeHunter` and `ExtremeETC` implement a second-order Pareto
 index in log space, with explicit tail and confidence parameters. These are
 Pareto-tail methods; passing arbitrary finite rewards does not establish their
-statistical assumptions. Archived names N/r correspond to `exploration_pulls` and
-`tail_fraction`. A theoretical delta can be calculated explicitly from horizon
+statistical assumptions. `exploration_pulls` and `tail_fraction` set the
+estimation budget and tail fraction. A theoretical delta can be calculated explicitly from horizon
 and arm count; the default is .1.
 
 `SMAX` compares maxima with the latest equally sized leader block. MoMax/QoMax-SDA
@@ -47,8 +46,7 @@ track **conceptual batch lengths separately from actual reward counts**, queue e
 scalar pull, and can stop part-way through a batch. Undominated suffix maxima
 replace full batch histories. Strictly decreasing rewards remain a worst case
 for storage. Median MoMax is QoMax at quantile .5; no duplicate implementation
-is maintained. Quantile tie breaking recomputes the current scores rather than
-retaining stale cached statistics from the original tracker.
+is maintained. Quantile tie breaking recomputes the current scores.
 
 ## Changing environments
 
@@ -61,15 +59,14 @@ multiply **all** learning counts and sums by `discount` before adding the latest
 observation. `policy.stats` always contains actual undiscounted observations;
 `policy.learning` contains the forgetting statistics. Confidence functions and
 budgets can be supplied independently. The maintained default confidence budget
-is log(effective sample size), with a lower time bound of two. This fixes and
-standardizes inconsistent archived time/discount formulas; explicit callbacks
-can reproduce their exploration constants.
+is log(effective sample size), with a lower time bound of two. Explicit callbacks
+can supply other exploration constants.
 
 Gaussian forgetting TS defaults to unit observation variance and an improper
-prior. Pass `posterior=BetaBernoulliPosterior()` for the archived bounded DTS/SW-TS
+prior. Pass `posterior=BetaBernoulliPosterior()` for bounded DTS/SW-TS
 presets, or a proper Gaussian posterior to specify mu_0/sigma_0. Sliding-window
 KL-UCB and discounted KL-UCB default to Bernoulli divergence, matching their
-historical names; other models require an explicit divergence.
+bounded models; other models require an explicit divergence.
 
 EXP3.S and restarted EXP3 validate bounded [0,1] rewards by default, maintain
 stable log weights, and expose their sampling probabilities. Restart periods
@@ -92,7 +89,7 @@ cannot be recovered.
 information-ratio allocation. `BernoulliIDS` uses predictive mutual information;
 `GaussianVIDS` uses a variance surrogate. Default sampling uses 1,000 posterior
 draws per decision. `method='grid'` uses explicit quadrature with configurable
-`grid_size` and `grid_range`, mapping IDS_approx/VIDS_approx. Quadrature introduces
+`grid_size` and `grid_range`. Quadrature introduces
 approximation error; highly concentrated or singular priors can need a finer grid
 or sampling. Monte Carlo winner probabilities are estimates, not convergence
 certificates.
@@ -101,19 +98,18 @@ The allocation optimizer minimizes `(p @ delta)**2 / (p @ information)` over
 one/two-arm mixtures analytically. With zero information it selects minimum
 expected regret; zero expected regret has zero ratio. Bernoulli variance IDS
 uses a deterministic ratio by default, and Gaussian VIDS uses randomized
-allocations, matching the source variants. `randomized` makes the choice explicit.
-Optional `commit_threshold` reproduces the source's permanent learning-stop
-heuristic. **It is disabled by default**, avoiding accidental commitment from a
+allocations. `randomized` makes the choice explicit.
+Optional `commit_threshold` enables a permanent learning-stop heuristic. **It is disabled by default**, avoiding accidental commitment from a
 small Monte Carlo sample.
 
 IDS and GP-UCB require a proper prior. Gaussian defaults use N(0,1), independently
 of the improper default for ordinary Gaussian TS. `GPUCB(tuned=.9)` maps tuned
 GP-UCB. Gaussian/Bernoulli knowledge gradient uses an explicit horizon;
-`optimized=True` preserves the respective **archived KG* approximation** and
+`optimized=True` selects the respective **KG* approximation** and
 finite zero-gap guards. It is not an exact solution of the optimized KG problem.
 
 Ordinary TS and Bayes-UCB accept `initial_pulls=0` when the prior is proper,
-covering the IDS repository's prior-start variants. Improper Gaussian TS keeps
+allowing sampling from the prior before any observations. Improper Gaussian TS keeps
 initialization compulsory.
 
 ## Structured observations
@@ -124,7 +120,7 @@ so observing an arm teaches them about other arms through the features. Prior
 precision, prior mean and observation variance are explicit. `LinearUCB` uses
 ridge regularization. Linear TS, Bayes-UCB, GP-UCB (including tuned), and sampled
 VIDS use the same posterior component. The movie-feature input is an ordinary
-feature matrix; loading the archived MovieLens CSV files is an experiment concern.
+feature matrix supplied explicitly by the experiment.
 
 `FiniteModelIDS(n_arms, likelihoods, outcomes, prior=None)` maintains a posterior
 over a finite model set. The likelihood shape is models × arms × outcomes. Reward
@@ -140,19 +136,19 @@ Revenue policies sample one arm from an explicit allocation and expose
 with sum at most one. `RevenueBandit` checks the **reference** feasibility
 `sum(lambda / mean) <= 1`; policies do not receive unknown means.
 
-`MinimumRevenueAllocation` implements the archived `Fair` **sub-probability**
-allocation. `FairRevenuePolicy` assigns the remaining probability to its bandit
+`MinimumRevenueAllocation` computes a **sub-probability** allocation from
+minimum revenue targets. `FairRevenuePolicy` assigns the remaining probability to its bandit
 rule. `RevenueEstimator` offers greedy, UCB/LCB and KL-UCB/LCB estimates. This is a
 composable component rather than a standalone policy that returns incomplete
 probabilities. `RevenueBanditPolicy` implements the pure bandit selection rule.
 LagrangeBwK and BanditQ use their own allocation updates; the log-barrier simplex
 solver is bracketed and checked through its optimality conditions. `LagrangeBwK`
-defaults to the noncontextual covering instance of Slivkins et al.'s
+defaults to the noncontextual covering instance of the
 LagrangeCBwLC framework, with EXP3.P, Hedge, and a time resource. `eta` sets the
 Lagrangian radius; `delta` sets EXP3.P's confidence level (default `1/max(2,T)`).
-`variant="archived"` explicitly retains the old fairbandits equations, including
-their discrepancies. `BanditQ` retains the author's bandit-feedback equations
-with `V=sqrt(T)`. See the [paper comparison](revenue-paper-audit.md) for formulas,
+`variant="archived"` selects an unscaled comparison game without the time
+resource, with a different update order and payoff normalization. `BanditQ` uses
+bandit-feedback updates with `V=sqrt(T)`. See the [paper comparison](revenue-paper-audit.md) for formulas,
 independent checks and finite-budget results. RevenueETC
 keeps separate phase counts and estimates. AnytimeRevenueETC handles zero
 constraints and zero-probability phases explicitly.
@@ -176,6 +172,6 @@ per-observation divergences. Forgetting statistics, linear posteriors, optimal-a
 moments and revenue estimators are separate reusable components.
 `AffineDivergence()` gives Rademacher KL through a Bernoulli transform.
 `BinarizedPolicy` can adapt a supplied inner policy, with raw rewards kept in logs;
-`BinarizedIMED` is the archived bounded IMED preset. `IndexPolicy` and
+`BinarizedIMED` applies IMED to bounded binarized rewards. `IndexPolicy` and
 `ForgettingIndexPolicy` expose callback-based selection frameworks. Arbitrary
 callbacks require Python construction rather than JSON recipes.

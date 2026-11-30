@@ -53,7 +53,7 @@ class DiscountedUCB(_ForgettingUCB):
 
 
 class SlidingWindowKLUCB(SlidingWindowUCB):
-    """Bernoulli KL by historical convention; pass divergence for another model."""
+    """Bernoulli KL by default; pass divergence for another model."""
 
     def __init__(self, n_arms, window=200, *, divergence=None, budget=None):
         super().__init__(

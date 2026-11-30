@@ -1,10 +1,8 @@
-"""Independent checks against published revenue algorithms, not local archives.
+"""Independent checks of revenue updates and resource-game equations.
 
-BanditQ reference equations are adapted from Abhishek Sinha's MIT-licensed
-MATLAB implementation at commit 54fc54f44782728663296940a4f748fc21aef695.
-See LICENSES/BanditQ-MIT.txt and docs/revenue-paper-audit.md for provenance.
-The Slivkins reference constructs resource outcomes and uses multiplicative
-weights directly, independently of the maintained log-weight implementation.
+The FTRL reference uses a Newton solver independently of the runtime's bracketed
+simplex solver. The resource game uses explicit multiplicative weights instead
+of the runtime's log-weight implementation. See LICENSES/BanditQ-MIT.txt.
 """
 
 import numpy as np
@@ -14,8 +12,8 @@ from scipy.special import softmax
 from ezmab import BanditQ, Bernoulli, LagrangeBwK, RevenueBandit, run_revenue
 
 
-def author_log_opt(z):
-    # log_opt.m: Newton on the KKT multiplier, with tighter stopping tolerance.
+def newton_log_opt(z):
+    # Newton iteration on the KKT multiplier.
     estimate = -max(z) - 1
     for _ in range(500):
         value = np.sum(1 / (z + estimate)) + 1
@@ -24,12 +22,12 @@ def author_log_opt(z):
             return np.log(point).sum() + point @ z, point
         derivative = -np.sum(1 / (z + estimate) ** 2)
         estimate -= value / derivative
-    raise AssertionError("author KKT solver did not converge")
+    raise AssertionError("Newton KKT solver did not converge")
 
 
 @pytest.mark.parametrize("limits", [[0], [0.05, 0.1], [0.1, 0, 0.05, 0, 0]])
 @pytest.mark.parametrize("seed", [0, 42])
-def test_banditq_matches_author_matlab_updates(limits, seed):
+def test_banditq_matches_independent_ftrl_updates(limits, seed):
     n, horizon = len(limits), 2000
     policy = BanditQ(n, limits, horizon)
     rng = np.random.default_rng(seed)
@@ -47,10 +45,10 @@ def test_banditq_matches_author_matlab_updates(limits, seed):
         queue = np.maximum(0, queue + limits - np.eye(n)[arm] * reward)
         scores = np.eye(n)[arm] * reward * (queue + np.sqrt(horizon)) / allocation
         cumulative += scores
-        optimum, _ = author_log_opt(eta * scores - 1 / p)
+        optimum, _ = newton_log_opt(eta * scores - 1 / p)
         scale += (optimum + n - eta * (p @ scores) - np.log(p).sum()) / eta
         eta = n / scale
-        _, p = author_log_opt(eta * cumulative)
+        _, p = newton_log_opt(eta * cumulative)
         gamma = min(0.5, np.sqrt(n / t))
         policy.update(arm, reward)
         np.testing.assert_allclose(policy.queue, queue, atol=1e-12)

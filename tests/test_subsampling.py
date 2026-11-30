@@ -1,4 +1,4 @@
-"""SDA round semantics, history storage, and frozen historical action traces."""
+"""SDA round semantics, history storage, and frozen action traces."""
 
 import json
 from pathlib import Path
@@ -34,7 +34,7 @@ def _case_id(case):
 
 
 @pytest.mark.parametrize("case", REFERENCE["cases"], ids=_case_id)
-def test_actions_and_observations_match_frozen_historical_traces(case):
+def test_actions_and_observations_match_frozen_traces(case):
     problem = REFERENCE["problems"][case["problem"]]
     environment = StationaryBandit([
         TapeArm(mean, rewards)
@@ -45,7 +45,7 @@ def test_actions_and_observations_match_frozen_historical_traces(case):
         "sqrt_log": sqrt_log_exploration,
         "constant_3_5": lambda r: 3.5,
     }[case["forced_exploration"]]
-    policy_type = RBSDA if case["policy"] == "RB_SDA" else LBSDA
+    policy_type = RBSDA if case["policy"] == "RBSDA" else LBSDA
     policy = policy_type(environment.n_arms, forced_exploration=exploration)
     result = run(environment, policy, case["horizon"], seed=case["seed"])
     np.testing.assert_array_equal(result.actions, case["actions"])

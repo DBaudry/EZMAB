@@ -1,7 +1,6 @@
 """Render the policy READMEs and bibliography from the checked-in attribution data.
 
-Run with --check in CI. This tool is offline and does not import the library or
-read the historical Context snapshots.
+Run with --check in CI. This offline tool reads only the checked-in catalog.
 """
 
 from __future__ import annotations
@@ -18,9 +17,9 @@ NOTICE = (
 )
 RELATIONSHIPS = {
     "algorithm": "Published algorithm or model-specific specialization",
-    "adaptation": "Adaptation; differences from the cited source are explicit below",
+    "adaptation": "Adaptation; differences from the cited paper are explicit below",
     "implementation_variant": "Implementation variant of the cited algorithm",
-    "prototype": "Historical prototype; no separate paper origin is asserted",
+    "prototype": "Experimental prototype; no separate paper origin is asserted",
     "framework": "Reusable policy interface or adapter",
     "baseline": "Generic baseline; no unique origin is asserted",
 }
@@ -56,11 +55,11 @@ def render_setting(setting: dict, data: dict) -> str:
         "[All settings](../README.md) · [Bibliography](../../references.md) · "
         "[BibTeX](../../references.bib)",
         setting["description"],
-        "Every entry names its canonical import, source relationship and model "
+        "Every entry names its canonical import, paper relationship and model "
         "qualifications. A paper citation does not imply a guarantee for every "
         "parameter choice. Earlier family paths and top-level imports remain "
         "supported within the `ezmab` namespace.",
-        "| Policy | Family | Source relationship |",
+        "| Policy | Family | Paper relationship |",
         "| --- | --- | --- |",
     ]
     for policy in entries:
@@ -95,13 +94,6 @@ def render_setting(setting: dict, data: dict) -> str:
                 f"**Variant `{variant['name']}`** ({variant['relationship']}): "
                 f"{variant['notes']} Sources: {references}."
             )
-        if policy["historical_names"]:
-            lines.append(
-                "Historical entry points: "
-                + ", ".join(f"`{n}`" for n in policy["historical_names"])
-                + ". See the [complete source inventory](../../policy_coverage.md) "
-                "for repository and class locations."
-            )
     return join_blocks(lines)
 
 
@@ -115,9 +107,7 @@ def render_index(data: dict) -> str:
         f"This index covers **{len(data['policies'])} public policies** and "
         f"**{len(data['references'])} references**. Sources were checked against "
         f"papers, proceedings or author manuscripts on {data['verified_on']}. "
-        "The abstract `Policy` interface is shared infrastructure. The "
-        "[historical inventory](../policy_coverage.md) separately maps all 357 "
-        "archived entry points, including duplicate names and components.",
+        "The abstract `Policy` interface is shared infrastructure.",
         "[Full bibliography](../references.md) · [BibTeX](../references.bib) · "
         "[Machine-readable catalog](../policy_references.json) · "
         "[Defaults and assumptions](../algorithms.md)",
@@ -138,7 +128,7 @@ def render_index(data: dict) -> str:
             "An **origin** reference introduces an algorithm; an **analysis** "
             "reference studies it. A **building block** supplies a bound, "
             "posterior or optimization rule. Adaptations, implementation variants "
-            "and historical prototypes are labeled individually. Generic baselines "
+            "and experimental prototypes are labeled individually. Generic baselines "
             "and adapters receive background references without inventing a unique "
             "origin. A citation is separate from code licensing; see "
             "[third-party notices](../../THIRD_PARTY_NOTICES.md).",
@@ -160,9 +150,7 @@ def render_index(data: dict) -> str:
             "from ezmab.policies.nonstationary.optimism import SlidingWindowUCB\n"
             "from ezmab.policies.risk.sampling import CVaRNPTS\n```",
             "Top-level and previous family imports within `ezmab` resolve to the same "
-            "class objects through compatibility reexports. See the "
-            "[package rename notes](../migration.md#package-name) when updating "
-            "older package imports. New code should use "
+            "class objects through compatibility reexports. New code should use "
             "the setting hierarchy. Limited-memory stationary SDA lives in "
             "`mab.subsampling`; sliding-window SDA lives in "
             "`nonstationary.subsampling`.",
@@ -170,8 +158,8 @@ def render_index(data: dict) -> str:
             "run `python tools/generate_policy_docs.py`. "
             "`python tools/generate_policy_docs.py --check` detects stale "
             "documentation. Tests require every public policy to have an entry "
-            "and verify canonical and legacy imports. No historical checkout or "
-            "network access is needed to generate or validate this catalog.",
+            "and verify canonical and compatibility imports. Generation and "
+            "validation use only files included in this repository.",
         ]
     )
     # Keep Markdown table rows adjacent; other blocks have blank separators.

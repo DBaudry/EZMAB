@@ -1,4 +1,4 @@
-"""Windowed SDA, with legacy exports for stationary limited-memory SDA."""
+"""Windowed SDA and compatibility exports for stationary limited-memory SDA."""
 
 from ezmab.policies.mab.subsampling._schedules import (
     cube_log_exploration,

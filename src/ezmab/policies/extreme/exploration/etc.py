@@ -7,7 +7,7 @@ from ezmab.policies.extreme._statistics import block_max_quantile
 
 
 class UniformExploration(Policy):
-    """Deterministic round-robin allocation (legacy Uniform_Exploration)."""
+    """Deterministic round-robin allocation."""
 
     def select(self, rng):
         return self.stats.n_observations % self.n_arms

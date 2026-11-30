@@ -1,4 +1,4 @@
-"""Frozen historical source traces; tests do not import archived repositories."""
+"""Seeded regression traces for stationary policy actions and rewards."""
 
 import json
 from pathlib import Path
@@ -14,14 +14,14 @@ from ezmab.components import PowerDecay
 
 DATA = json.loads((Path(__file__).parent / "fixtures/policy_reference.json").read_text())
 FACTORIES = {
-    "NPTS": NPTS, "BDS": BDS, "RDS": RDS, "Generalized_NPTS": GeneralizedNPTS,
-    "vanilla_bootstrap": BootstrapThompsonSampling, "ReBoot": ReBoot, "ReBootG": ReBootG,
-    "IMED": IMED, "SGB": SGB, "SGB_decay": lambda n: ScheduledSGB(n, PowerDecay()), "SAMBA": SAMBA,
+    "NPTS": NPTS, "BDS": BDS, "RDS": RDS, "GeneralizedNPTS": GeneralizedNPTS,
+    "BootstrapThompsonSampling": BootstrapThompsonSampling, "ReBoot": ReBoot, "ReBootG": ReBootG,
+    "IMED": IMED, "SGB": SGB, "ScheduledSGB": lambda n: ScheduledSGB(n, PowerDecay()), "SAMBA": SAMBA,
 }
 
 
 @pytest.mark.parametrize("case", DATA["cases"], ids=lambda c: f"{c['policy']}-{c['problem']}-{c['seed']}")
-def test_migrated_policy_matches_archived_action_and_reward_trace(case):
+def test_policy_matches_frozen_action_and_reward_trace(case):
     problem = DATA["problems"][case["problem"]]
     policy = FACTORIES[case["policy"]](len(problem["means"]))
     rng = np.random.default_rng(np.random.SeedSequence(case["seed"]).spawn(2)[1])

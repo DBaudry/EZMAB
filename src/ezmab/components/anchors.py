@@ -20,7 +20,7 @@ class FixedAnchor:
 
 @dataclass(frozen=True)
 class GapAnchor:
-    """Historical BDS/RDS anchor, optionally floored above observed maxima."""
+    """BDS/RDS anchor, optionally floored above observed maxima."""
 
     rho: object = 1.0
     margin: float | None = None

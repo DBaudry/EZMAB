@@ -6,9 +6,9 @@
 
 Known fixed action features and a shared unknown linear Gaussian parameter. The library does not expose a changing-context protocol or a general kernel GP model.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
-| Policy | Family | Source relationship |
+| Policy | Family | Paper relationship |
 | --- | --- | --- |
 | [LinearThompsonSampling](#linearthompsonsampling) | `sampling` | adaptation |
 | [LinearUCB](#linearucb) | `optimism` | algorithm |
@@ -20,7 +20,7 @@ Every entry names its canonical import, source relationship and model qualificat
 
 Draw one shared Gaussian regression parameter and score all known action features.
 
-**Family:** `sampling`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `sampling`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.linear.sampling import LinearThompsonSampling
@@ -35,8 +35,6 @@ Sources:
 - [Agrawal and Goyal (2013)](../../references.md#lints2013) — building block; Linear Thompson sampling.
 
 - [Thompson (1933)](../../references.md#thompson1933) — building block.
-
-Historical entry points: `TS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## LinearUCB
 
@@ -56,13 +54,11 @@ Sources:
 
 - [Li et al. (2010)](../../references.md#linucb2010) — origin; LinUCB.
 
-Historical entry points: `LinUCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## LinearBayesUCB
 
 Posterior-quantile optimism with a shared linear Gaussian posterior.
 
-**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.linear.optimism import LinearBayesUCB
@@ -76,13 +72,11 @@ Sources:
 
 - [Kaufmann et al. (2012)](../../references.md#bayesucb2012) — building block; Posterior quantiles and linear models.
 
-Historical entry points: `BayesUCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## LinearGPUCB
 
 GP-UCB-style optimism from a shared finite-dimensional linear posterior.
 
-**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.linear.optimism import LinearGPUCB
@@ -90,13 +84,11 @@ from ezmab.policies.linear.optimism import LinearGPUCB
 
 [Implementation](../../../src/ezmab/policies/linear/optimism/gaussian.py)
 
-This is the linear-kernel specialization with known fixed features; tuned retains a historical exploration heuristic.
+This is the linear-kernel specialization with known fixed features; tuned selects an exploration heuristic.
 
 Sources:
 
 - [Srinivas et al. (2010)](../../references.md#gpucb2010) — building block; Linear kernel specialization.
-
-Historical entry points: `GPUCB`, `Tuned_GPUCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## LinearVIDS
 
@@ -115,5 +107,3 @@ Draws reflect correlations across arms. Monte Carlo moments, deterministic/rando
 Sources:
 
 - [Russo and Van Roy (2018)](../../references.md#ids2018) — origin; Variance-based IDS; linear models.
-
-Historical entry points: `VIDS_sample`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.

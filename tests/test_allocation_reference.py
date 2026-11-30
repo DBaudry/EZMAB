@@ -1,4 +1,4 @@
-"""Regression against original allocation equations, independent of new helpers."""
+"""Regression against fixed allocation sequences, independent of runtime helpers."""
 
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ DATA = json.loads(
 
 
 @pytest.mark.parametrize("case", DATA["cases"], ids=lambda case: case["policy"])
-def test_allocation_matches_archived_play_update_trace(case):
+def test_allocation_matches_frozen_play_update_trace(case):
     cls = {"BanditQ": BanditQ, "LagrangeBwK": LagrangeBwK}[case["policy"]]
     parameters = {"variant": "archived"} if case["policy"] == "LagrangeBwK" else {}
     policy = cls(

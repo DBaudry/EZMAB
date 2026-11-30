@@ -6,9 +6,9 @@
 
 Maximize reward while targeting minimum expected revenue for each arm. Rewards are supported in [0,1]. Realized shortfalls, expected pathwise shortfalls, per-round violations and paper long-term metrics are distinct.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
-| Policy | Family | Source relationship |
+| Policy | Family | Paper relationship |
 | --- | --- | --- |
 | [RevenueBanditPolicy](#revenuebanditpolicy) | `optimism` | adaptation |
 | [FairRevenuePolicy](#fairrevenuepolicy) | `optimism` | algorithm |
@@ -21,7 +21,7 @@ Every entry names its canonical import, source relationship and model qualificat
 
 Pure base-bandit allocation using a supplied revenue estimator.
 
-**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.revenue.optimism import RevenueBanditPolicy
@@ -36,8 +36,6 @@ Sources:
 - [Baudry et al. (2024)](../../references.md#revenue2024) — building block; RGB base bandit.
 
 - [Garivier and Cappé (2011)](../../references.md#klucb2011) — building block.
-
-Historical entry points: `Bandit`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## FairRevenuePolicy
 
@@ -63,8 +61,6 @@ Sources:
 
 **Variant `SPOC-style target`** (published target rule): Use LCB/KL-LCB target estimates and normalize=False to attempt optimistic fallback. Sources: [Baudry et al. (2024)](../../references.md#revenue2024).
 
-Historical entry points: `FairBandit`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## RevenueETC
 
 Four-phase revenue explore-then-commit rule with separate estimation phases.
@@ -77,19 +73,17 @@ from ezmab.policies.revenue.exploration import RevenueETC
 
 [Implementation](../../../src/ezmab/policies/revenue/exploration/etc.py)
 
-Phase counts, initialization and fixed horizon are explicit; consult the migration notes for historical corrections.
+Phase counts, initialization and fixed horizon are explicit. The four phases maintain separate estimates.
 
 Sources:
 
 - [Baudry et al. (2024)](../../references.md#revenue2024) — origin; Section 4.2 and Appendix B.4: phase-based SGOC.
 
-Historical entry points: `ETC`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## AnytimeRevenueETC
 
-Historical anytime mixture of revenue-estimation and exploitation phases.
+Anytime mixture of revenue-estimation and exploitation phases.
 
-**Family:** `exploration`. **Attribution:** Historical prototype; no separate paper origin is asserted
+**Family:** `exploration`. **Attribution:** Experimental prototype; no separate paper origin is asserted
 
 ```python
 from ezmab.policies.revenue.exploration import AnytimeRevenueETC
@@ -97,19 +91,17 @@ from ezmab.policies.revenue.exploration import AnytimeRevenueETC
 
 [Implementation](../../../src/ezmab/policies/revenue/exploration/etc.py)
 
-ETCAnytime from the companion source is retained; it is not identified with the fixed-horizon P-SGOC theorem.
+This anytime extension is distinct from the fixed-horizon P-SGOC algorithm.
 
 Sources:
 
 - [Baudry et al. (2024)](../../references.md#revenue2024) — building block; Greedy target allocation and phased RGB.
 
-Historical entry points: `ETCAnytime`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## LagrangeBwK
 
 Noncontextual covering specialization of the LagrangeCBwLC primal–dual framework.
 
-**Family:** `primal_dual`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `primal_dual`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.revenue.primal_dual import LagrangeBwK
@@ -117,7 +109,7 @@ from ezmab.policies.revenue.primal_dual import LagrangeBwK
 
 [Implementation](../../../src/ezmab/policies/revenue/primal_dual/allocation.py)
 
-Default uses EXP3.P, Hedge, a time resource and normalized payoffs. The class name is historical: covering requires the later Slivkins framework. eta uses a documented budget-dependent regret proxy, not a finite-sample certificate.
+Default uses EXP3.P, Hedge, a time resource and normalized payoffs. Covering constraints use the LagrangeCBwLC framework; eta uses a budget-dependent regret proxy rather than a finite-sample certificate.
 
 Sources:
 
@@ -125,9 +117,7 @@ Sources:
 
 - [Immorlica et al. (2022)](../../references.md#bwk2022) — building block; Original packing-only LagrangeBwK framework.
 
-**Variant `variant="archived"`** (historical adaptation): Preserves the original fairbandits equations, including the discrepancies identified in docs/revenue-paper-audit.md. Sources: [Baudry et al. (2024)](../../references.md#revenue2024).
-
-Historical entry points: `LagrangeBwK`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
+**Variant `variant="archived"`** (implementation variant): Selects an unscaled comparison game without the time resource; its update order and payoff normalization differ from the default. See docs/revenue-paper-audit.md. Sources: [Baudry et al. (2024)](../../references.md#revenue2024).
 
 ## BanditQ
 
@@ -141,12 +131,10 @@ from ezmab.policies.revenue.primal_dual import BanditQ
 
 [Implementation](../../../src/ezmab/policies/revenue/primal_dual/allocation.py)
 
-Uses V=sqrt(horizon) and [0,1] library rewards. Independent update checks match the author’s MATLAB implementation; this is not a per-round revenue guarantee.
+Uses V=sqrt(horizon) and [0,1] library rewards. Independent Newton/FTRL checks verify the update equations; this is not a per-round revenue guarantee.
 
 Sources:
 
 - [Sinha (2024)](../../references.md#banditq2024) — origin; Appendix G, Algorithm 2: bandit feedback.
 
 - [Putta and Agrawal (2022)](../../references.md#scalefree2022) — building block; Scale-free log-barrier FTRL.
-
-Historical entry points: `BanditQ`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.

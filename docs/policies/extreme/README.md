@@ -6,9 +6,9 @@
 
 Maximize the largest observed reward. Tail-model assumptions, quantiles of batch maxima and actual pull budgets are explicit. Mean regret is not the objective.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
-| Policy | Family | Source relationship |
+| Policy | Family | Paper relationship |
 | --- | --- | --- |
 | [UniformExploration](#uniformexploration) | `exploration` | baseline |
 | [ExtremeExploreThenCommit](#extremeexplorethencommit) | `exploration` | baseline |
@@ -41,8 +41,6 @@ Sources:
 
 - [Baudry et al. (2022)](../../references.md#extreme2022) — implementation source; Experimental comparisons.
 
-Historical entry points: `Uniform_Exploration`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## ExtremeExploreThenCommit
 
 Explore each arm a fixed number of times, then commit using a supplied statistic.
@@ -60,8 +58,6 @@ The default statistic is the maximum. These generic baselines are not the QoMax-
 Sources:
 
 - [Baudry et al. (2022)](../../references.md#extreme2022) — building block; Explore-then-commit comparisons.
-
-Historical entry points: `ETC`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## SimpleExtremeETC
 
@@ -81,8 +77,6 @@ Sources:
 
 - [Baudry et al. (2022)](../../references.md#extreme2022) — building block; Explore-then-commit comparisons.
 
-Historical entry points: `simple_ETC`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## QoMaxETC
 
 Explore then commit using a quantile of independent batch maxima.
@@ -98,8 +92,6 @@ from ezmab.policies.extreme.exploration import QoMaxETC
 Sources:
 
 - [Baudry et al. (2022)](../../references.md#extreme2022) — origin; QoMax-ETC.
-
-Historical entry points: `QoMax_ETC`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## MoMaxETC
 
@@ -118,8 +110,6 @@ MoMax is quantile 0.5 of the same block-maxima statistic, not a separate origina
 Sources:
 
 - [Baudry et al. (2022)](../../references.md#extreme2022) — building block; Quantile-of-maxima construction.
-
-Historical entry points: `MoMax_ETC`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## QoMaxSDA
 
@@ -141,8 +131,6 @@ Sources:
 
 - [Baudry et al. (2021)](../../references.md#limited2021) — building block; Last-block subsampling.
 
-Historical entry points: `QoMax_SDA`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## MoMaxSDA
 
 Median-of-maxima specialization of QoMaxSDA.
@@ -161,13 +149,11 @@ Sources:
 
 - [Baudry et al. (2022)](../../references.md#extreme2022) — building block; QoMax-SDA.
 
-Historical entry points: `MoMax_SDA`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## SMAX
 
 Local subsample-maximum adaptation of last-block SDA.
 
-**Family:** `subsampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
+**Family:** `subsampling`. **Attribution:** Experimental prototype; no separate paper origin is asserted
 
 ```python
 from ezmab.policies.extreme.subsampling import SMAX
@@ -175,15 +161,13 @@ from ezmab.policies.extreme.subsampling import SMAX
 
 [Implementation](../../../src/ezmab/policies/extreme/subsampling/sda.py)
 
-SMAX is explicitly described as a basic LB-SDA adaptation in the archived code; no standalone originating paper is assigned.
+Compares a challenger maximum with the latest equally sized leader block. No standalone originating paper is assigned to this adaptation.
 
 Sources:
 
 - [Baudry et al. (2021)](../../references.md#limited2021) — building block; LB-SDA.
 
 - [Baudry et al. (2022)](../../references.md#extreme2022) — implementation source; Companion extreme-bandit experiments.
-
-Historical entry points: `SMAX`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## MaxMedian
 
@@ -201,8 +185,6 @@ Sources:
 
 - [Bhatt et al. (2021)](../../references.md#maxmedian2021) — origin; Max-Median.
 
-Historical entry points: `MaxMedian`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## ThresholdAscent
 
 Adaptive global reward thresholds with exceedance-count confidence bounds.
@@ -218,8 +200,6 @@ from ezmab.policies.extreme.optimism import ThresholdAscent
 Sources:
 
 - [Streeter and Smith (2006)](../../references.md#threshold2006) — origin; ThresholdAscent.
-
-Historical entry points: `Threshold_Ascent`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## ExtremeHunter
 
@@ -241,8 +221,6 @@ Sources:
 
 - [Achab et al. (2017)](../../references.md#hunter2017) — analysis; Refined analysis and implementation details.
 
-Historical entry points: `ExtremeHunter`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## ExtremeETC
 
 Explore then commit using the second-order Pareto tail index.
@@ -260,5 +238,3 @@ Sources:
 - [Achab et al. (2017)](../../references.md#hunter2017) — origin; ExtremeETC.
 
 - [Carpentier and Valko (2014)](../../references.md#hunter2014) — building block; ExtremeHunter tail index.
-
-Historical entry points: `ExtremeETC`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.

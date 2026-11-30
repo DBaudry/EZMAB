@@ -6,7 +6,7 @@ from ezmab.policies.nonstationary._base import _ForgettingPolicy
 
 
 class ForgettingIndexPolicy(_ForgettingPolicy):
-    """Historical window/discount index framework with a learning-state callback."""
+    """Window/discount index framework with a learning-state callback."""
 
     def __init__(self, n_arms, index, *, window=None, discount=None, stochastic=False):
         super().__init__(n_arms, window=window, discount=discount)

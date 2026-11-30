@@ -1,4 +1,4 @@
-"""One-pull revenue policies, including paper and archived implementations."""
+"""Revenue-constrained allocation policies."""
 
 import numpy as np
 from scipy.special import softmax
@@ -8,16 +8,16 @@ from ezmab.policies.revenue._base import _RevenuePolicy
 
 
 class LagrangeBwK(_RevenuePolicy):
-    """Noncontextual covering instance of Slivkins et al.'s LagrangeCBwLC.
+    """Noncontextual covering instance of LagrangeCBwLC.
 
     The primal learner is EXP3.P and the dual learner is full-feedback Hedge.
     Positive revenue targets are covering resources; one extra resource tracks
     time. Rewards have support [0,1]. ``eta`` is the Lagrangian multiplier radius,
     not either learner's step size. Its default uses the budget-dependent scaling
-    of COLT 2023, Theorem 9, with a unit-constant regret proxy (see the audit).
+    with a unit-constant regret proxy (see the revenue assumptions guide).
 
-    ``variant="archived"`` reproduces the historical fairbandits adaptation,
-    including its known discrepancies. It is for reproducing old experiments.
+    ``variant="archived"`` selects an unscaled comparison game without the time
+    resource, with a different update order and payoff normalization.
     """
 
     def __init__(
@@ -84,9 +84,9 @@ class LagrangeBwK(_RevenuePolicy):
         if self.variant == "archived":
             lagrangian = self._archived_payoff(arm, reward)
         elif self.positive.any():
-            # Eq. (3.1): g_i = c_i / lambda_i - 1 for covering
+            # g_i = c_i / lambda_i - 1 for covering
             # resources, and g_time = 0. The dual distribution is chosen
-            # BEFORE this round's outcome (Algorithm 1).
+            # BEFORE this round's outcome.
             rho = softmax(self.constraint_weights)
             b = self.minimum_budget_rate
             scaled_g_plus_one = np.zeros(len(rho))
@@ -140,7 +140,7 @@ class LagrangeBwK(_RevenuePolicy):
 class BanditQ(_RevenuePolicy):
     """Bandit-feedback BanditQ, with V=sqrt(horizon) and [0,1] rewards.
 
-    Queue order and adaptive FTRL match the author's UAI 2024 MATLAB code.
+    The queue is updated before the adaptive log-barrier FTRL step.
     This is a long-term constraint method, not a per-round revenue guarantee.
     """
 

@@ -1,10 +1,9 @@
 # EZ MAB
 
-A reusable Python library for the bandit algorithms developed across the historical
-research repositories: stochastic MAB, CVaR, extreme rewards, changing environments,
-information-directed sampling, linear and finite latent models, and revenue constraints.
-The original snapshots remain unchanged in the locally ignored `Context/` folder.
-The installed package runs independently of them.
+A Python library for stochastic bandits, CVaR, extreme rewards, changing
+environments, information-directed sampling, shared linear and finite latent
+models, and revenue constraints. Policies combine reusable statistical components
+with reproducible simulation and evaluation.
 
 ## Install
 
@@ -53,7 +52,7 @@ explicit labels for local variants. The [bibliography](docs/references.md) and
 | Lower-tail reward CVaR | `CVaRBandit` / `run_cvar` | CVaR-NPTS, bootstrap, finite-support TS, Brown-UCB, MARAB, CVaR-UCB, CVaR-RB-SDA |
 | Maximum observed reward | `ExtremeBandit` / `run_extreme` | ExtremeHunter/ETC, MoMax/QoMax ETC/SDA, SMAX, MaxMedian, ThresholdAscent |
 | Changing expected rewards | `PiecewiseStationaryBandit` / `run_nonstationary` | Sliding-window/discounted TS and UCB/KL-UCB, EXP3.S, restarted EXP3, CUSUM, monitored UCB, SW-SDA |
-| Bayesian information | `StationaryBandit` / `run` | IDS/VIDS by posterior sampling or quadrature, GP-UCB, knowledge gradient and archived KG* approximations |
+| Bayesian information | `StationaryBandit` / `run` | IDS/VIDS by posterior sampling or quadrature, GP-UCB, knowledge gradient and KG* approximations |
 | Shared linear parameter | `LinearGaussianBandit` / `run` | Linear TS, UCB, Bayes-UCB, GP-UCB and VIDS |
 | Finite latent models | `FiniteModelBandit` / `run` | Exact finite-model IDS |
 | Per-arm revenue targets | `RevenueBandit` / `run_revenue` | Fair allocation/bandit, LagrangeBwK, BanditQ, fixed-horizon and anytime revenue ETC |
@@ -76,7 +75,7 @@ pseudo-regret. Revenue results include actual per-arm revenue and target shortfa
 ```text
 src/ezmab/
   components/       # Confidence bounds, posteriors, divergences, anchors, information, allocations
-  distributions/    # All historical reward families and mixtures
+  distributions/    # Scalar reward families and mixtures
   environments/     # Reward generation, structured inputs, objective references
   policies/
     mab/             # Stationary independent-arm mean reward
@@ -99,14 +98,12 @@ experiments/        # Reproducible, editable JSON configurations and drivers
 examples/           # Small demonstrations
 tests/             # Source and installed-wheel checks
 docs/              # Architecture, assumptions, coverage and release work
-tools/             # Source audits, reference fixtures and policy documentation generator
-Context/            # Local historical snapshots, ignored by Git
+tools/             # Policy documentation generator
 outputs/            # Generated results, ignored by Git
 ```
 
 Earlier policy family paths remain available under `ezmab` through compatibility
-reexports. See the [package rename notes](docs/migration.md#package-name) for updating
-older imports. New code can use
+reexports. New code can use
 `ezmab.policies.mab.optimism` or, for example,
 `ezmab.policies.nonstationary.optimism`. The setting comes first, then the
 action rule. Shared statistical components avoid copying the library into each
@@ -127,10 +124,10 @@ seeds, sample standard errors, recipes and software/source metadata. Use a new
 output directory each time. The [extension driver](experiments/extensions/README.md)
 supports filtering by objective or policy.
 
-The [source inventory](docs/policy_coverage.md) maps **357 historical policy entry
-points** to maintained policies, explicit variants, components or abstract interfaces.
-The suite includes 170 frozen stationary traces and two allocation traces, tests of every public concrete
-policy, analytic objective checks, numerical solver checks, and package installation
-checks. [CI](.github/workflows/tests.yml) tests Python 3.10/3.13 and NumPy 1/2.
-See [validation and release work](docs/release.md) for what has been run and what
-remains before publishing a release.
+The suite checks every public concrete policy, 170 frozen stationary traces and
+two allocation traces, analytic objective cases, numerical solvers, configuration
+recipes and saved result replay. All test inputs and expected traces are included
+in this repository. [CI](.github/workflows/tests.yml) tests Python 3.10/3.13 and
+NumPy 1/2, including installed-wheel execution. See
+[validation and release work](docs/release.md) for completed checks and remaining
+release tasks. Policy attribution is collected in the [bibliography](docs/references.md).

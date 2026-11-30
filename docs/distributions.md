@@ -42,49 +42,20 @@ infinite mean, but `StationaryBandit` rejects non-finite means because stationar
 mean pseudo-regret would be undefined. Infinite variance with a finite mean is
 allowed; choosing a suitable policy assumption remains explicit.
 
-## Legacy mappings and corrections
+## Mixtures, clipping and tail splices
 
-The catalogue covers the reward types in the archived `arms.py` files,
-including the CVaR and misspecification experiments.
+`clipped_gaussian_mixture(means,stds,weights)` mixes clipped Gaussian laws and
+includes the endpoint atoms. `conditioned_gaussian_mixture` conditions a whole
+Gaussian mixture on an interval: the component weights change in proportion to
+their acceptance probabilities. This differs from mixing individually truncated
+laws while retaining the original weights.
 
-| Historical name | Maintained equivalent |
-| --- | --- |
-| ArmBernoulli, ArmRademacher, ArmBeta, ArmGaussian | Bernoulli, Rademacher, Beta, Gaussian |
-| ArmLogGaussian | LogNormal; fixes the unsupported keyword in the old constructor |
-| ArmMultinomial / ArmFinite | FiniteSupport, a scalar categorical reward law |
-| ArmEmpirical, ArmDirac / dirac | Empirical, Dirac |
-| ArmExponential / ArmNegativeExponential | Exponential / NegativeExponential |
-| ArmPoisson | Poisson |
-| ArmPareto in ultimate_npts / unified_MED_TS | **Lomax** matches the sampled law; the old reported mean was a Type I Pareto mean |
-| ArmPareto in mab, with parameter C | Pareto(shape=alpha,scale=C**(1/alpha)) |
-| ArmTG | ClippedGaussian; despite creating a truncnorm object, the source samples and clips a Gaussian |
-| ArmBimodTG | `clipped_gaussian_mixture(means,stds,weights)` |
-| ArmRTG | `ClippedGaussian(loc,scale,lower=-inf,upper=0)`; its true mean is generally not zero |
-| ArmCBTG | `conditioned_gaussian_mixture(means,stds,weights)` |
-| ArmGaussianMixture / ArmMixture | GaussianMixture / Mixture; corrected moments and explicit RNG |
-| ArmGenNorm | GeneralizedNormal; actual finite mean and variance |
-| ArmGaussianMisspecifiedLaplace | AsymmetricLaplace when enabled; Gaussian when disabled |
+`GaussianParetoTail` and `GaussianExponentialTail` replace the upper tail of a
+Gaussian body with a normalized, density-continuous tail. An ordinary `Mixture`
+with Gaussian and Lomax/Exponential components instead describes contamination
+across the whole support. These are distinct sampling laws; their means and
+variances follow the selected construction.
 
-`conditioned_gaussian_mixture` reproduces rejection sampling of the whole
-mixture: component weights change in proportion to their acceptance
-probabilities. It is different from mixing individually truncated laws with
-the original weights. `clipped_gaussian_mixture` reproduces a mixture of clipped
-Gaussian draws and includes the endpoint atoms.
-
-The old Gaussian/Pareto and Gaussian/exponential misspecification classes
-describe a splice but actually sample an **untruncated mixture**, with incorrect
-declared moments. The new `GaussianParetoTail` and `GaussianExponentialTail`
-implement their stated tail replacement with normalized, density-continuous
-splices. They are intentional corrections, not identical samplers.
-
-To recreate the old sampled contamination law explicitly, use `Mixture` with
-an ordinary `Gaussian` and `Lomax` or `Exponential`. For the Pareto case, with
-z=(breakpoint-loc)/scale, the old component weights are proportional to
-`[Phi(z), breakpoint/shape * phi(z)/scale]`; for the exponential case they are
-proportional to `[Phi(z), tail_scale/scale * phi(z)/scale]`. These correspond to
-the archived implementations' formulas; the mixture's reported moments now
-match its sampling law. Use positive parameters and explicit normalization.
-
-The distribution catalogue is separate from the policy catalogue. Making a
-CVaR reward law available does not implement CVaR regret or turn a mean-reward
-policy into a CVaR policy.
+The distribution catalogue is separate from the policy catalogue. A reward law
+can be used with different objectives, while each policy's support, moment and
+posterior assumptions remain explicit.

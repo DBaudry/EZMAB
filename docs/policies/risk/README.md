@@ -6,9 +6,9 @@
 
 Maximize the CVaR of each selected arm’s reward law. alpha is the worst-tail probability mass; it is not a loss-tail confidence level. Bounded methods default to support [0,1].
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
-| Policy | Family | Source relationship |
+| Policy | Family | Paper relationship |
 | --- | --- | --- |
 | [CVaRNPTS](#cvarnpts) | `sampling` | algorithm |
 | [CVaRThompsonSampling](#cvarthompsonsampling) | `sampling` | algorithm |
@@ -36,8 +36,6 @@ Sources:
 
 - [Baudry et al. (2021)](../../references.md#cvar2021) — origin; Bounded CVaR Thompson sampling (B-CVTS).
 
-Historical entry points: `CVAR_NPTS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## CVaRThompsonSampling
 
 Dirichlet posterior sampling on an explicit known finite support, scored by CVaR.
@@ -54,13 +52,11 @@ Sources:
 
 - [Baudry et al. (2021)](../../references.md#cvar2021) — origin; Multinomial CVaR Thompson sampling (M-CVTS).
 
-Historical entry points: `CVAR_multinomial_TS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## CVaRBootstrap
 
-Archived empirical-CVaR bootstrap with a Beta upper bonus.
+Empirical-CVaR bootstrap with a Beta upper bonus.
 
-**Family:** `sampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
+**Family:** `sampling`. **Attribution:** Experimental prototype; no separate paper origin is asserted
 
 ```python
 from ezmab.policies.risk.sampling import CVaRBootstrap
@@ -68,19 +64,17 @@ from ezmab.policies.risk.sampling import CVaRBootstrap
 
 [Implementation](../../../src/ezmab/policies/risk/sampling/cvar.py)
 
-The CVAR_NPTSb heuristic is retained separately from B-CVTS; no distinct published optimality statement is assigned to it.
+This heuristic differs from B-CVTS; no distinct published optimality statement is assigned to it.
 
 Sources:
 
 - [Baudry et al. (2021)](../../references.md#cvar2021) — building block; Support-aware CVaR sampling.
 
-Historical entry points: `CVAR_NPTSb`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## BrownUCB
 
 CVaR estimate plus an upper confidence bonus derived from a concentration bound.
 
-**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.risk.optimism import BrownUCB
@@ -88,7 +82,7 @@ from ezmab.policies.risk.optimism import BrownUCB
 
 [Implementation](../../../src/ezmab/policies/risk/optimism/cvar.py)
 
-Brown supplies the concentration inequality, not a bandit policy named BrownUCB. The archive corrects the inequality direction used for the optimistic comparator.
+Brown supplies the concentration inequality rather than a bandit policy named BrownUCB. This policy adds the resulting bonus to the empirical reward CVaR.
 
 Sources:
 
@@ -98,13 +92,11 @@ Sources:
 
 - [Baudry et al. (2021)](../../references.md#cvar2021) — implementation source; CVaR baseline comparisons.
 
-Historical entry points: `Brown_UCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## MARAB
 
-Historical optimistic empirical-CVaR confidence index labeled Marab.
+Optimistic empirical-CVaR index with a configurable bonus.
 
-**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `optimism`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.risk.optimism import MARAB
@@ -112,13 +104,11 @@ from ezmab.policies.risk.optimism import MARAB
 
 [Implementation](../../../src/ezmab/policies/risk/optimism/cvar.py)
 
-The archived and maintained rule adds an exploration bonus. The original risk-averse MARAB subtracts a confidence term; this retained variant is not an exact reproduction of that algorithm.
+This implementation adds an exploration bonus. The risk-averse MARAB in the cited paper subtracts a confidence term; these are distinct selection rules.
 
 Sources:
 
 - [Galichet et al. (2013)](../../references.md#marab2013) — building block; Section 3, Equation (2), original subtractive rule.
-
-Historical entry points: `Marab`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## CVaRUCB
 
@@ -132,19 +122,17 @@ from ezmab.policies.risk.optimism import CVaRUCB
 
 [Implementation](../../../src/ezmab/policies/risk/optimism/cvar.py)
 
-Known support [0,1] by default. The maintained evaluator clips the optimistic CDF to valid probabilities, correcting an archived boundary error.
+Known support [0,1] by default. The optimistic CDF is clipped to valid probabilities.
 
 Sources:
 
 - [Tamkin et al. (2019)](../../references.md#tamkin2019) — origin; Algorithm 1: CVaR-UCB.
 
-Historical entry points: `CVAR_UCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## CVaRRBSDA
 
-Archived adaptation of random-block subsampling duels to empirical CVaR.
+Random-block subsampling duels comparing empirical CVaR.
 
-**Family:** `subsampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
+**Family:** `subsampling`. **Attribution:** Experimental prototype; no separate paper origin is asserted
 
 ```python
 from ezmab.policies.risk.subsampling import CVaRRBSDA
@@ -152,12 +140,10 @@ from ezmab.policies.risk.subsampling import CVaRRBSDA
 
 [Implementation](../../../src/ezmab/policies/risk/subsampling/cvar.py)
 
-Optional upper_bonus controls the historical bounded-support bonus. A separate published CVaR-SDA guarantee is not asserted.
+Optional upper_bonus controls the bounded-support bonus. A separate published CVaR-SDA guarantee is not asserted.
 
 Sources:
 
 - [Baudry et al. (2020)](../../references.md#sda2020) — building block.
 
 - [Baudry et al. (2021)](../../references.md#cvar2021) — building block.
-
-Historical entry points: `CVAR_RB_SDA`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.

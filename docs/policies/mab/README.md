@@ -6,9 +6,9 @@
 
 Independent stationary arms; maximize expected cumulative reward. Gaussian model defaults use known observation variance one, with an improper flat prior for ordinary Gaussian TS. Bounded methods default to known support [0,1] and NPTS anchor 1.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
-| Policy | Family | Source relationship |
+| Policy | Family | Paper relationship |
 | --- | --- | --- |
 | [UCB](#ucb) | `optimism` | algorithm |
 | [UCBTuned](#ucbtuned) | `optimism` | algorithm |
@@ -81,8 +81,6 @@ Sources:
 
 - [Auer et al. (2002)](../../references.md#ucb2002) — origin; UCB1.
 
-Historical entry points: `UCB1`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## UCBTuned
 
 UCB1-Tuned, using bounded empirical variance.
@@ -100,8 +98,6 @@ Assumes known support [0,1] by default; this is UCB1-Tuned, not the distinct UCB
 Sources:
 
 - [Auer et al. (2002)](../../references.md#ucb2002) — origin; UCB1-Tuned.
-
-Historical entry points: `UCB_Tuned`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## KLUCB
 
@@ -125,8 +121,6 @@ Sources:
 
 - [Cappé et al. (2013)](../../references.md#klucb2013) — analysis; One-parameter exponential families.
 
-Historical entry points: `klUCB`, `kl_ucb`, `kl_ucb_bs`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## EmpiricalKLUCB
 
 KL-UCB with an empirical distribution and a bounded K-inf oracle.
@@ -146,8 +140,6 @@ Sources:
 - [Maillard et al. (2011)](../../references.md#empiricalkl2011) — origin; Empirical finite-support KL confidence construction.
 
 - [Cappé et al. (2013)](../../references.md#klucb2013) — analysis; Empirical KL-UCB.
-
-Historical entry points: `KL_UCB`, `empirical_KL_UCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## CachedEmpiricalKLUCB
 
@@ -169,8 +161,6 @@ Sources:
 
 - [Cappé et al. (2013)](../../references.md#klucb2013) — building block; Empirical KL-UCB.
 
-Historical entry points: `KL_UCB_proxy`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## MOSS
 
 Minimax Optimal Strategy in the Stochastic case.
@@ -188,8 +178,6 @@ The horizon-based budget is max(0,log(T/(K*n))). The current-time substitute use
 Sources:
 
 - [Audibert and Bubeck (2009)](../../references.md#moss2009) — origin; Stochastic case: MOSS.
-
-Historical entry points: `MOSS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## RobustUCB
 
@@ -209,8 +197,6 @@ Sources:
 
 - [Ashutosh et al. (2021)](../../references.md#robust2021) — origin; Supplement: robust UCB for light-tailed rewards.
 
-Historical entry points: `R_UCB_LT`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## BayesUCB
 
 Select the largest posterior quantile.
@@ -228,8 +214,6 @@ The maintained quantile schedule is configurable and need not equal the paper’
 Sources:
 
 - [Kaufmann et al. (2012)](../../references.md#bayesucb2012) — origin.
-
-Historical entry points: `BayesUCB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## IMED
 
@@ -249,8 +233,6 @@ Sources:
 
 - [Honda and Takemura (2015)](../../references.md#imed2015) — origin.
 
-Historical entry points: `IMED`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## EmpiricalIMED
 
 Minimize the count-weighted divergence to the empirical best mean plus log(count).
@@ -269,8 +251,6 @@ Sources:
 
 - [Honda and Takemura (2015)](../../references.md#imed2015) — origin.
 
-Historical entry points: `empirical_IMED`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## MED
 
 Randomized minimum empirical divergence: sampling weights proportional to exp(-count*divergence).
@@ -283,15 +263,13 @@ from ezmab.policies.mab.divergence import MED
 
 [Implementation](../../../src/ezmab/policies/mab/divergence/imed.py)
 
-MED defaults to known unit-variance Gaussian KL; EmpiricalMED defaults to bounded [0,1] K-inf. count_correction and cache_tolerance are explicit historical variants; caching with a positive tolerance is approximate.
+Defaults to known unit-variance Gaussian KL. count_correction applies a factor 1/(1+1/n); cache_tolerance is explicit, and positive tolerances give approximate caching.
 
 Sources:
 
 - [Honda and Takemura (2011)](../../references.md#med2011) — origin.
 
 - [Baudry et al. (2023)](../../references.md#recipe2023) — analysis; MED across exponential-family, bounded and moment models.
-
-Historical entry points: `MED`, `MED_exp`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## EmpiricalMED
 
@@ -305,7 +283,7 @@ from ezmab.policies.mab.divergence import EmpiricalMED
 
 [Implementation](../../../src/ezmab/policies/mab/divergence/imed.py)
 
-MED defaults to known unit-variance Gaussian KL; EmpiricalMED defaults to bounded [0,1] K-inf. count_correction and cache_tolerance are explicit historical variants; caching with a positive tolerance is approximate.
+Defaults to bounded [0,1] K-inf. count_correction applies a factor 1/(1+1/n); cache_tolerance is explicit, and positive tolerances give approximate caching.
 
 Sources:
 
@@ -313,13 +291,11 @@ Sources:
 
 - [Baudry et al. (2023)](../../references.md#recipe2023) — analysis; MED across exponential-family, bounded and moment models.
 
-Historical entry points: `Generic_MED`, `MED`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## HMED
 
 Empirical MED with a supplied moment-constrained divergence.
 
-**Family:** `divergence`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `divergence`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.mab.divergence import HMED
@@ -327,19 +303,17 @@ from ezmab.policies.mab.divergence import HMED
 
 [Implementation](../../../src/ezmab/policies/mab/divergence/imed.py)
 
-The default target-centered comparison oracle is the historical centered variant. It does not optimize over every law with a moment about its own unknown mean; the precise constraint is documented in docs/algorithms.md.
+The default target-centered comparison does not optimize over every law with a moment about its own unknown mean. The precise constraint is documented in docs/algorithms.md.
 
 Sources:
 
 - [Baudry et al. (2023)](../../references.md#recipe2023) — building block; h-moment models and MED.
 
-Historical entry points: `h_MED`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## BinarizedIMED
 
-Historical IMED preset applied to stochastically binarized rewards.
+IMED applied to stochastically binarized rewards.
 
-**Family:** `divergence`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `divergence`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.mab.divergence import BinarizedIMED
@@ -354,8 +328,6 @@ Sources:
 - [Honda and Takemura (2015)](../../references.md#imed2015) — building block.
 
 - [Agrawal and Goyal (2012)](../../references.md#agrawal2012) — building block; Bernoulli resampling.
-
-Historical entry points: `IMED`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## ThompsonSampling
 
@@ -383,7 +355,7 @@ Sources:
 
 - [Baudry et al. (2023)](../../references.md#recipe2023) — analysis.
 
-**Variant `star=True (TS*)`** (historical variant): Candidate-set selection around the empirical leader; this is distinct from ordinary posterior argmax. Sources: [Baudry et al. (2023)](../../references.md#recipe2023).
+**Variant `star=True (TS*)`** (implementation variant): Candidate-set selection around the empirical leader; this is distinct from ordinary posterior argmax. Sources: [Baudry et al. (2023)](../../references.md#recipe2023).
 
 ## BernoulliThompsonSampling
 
@@ -409,8 +381,6 @@ Sources:
 
 - [Kaufmann et al. (2012)](../../references.md#kaufmann2012) — analysis.
 
-Historical entry points: `TS`, `TS_star`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## GaussianThompsonSampling
 
 Gaussian mean posterior sampling with known observation variance.
@@ -433,8 +403,6 @@ Sources:
 
 - [Agrawal and Goyal (2013)](../../references.md#agrawal2013) — analysis; Gaussian sampling variant.
 
-Historical entry points: `TS`, `TS_star`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## ExponentialThompsonSampling
 
 Gamma posterior on an exponential rate, inverted to draw a mean.
@@ -454,8 +422,6 @@ Sources:
 - [Korda et al. (2013)](../../references.md#korda2013) — analysis; Jeffreys-prior exponential model.
 
 - [Baudry et al. (2023)](../../references.md#recipe2023) — analysis.
-
-Historical entry points: `TS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## PoissonThompsonSampling
 
@@ -481,7 +447,7 @@ Sources:
 
 Dirichlet posterior sampling on a known finite support.
 
-**Family:** `sampling.thompson`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `sampling.thompson`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.mab.sampling.thompson import FiniteThompsonSampling
@@ -499,7 +465,7 @@ Sources:
 
 Beta–Bernoulli sampling after a support transformation.
 
-**Family:** `sampling.thompson`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `sampling.thompson`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.mab.sampling.thompson import BinarizedThompsonSampling
@@ -513,13 +479,11 @@ Sources:
 
 - [Agrawal and Goyal (2012)](../../references.md#agrawal2012) — building block; Bernoulli resampling for bounded rewards.
 
-Historical entry points: `TS`, `TS_binarized`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## RademacherThompsonSampling
 
 Beta–Bernoulli sampling after a support transformation.
 
-**Family:** `sampling.thompson`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `sampling.thompson`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.mab.sampling.thompson import RademacherThompsonSampling
@@ -532,8 +496,6 @@ Binarized TS uses a Bernoulli coin with the normalized reward as success probabi
 Sources:
 
 - [Agrawal and Goyal (2012)](../../references.md#agrawal2012) — building block; Bernoulli resampling for bounded rewards.
-
-Historical entry points: `TS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## BinarizedPolicy
 
@@ -553,8 +515,6 @@ Sources:
 
 - [Agrawal and Goyal (2012)](../../references.md#agrawal2012) — building block; Bernoulli resampling for bounded rewards.
 
-Historical entry points: `Index_Policy_Binarized`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## NPTS
 
 Dirichlet reweighting of observed rewards and an optimistic upper anchor.
@@ -573,11 +533,9 @@ Sources:
 
 - [Riou and Honda (2020)](../../references.md#riou2020) — origin; Non-parametric Thompson sampling.
 
-Historical entry points: `NPTS`, `non_parametric_TS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## NPTSStar
 
-Historical candidate-set variant of NPTS.
+Candidate-set variant of NPTS.
 
 **Family:** `sampling.dirichlet`. **Attribution:** Implementation variant of the cited algorithm
 
@@ -587,15 +545,13 @@ from ezmab.policies.mab.sampling.dirichlet import NPTSStar
 
 [Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
-Retained as NPTS_star from the archive. Its star selection rule is explicit; it is not presented as an additional independently verified publication.
+Uses an explicit star selection rule. No separate published-paper identity is assigned to this variant.
 
 Sources:
 
 - [Riou and Honda (2020)](../../references.md#riou2020) — building block; NPTS.
 
 - [Baudry et al. (2023)](../../references.md#recipe2023) — building block; Randomized candidate-selection framework.
-
-Historical entry points: `NPTS_star`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## DirichletDueling
 
@@ -633,8 +589,6 @@ Sources:
 
 - [Baudry et al. (2021)](../../references.md#dirichlet2021) — origin; Dirichlet Sampling framework; BDS, QDS and RDS.
 
-Historical entry points: `BDS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## QDS
 
 Leader/challenger duels using Dirichlet-weighted reward histories and an adaptive anchor.
@@ -652,8 +606,6 @@ BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses 
 Sources:
 
 - [Baudry et al. (2021)](../../references.md#dirichlet2021) — origin; Dirichlet Sampling framework; BDS, QDS and RDS.
-
-Historical entry points: `QDS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## RDS
 
@@ -673,13 +625,11 @@ Sources:
 
 - [Baudry et al. (2021)](../../references.md#dirichlet2021) — origin; Dirichlet Sampling framework; BDS, QDS and RDS.
 
-Historical entry points: `RDS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## GeneralizedNPTS
 
-Historical configurable Dirichlet-dueling prototype with several anchor rules.
+Configurable Dirichlet-dueling prototype with several anchor rules.
 
-**Family:** `sampling.dirichlet`. **Attribution:** Historical prototype; no separate paper origin is asserted
+**Family:** `sampling.dirichlet`. **Attribution:** Experimental prototype; no separate paper origin is asserted
 
 ```python
 from ezmab.policies.mab.sampling.dirichlet import GeneralizedNPTS
@@ -692,8 +642,6 @@ fixed, gap, pos_gap, ratio_gap, ratio_gap_ssize and constant are implementation 
 Sources:
 
 - [Baudry et al. (2021)](../../references.md#dirichlet2021) — building block; Adaptive Dirichlet bonuses.
-
-Historical entry points: `Generalized_NPTS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## HNPTS
 
@@ -713,13 +661,11 @@ Sources:
 
 - [Baudry et al. (2023)](../../references.md#recipe2023) — origin; h-NPTS.
 
-Historical entry points: `h_NPTS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## ConstrainedDS
 
 Uncentered, constraint-tested Dirichlet-sampling prototype from unifying-npts.
 
-**Family:** `sampling.dirichlet`. **Attribution:** Historical prototype; no separate paper origin is asserted
+**Family:** `sampling.dirichlet`. **Attribution:** Experimental prototype; no separate paper origin is asserted
 
 ```python
 from ezmab.policies.mab.sampling.dirichlet import ConstrainedDS
@@ -733,13 +679,11 @@ Sources:
 
 - [Baudry et al. (2023)](../../references.md#recipe2023) — building block; Moment-aware nonparametric sampling.
 
-Historical entry points: `DS`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## BootstrapThompsonSampling
 
 Empirical bootstrap sampling, with optional artificial prior observations.
 
-**Family:** `sampling.resampling`. **Attribution:** Adaptation; differences from the cited source are explicit below
+**Family:** `sampling.resampling`. **Attribution:** Adaptation; differences from the cited paper are explicit below
 
 ```python
 from ezmab.policies.mab.sampling.resampling import BootstrapThompsonSampling
@@ -753,8 +697,6 @@ Sources:
 
 - [Osband and Van Roy (2015)](../../references.md#bootstrap2015) — building block.
 
-Historical entry points: `Bootstrapped_TS`, `vanilla_bootstrap`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## PHE
 
 Perturbed-History Exploration using artificial rewards.
@@ -767,13 +709,11 @@ from ezmab.policies.mab.sampling.resampling import PHE
 
 [Implementation](../../../src/ezmab/policies/mab/sampling/resampling/bootstrap.py)
 
-The historical pseudo-count offset is explicit: floor(a*n)+artificial_offset, default offset one. The paper’s exact pseudo-reward counts and exploration conditions must be selected when reproducing its results.
+Artificial pseudo-reward count is floor(a*n)+artificial_offset, default offset one. Exact pseudo-reward counts and exploration conditions are explicit inputs.
 
 Sources:
 
 - [Kveton et al. (2019)](../../references.md#phe2019) — origin; Algorithm 1.
-
-Historical entry points: `PHE`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## ReBoot
 
@@ -793,8 +733,6 @@ Sources:
 
 - [Wang et al. (2020)](../../references.md#reboot2020) — origin.
 
-Historical entry points: `ReBoot`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## ReBootG
 
 Efficient Gaussian draw equivalent to the Gaussian-weight ReBoot perturbation.
@@ -812,8 +750,6 @@ This is a computational specialization, not a second independently originating a
 Sources:
 
 - [Wang et al. (2020)](../../references.md#reboot2020) — building block; Gaussian residual perturbations.
-
-Historical entry points: `ReBootG`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## RBSDA
 
@@ -833,8 +769,6 @@ Sources:
 
 - [Baudry et al. (2020)](../../references.md#sda2020) — origin; SP-SDA; random-block, without-replacement and low-discrepancy samplers.
 
-Historical entry points: `RB_SDA`, `SSMC_draw_time`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## WRSDA
 
 Subsampling dueling algorithms with different independent leader-history samplers.
@@ -852,8 +786,6 @@ Random-block endpoint conventions, Sobol sequence starts and forced exploration 
 Sources:
 
 - [Baudry et al. (2020)](../../references.md#sda2020) — origin; SP-SDA; random-block, without-replacement and low-discrepancy samplers.
-
-Historical entry points: `SSMC_BESA_step`, `WR_SDA`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## LDSSDA
 
@@ -873,8 +805,6 @@ Sources:
 
 - [Baudry et al. (2020)](../../references.md#sda2020) — origin; SP-SDA; random-block, without-replacement and low-discrepancy samplers.
 
-Historical entry points: `LDS`, `LDS_SDA`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## LBSDA
 
 Stationary last-block subsampling duels.
@@ -892,8 +822,6 @@ Sources:
 - [Baudry et al. (2020)](../../references.md#sda2020) — origin; Last-block sampler.
 
 - [Baudry et al. (2021)](../../references.md#limited2021) — analysis; LB-SDA asymptotic analysis.
-
-Historical entry points: `LB`, `LB_SDA`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## LimitedMemorySDA
 
@@ -913,8 +841,6 @@ Sources:
 
 - [Baudry et al. (2021)](../../references.md#limited2021) — origin; LB-SDA-LM.
 
-Historical entry points: `LB_SDA_LM`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## BESA
 
 Best Empirical Sampled Average using a randomized elimination tournament.
@@ -933,8 +859,6 @@ Sources:
 
 - [Baransi et al. (2014)](../../references.md#besa2014) — origin.
 
-Historical entry points: `BESA`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## SSMC
 
 Subsample-Mean Comparison using low-scoring contiguous leader blocks.
@@ -947,17 +871,15 @@ from ezmab.policies.mab.subsampling import SSMC
 
 [Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
-Forced exploration and Bernoulli shortcuts are explicit; the maintained policy corrects archived cache behavior.
+Forced exploration and Bernoulli shortcuts are explicit. Block comparisons are cached while the leader persists.
 
 Sources:
 
 - [Chan (2020)](../../references.md#ssmc2020) — origin; Section 2.3: subsample-mean comparison.
 
-Historical entry points: `SSMC`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## SSMCStar
 
-Archived disjoint-block variant of subsample-mean comparison.
+Disjoint-block variant of subsample-mean comparison.
 
 **Family:** `subsampling`. **Attribution:** Implementation variant of the cited algorithm
 
@@ -967,19 +889,17 @@ from ezmab.policies.mab.subsampling import SSMCStar
 
 [Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
-The SSMC_star label identifies a historical implementation variant; no separate paper origin is asserted.
+Uses disjoint blocks when the leader changes. No separate paper origin is asserted.
 
 Sources:
 
 - [Chan (2020)](../../references.md#ssmc2020) — building block; Subsample-mean comparison.
 
-Historical entry points: `SSMC_star`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## IBSDA
 
-Historical SDA sampler that avoids reusing observation indices until its pool is exhausted.
+SDA sampler that avoids reusing observation indices until its pool is exhausted.
 
-**Family:** `subsampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
+**Family:** `subsampling`. **Attribution:** Experimental prototype; no separate paper origin is asserted
 
 ```python
 from ezmab.policies.mab.subsampling import IBSDA
@@ -987,19 +907,17 @@ from ezmab.policies.mab.subsampling import IBSDA
 
 [Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
-The original IB_SDA docstring explicitly states that this sampler was not introduced in the SDA paper.
+A reusable index-pool sampler; no independently verified paper origin is assigned to this prototype.
 
 Sources:
 
 - [Baudry et al. (2020)](../../references.md#sda2020) — building block; SP-SDA framework.
 
-Historical entry points: `IB_SDA`, `SSMC_id_chunks`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## UpperBonusRBSDA
 
-Archived bounded RB-SDA variant with an upper-support bonus.
+Bounded RB-SDA variant with an upper-support bonus.
 
-**Family:** `subsampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
+**Family:** `subsampling`. **Attribution:** Experimental prototype; no separate paper origin is asserted
 
 ```python
 from ezmab.policies.mab.subsampling import UpperBonusRBSDA
@@ -1014,8 +932,6 @@ Sources:
 - [Baudry et al. (2020)](../../references.md#sda2020) — building block; RB-SDA.
 
 - [Baudry et al. (2021)](../../references.md#dirichlet2021) — building block; Optimistic upper anchors.
-
-Historical entry points: `RB_SDA_UB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## SGB
 
@@ -1037,8 +953,6 @@ Sources:
 
 - [Baudry et al. (2025)](../../references.md#sgb2025) — analysis; Stochastic Gradient Bandit and learning-rate regimes.
 
-Historical entry points: `SGB`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## ScheduledSGB
 
 SGB with a user-supplied time-dependent learning-rate schedule.
@@ -1051,15 +965,13 @@ from ezmab.policies.mab.policy_gradient import ScheduledSGB
 
 [Implementation](../../../src/ezmab/policies/mab/policy_gradient/sgb.py)
 
-This implements the archived SGB_decay interface; a chosen schedule does not inherit the constant-rate paper’s theorem automatically.
+Uses a supplied learning-rate schedule. A chosen schedule does not inherit the constant-rate paper’s theorem automatically.
 
 Sources:
 
 - [Sutton and Barto (2018)](../../references.md#sutton2018) — algorithm description; Section 2.8.
 
 - [Baudry et al. (2025)](../../references.md#sgb2025) — building block.
-
-Historical entry points: `SGB_decay`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## SAMBA
 
@@ -1079,8 +991,6 @@ Sources:
 
 - [Denisov and Walton (2020)](../../references.md#samba2020) — origin; Stochastic Approximation Markov Bandit Algorithm.
 
-Historical entry points: `SAMBA`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## RandomPolicy
 
 Independent uniform allocation.
@@ -1098,8 +1008,6 @@ A generic baseline; no unique originating research paper is claimed.
 Sources:
 
 - [Lattimore and Szepesvári (2020)](../../references.md#bandits2020) — background; Stochastic bandit baselines.
-
-Historical entry points: `DummyPolicy`, `RandomPolicy`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
 
 ## ExploreThenCommit
 
@@ -1121,8 +1029,6 @@ Sources:
 
 - [Lattimore and Szepesvári (2020)](../../references.md#bandits2020) — background; Explore-then-commit.
 
-Historical entry points: `ExploreCommit`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
-
 ## IndexPolicy
 
 Generic deterministic or stochastic index callback adapter.
@@ -1140,5 +1046,3 @@ The supplied index defines the algorithm; this class itself has no distinct orig
 Sources:
 
 - [Lattimore and Szepesvári (2020)](../../references.md#bandits2020) — background; Index policies.
-
-Historical entry points: `Index_Policy`. See the [complete source inventory](../../policy_coverage.md) for repository and class locations.
