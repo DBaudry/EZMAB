@@ -6,11 +6,11 @@
 
 | Historical reference | Central implementation | Preserved behavior |
 | --- | --- | --- |
-| [ArmBernoulli and ArmGaussian](../Context/the_ultimate_npts/code/MAB/arms.py) | [distributions](../src/mab_library/distributions/) | Binary rewards with success probability p; Gaussian scale is a standard deviation. |
-| [GenericMAB.UCB1 and Index_Policy](../Context/the_ultimate_npts/code/MAB/MAB.py) | [UCB](../src/mab_library/policies/mab/optimism/ucb.py) | One initial pull per arm; empirical mean plus `rho * sqrt(2 * log(total_pulls) / counts)`. `rho` is now named `exploration`. |
-| [BetaBernoulliMAB.TS](../Context/the_ultimate_npts/code/MAB/BernoulliMAB.py) | [BernoulliThompsonSampling](../src/mab_library/policies/mab/sampling/thompson/thompson.py) | Initial pulls and the Beta(1 + successes, 1 + failures) default posterior. Explicit positive Beta priors are also supported. |
-| [GaussianMAB.TS](../Context/the_ultimate_npts/code/MAB/GaussianMAB.py) | [GaussianThompsonSampling](../src/mab_library/policies/mab/sampling/thompson/thompson.py) | Known observation variances, improper flat mean prior, initialization, and posterior variance `v / n`. |
-| [Tracker2.regret](../Context/the_ultimate_npts/code/MAB/tracker.py) | [cumulative_pseudo_regret](../src/mab_library/evaluation/regret.py) | Cumulative expected reward gaps against the best stationary arm. |
+| [ArmBernoulli and ArmGaussian](../Context/the_ultimate_npts/code/MAB/arms.py) | [distributions](../src/ezmab/distributions/) | Binary rewards with success probability p; Gaussian scale is a standard deviation. |
+| [GenericMAB.UCB1 and Index_Policy](../Context/the_ultimate_npts/code/MAB/MAB.py) | [UCB](../src/ezmab/policies/mab/optimism/ucb.py) | One initial pull per arm; empirical mean plus `rho * sqrt(2 * log(total_pulls) / counts)`. `rho` is now named `exploration`. |
+| [BetaBernoulliMAB.TS](../Context/the_ultimate_npts/code/MAB/BernoulliMAB.py) | [BernoulliThompsonSampling](../src/ezmab/policies/mab/sampling/thompson/thompson.py) | Initial pulls and the Beta(1 + successes, 1 + failures) default posterior. Explicit positive Beta priors are also supported. |
+| [GaussianMAB.TS](../Context/the_ultimate_npts/code/MAB/GaussianMAB.py) | [GaussianThompsonSampling](../src/ezmab/policies/mab/sampling/thompson/thompson.py) | Known observation variances, improper flat mean prior, initialization, and posterior variance `v / n`. |
+| [Tracker2.regret](../Context/the_ultimate_npts/code/MAB/tracker.py) | [cumulative_pseudo_regret](../src/ezmab/evaluation/regret.py) | Cumulative expected reward gaps against the best stationary arm. |
 
 These concepts also occur in the other core candidates. This table identifies concrete reference implementations; it does not select a single historical repository as authoritative for every future method.
 
@@ -18,10 +18,10 @@ These concepts also occur in the other core candidates. This table identifies co
 
 | Historical reference | Central implementation | Preserved behavior |
 | --- | --- | --- |
-| [GenericMAB.RB_SDA](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/MAB.py) | [RBSDA](../src/mab_library/policies/mab/subsampling/sda.py) | Random contiguous leader blocks, strictly lower-count challengers, inclusive mean comparison, shuffled challenger order, and default zero forced exploration. |
-| [GenericMAB.LB_SDA](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/MAB.py) | [LBSDA](../src/mab_library/policies/mab/subsampling/sda.py) | Last-block comparison with all challengers decided from the same round snapshot. |
+| [GenericMAB.RB_SDA](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/MAB.py) | [RBSDA](../src/ezmab/policies/mab/subsampling/sda.py) | Random contiguous leader blocks, strictly lower-count challengers, inclusive mean comparison, shuffled challenger order, and default zero forced exploration. |
+| [GenericMAB.LB_SDA](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/MAB.py) | [LBSDA](../src/ezmab/policies/mab/subsampling/sda.py) | Last-block comparison with all challengers decided from the same round snapshot. |
 | [get_leader](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/utils.py) | SDA leader selection | Maximal counts, then reward sums, retention of an eligible previous leader, then random tie breaking. |
-| [Tracker2.rewards_arm](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/tracker.py) | [RewardHistory](../src/mab_library/state/history.py) | Separate ordered histories for each arm, optional on shared statistics. |
+| [Tracker2.rewards_arm](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/tracker.py) | [RewardHistory](../src/ezmab/state/history.py) | Separate ordered histories for each arm, optional on shared statistics. |
 
 The round schedule is now an internal pending queue. Updates during a round do not change already selected challengers or the leader. A run may stop midway through the queue; initialization also respects horizons shorter than the number of arms, where the historical SDA loop indexed beyond its allocated trajectory.
 
@@ -184,10 +184,23 @@ then family. `optimism` replaces the former `confidence` family. Examples:
 | `policies.linear.gaussian` | `policies.linear.sampling`, `optimism`, or `information` |
 | `policies.revenue.allocation` | `policies.revenue.optimism`, `primal_dual`, or `exploration` |
 
-All paths above are relative to `mab_library`. Previous imports reexport the
+All paths above are relative to `ezmab`. Previous imports reexport the
 same class objects, including old implementation-module paths. Constructors,
 configuration names and algorithm equations are unchanged by this organization.
 New code should use the canonical setting packages. The root README links to
 one README per setting, and the [bibliography](references.md) and
 [BibTeX](references.bib) centralize sources. Citations distinguish published
 algorithms from archived prototypes, adapters and altered rules.
+
+## Package name
+
+The distribution and import package are now `ezmab`, matching the `EZ_MAB`
+repository. Replace `mab_library` with `ezmab` in Python imports and use
+`ezmab[optimization]` for the optional solver dependency. Reinstall an editable
+checkout with `python -m pip install -e '.[dev,optimization]'` to refresh its
+distribution metadata. Policy names, constructors and JSON recipes are unchanged.
+The earlier family paths remain supported under the `ezmab` namespace.
+
+Saved reports in `docs/validation/` retain the original software names and source
+hashes because they record experiments run before this rename. Newly saved
+experiments identify the software as `ezmab`.

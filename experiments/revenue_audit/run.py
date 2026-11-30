@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from mab_library import (
+from ezmab import (
     BanditQ,
     Bernoulli,
     LagrangeBwK,
@@ -15,7 +15,7 @@ from mab_library import (
     run_objective_repeated,
     run_revenue,
 )
-from mab_library.simulation.repeated import _software_metadata
+from ezmab.simulation.repeated import _software_metadata
 
 
 def paper_aggregate_metrics(summary, horizon):

@@ -58,7 +58,8 @@ def render_setting(setting: dict, data: dict) -> str:
         setting["description"],
         "Every entry names its canonical import, source relationship and model "
         "qualifications. A paper citation does not imply a guarantee for every "
-        "parameter choice. Legacy imports and top-level imports remain supported.",
+        "parameter choice. Earlier family paths and top-level imports remain "
+        "supported within the `ezmab` namespace.",
         "| Policy | Family | Source relationship |",
         "| --- | --- | --- |",
     ]
@@ -78,7 +79,7 @@ def render_setting(setting: dict, data: dict) -> str:
                 f"**Family:** `{policy['family']}`. "
                 f"**Attribution:** {RELATIONSHIPS[policy['relationship']]}",
                 f"```python\nfrom {package} import {name}\n```",
-                f"[Implementation]({source.replace('../../../mab_library/', '../../../src/mab_library/')})",
+                f"[Implementation]({source.replace('../../../ezmab/', '../../../src/ezmab/')})",
             ]
         )
         if policy["notes"]:
@@ -108,9 +109,9 @@ def render_index(data: dict) -> str:
     lines = [
         NOTICE + "# Policy catalog",
         "Start with a setting, then choose a policy family. The code follows the "
-        "same hierarchy under `mab_library.policies.<setting>.<family>`. "
+        "same hierarchy under `ezmab.policies.<setting>.<family>`. "
         "`optimism` contains confidence and posterior-quantile methods; shared "
-        "statistical tools live in `mab_library.components`.",
+        "statistical tools live in `ezmab.components`.",
         f"This index covers **{len(data['policies'])} public policies** and "
         f"**{len(data['references'])} references**. Sources were checked against "
         f"papers, proceedings or author manuscripts on {data['verified_on']}. "
@@ -155,11 +156,13 @@ def render_index(data: dict) -> str:
     lines.extend(
         [
             "## Imports and maintenance",
-            "```python\nfrom mab_library.policies.mab.optimism import UCB, KLUCB\n"
-            "from mab_library.policies.nonstationary.optimism import SlidingWindowUCB\n"
-            "from mab_library.policies.risk.sampling import CVaRNPTS\n```",
-            "Existing top-level and previous family imports resolve to the same "
-            "class objects through compatibility reexports. New code should use "
+            "```python\nfrom ezmab.policies.mab.optimism import UCB, KLUCB\n"
+            "from ezmab.policies.nonstationary.optimism import SlidingWindowUCB\n"
+            "from ezmab.policies.risk.sampling import CVaRNPTS\n```",
+            "Top-level and previous family imports within `ezmab` resolve to the same "
+            "class objects through compatibility reexports. See the "
+            "[package rename notes](../migration.md#package-name) when updating "
+            "older package imports. New code should use "
             "the setting hierarchy. Limited-memory stationary SDA lives in "
             "`mab.subsampling`; sliding-window SDA lives in "
             "`nonstationary.subsampling`.",

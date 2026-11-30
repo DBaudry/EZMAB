@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 import re
 
-from mab_library import StationaryBandit, run_repeated
-from mab_library.configuration import build_distribution, build_policy
+from ezmab import StationaryBandit, run_repeated
+from ezmab.configuration import build_distribution, build_policy
 
 
 def prepare(config, selected=None):

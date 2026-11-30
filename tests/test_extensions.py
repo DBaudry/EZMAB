@@ -6,23 +6,23 @@ import pytest
 from scipy.integrate import trapezoid
 from scipy.stats import norm
 
-import mab_library as mab
-import mab_library.policies as policies
-from mab_library.components import (
+import ezmab as mab
+import ezmab.policies as policies
+from ezmab.components import (
     GaussianPosterior,
     BetaBernoulliPosterior,
     BoundedSupport,
     RevenueEstimator,
 )
-from mab_library.components.information import (
+from ezmab.components.information import (
     information_ratio_allocation,
     grid_optimal_moments,
 )
-from mab_library.components.revenue import maxlog, MinimumRevenueAllocation
-from mab_library.components.linear import LinearGaussianPosterior
-from mab_library.policies.extreme.maxima import block_max_quantile
-from mab_library.policies.nonstationary.memory import ForgettingStatistics
-from mab_library.state import RunningStatistics
+from ezmab.components.revenue import maxlog, MinimumRevenueAllocation
+from ezmab.components.linear import LinearGaussianPosterior
+from ezmab.policies.extreme.maxima import block_max_quantile
+from ezmab.policies.nonstationary.memory import ForgettingStatistics
+from ezmab.state import RunningStatistics
 
 NEW_NAMES = (
     policies._risk_exports
@@ -371,7 +371,7 @@ def test_new_algorithms_do_not_touch_numpy_global_random_state():
 
 
 def test_suffix_maxima_match_every_window_without_storing_dominated_rewards():
-    from mab_library.state.maxima import SuffixMaxima
+    from ezmab.state.maxima import SuffixMaxima
 
     tracker = SuffixMaxima()
     values = np.random.default_rng(42).normal(size=100)
@@ -460,7 +460,7 @@ def test_exp3_restart_boundaries_account_for_every_pull():
 
 
 def test_affine_divergence_and_source_phe_zero_offset():
-    from mab_library.components import AffineDivergence, BernoulliKL
+    from ezmab.components import AffineDivergence, BernoulliKL
 
     divergence = AffineDivergence()
     assert divergence(-0.4, 0.8) == pytest.approx(BernoulliKL()(0.3, 0.9))
@@ -510,7 +510,7 @@ def test_proper_ts_can_start_from_prior_and_improper_ts_requires_initialization(
     ],
 )
 def test_every_public_concrete_policy_executes_with_a_compatible_model(name):
-    from mab_library.components import PowerDecay
+    from ezmab.components import PowerDecay
 
     cls = getattr(policies, name)
     law = mab.Bernoulli(0.5)
@@ -545,7 +545,7 @@ def test_finite_model_information_remains_finite_for_subnormal_prior_mass():
 
 
 def test_all_new_recipes_build_with_per_arm_and_nested_model_inputs():
-    from mab_library.configuration import build_policy
+    from ezmab.configuration import build_policy
 
     policy = build_policy(
         {

@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 import numpy as np
 
-from mab_library import (
+from ezmab import (
     StationaryBandit,
     CVaRBandit,
     ExtremeBandit,
@@ -24,8 +24,8 @@ from mab_library import (
     run_revenue,
     run_objective_repeated,
 )
-from mab_library.configuration import build_distribution, build_policy
-from mab_library import policies
+from ezmab.configuration import build_distribution, build_policy
+from ezmab import policies
 
 
 def environment(spec, horizon):
@@ -68,7 +68,7 @@ def environment(spec, horizon):
 
 
 def mean_runner(env, policy, horizon, *, seed=None):
-    from mab_library.simulation import ObjectiveResult
+    from ezmab.simulation import ObjectiveResult
 
     result = run(env, policy, horizon, seed=seed)
     return ObjectiveResult(

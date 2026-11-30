@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from mab_library import LBSDA, RBSDA, UCB, BernoulliThompsonSampling, GaussianThompsonSampling
-from mab_library.state import RunningStatistics
+from ezmab import LBSDA, RBSDA, UCB, BernoulliThompsonSampling, GaussianThompsonSampling
+from ezmab.state import RunningStatistics
 
 
 POLICIES = [UCB, BernoulliThompsonSampling, GaussianThompsonSampling, RBSDA, LBSDA]

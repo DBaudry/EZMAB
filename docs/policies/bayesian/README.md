@@ -6,7 +6,7 @@
 
 Independent-arm and finite latent-model policies driven by posterior information or value of information. These policies require proper priors where their posterior calculations depend on prior uncertainty.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Legacy imports and top-level imports remain supported.
+Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
 | Policy | Family | Source relationship |
 | --- | --- | --- |
@@ -25,10 +25,10 @@ Choose actions by balancing squared posterior expected regret and information ga
 **Family:** `information`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.bayesian.information import InformationDirectedSampling
+from ezmab.policies.bayesian.information import InformationDirectedSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/bayesian/information/ids.py)
+[Implementation](../../../src/ezmab/policies/bayesian/information/ids.py)
 
 BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.
 
@@ -43,10 +43,10 @@ Choose actions by balancing squared posterior expected regret and information ga
 **Family:** `information`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.bayesian.information import BernoulliIDS
+from ezmab.policies.bayesian.information import BernoulliIDS
 ```
 
-[Implementation](../../../src/mab_library/policies/bayesian/information/ids.py)
+[Implementation](../../../src/ezmab/policies/bayesian/information/ids.py)
 
 BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.
 
@@ -63,10 +63,10 @@ Choose actions by balancing squared posterior expected regret and information ga
 **Family:** `information`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.bayesian.information import GaussianVIDS
+from ezmab.policies.bayesian.information import GaussianVIDS
 ```
 
-[Implementation](../../../src/mab_library/policies/bayesian/information/ids.py)
+[Implementation](../../../src/ezmab/policies/bayesian/information/ids.py)
 
 BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.
 
@@ -83,10 +83,10 @@ Choose actions by balancing squared posterior expected regret and information ga
 **Family:** `information`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.bayesian.information import FiniteModelIDS
+from ezmab.policies.bayesian.information import FiniteModelIDS
 ```
 
-[Implementation](../../../src/mab_library/policies/bayesian/information/ids.py)
+[Implementation](../../../src/ezmab/policies/bayesian/information/ids.py)
 
 BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.
 
@@ -103,10 +103,10 @@ Upper posterior confidence bound for independent Gaussian arms.
 **Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.bayesian.optimism import GPUCB
+from ezmab.policies.bayesian.optimism import GPUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/bayesian/optimism/gp.py)
+[Implementation](../../../src/ezmab/policies/bayesian/optimism/gp.py)
 
 This is the diagonal-kernel/independent-arm specialization, not a general kernel GP implementation. Proper priors are required; tuned is an explicit historical heuristic.
 
@@ -123,10 +123,10 @@ Online knowledge-gradient allocation with Gaussian beliefs.
 **Family:** `knowledge_gradient`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.bayesian.knowledge_gradient import GaussianKnowledgeGradient
+from ezmab.policies.bayesian.knowledge_gradient import GaussianKnowledgeGradient
 ```
 
-[Implementation](../../../src/mab_library/policies/bayesian/knowledge_gradient/knowledge.py)
+[Implementation](../../../src/ezmab/policies/bayesian/knowledge_gradient/knowledge.py)
 
 optimized=True retains an archived KG* approximation with finite guards. It is not an exact implementation of every optimized KG policy.
 
@@ -143,10 +143,10 @@ Beta–Bernoulli one-step knowledge-gradient adaptation.
 **Family:** `knowledge_gradient`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.bayesian.knowledge_gradient import BernoulliKnowledgeGradient
+from ezmab.policies.bayesian.knowledge_gradient import BernoulliKnowledgeGradient
 ```
 
-[Implementation](../../../src/mab_library/policies/bayesian/knowledge_gradient/knowledge.py)
+[Implementation](../../../src/ezmab/policies/bayesian/knowledge_gradient/knowledge.py)
 
 The Bernoulli formula and optimized=True KG* approximation are retained from the archive. The Gaussian KG theorem is not attributed to this Bernoulli specialization.
 

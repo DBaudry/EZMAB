@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from mab_library import Bernoulli, LBSDA, StationaryBandit, UCB, run, run_repeated
+from ezmab import Bernoulli, LBSDA, StationaryBandit, UCB, run, run_repeated
 
 
 def test_repetition_seeds_reproduce_individual_runs_and_stay_stable_when_extended():
@@ -63,6 +63,7 @@ def test_saved_arrays_and_metadata_recover_the_experiment(tmp_path):
     assert metadata["summary"] == result.summary()
     assert metadata["trajectory_axes"] == ["repetition", "pull"]
     assert len(metadata["software"]["implementation_sha256"]) == 64
+    assert isinstance(metadata["software"]["ezmab"], str)
     with pytest.raises(FileExistsError):
         result.save(directory)
 

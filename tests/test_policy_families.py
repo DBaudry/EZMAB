@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from mab_library import *
-from mab_library.components import (
+from ezmab import *
+from ezmab.components import (
     BernoulliKL, ExponentialKL, PoissonKL, PowerDecay, AffineReward, PowerMoment,
     GaussianPosterior, BoundedSupport,
     GaussianKL, GaussianConfidence,

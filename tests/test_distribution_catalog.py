@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from mab_library import distributions as d
+from ezmab import distributions as d
 
 
 LAWS = [d.Beta(2, 3), d.LogNormal(.3, .4), d.Exponential(2), d.NegativeExponential(2),

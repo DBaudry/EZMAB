@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 import pytest
-from mab_library import BanditQ, LagrangeBwK
+from ezmab import BanditQ, LagrangeBwK
 
 DATA = json.loads(
     (Path(__file__).parent / "fixtures/allocation_reference.json").read_text()

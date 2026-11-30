@@ -6,7 +6,7 @@
 
 Maximize the CVaR of each selected arm’s reward law. alpha is the worst-tail probability mass; it is not a loss-tail confidence level. Bounded methods default to support [0,1].
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Legacy imports and top-level imports remain supported.
+Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
 | Policy | Family | Source relationship |
 | --- | --- | --- |
@@ -25,10 +25,10 @@ Score a Dirichlet-reweighted reward law by lower-tail reward CVaR.
 **Family:** `sampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.risk.sampling import CVaRNPTS
+from ezmab.policies.risk.sampling import CVaRNPTS
 ```
 
-[Implementation](../../../src/mab_library/policies/risk/sampling/cvar.py)
+[Implementation](../../../src/ezmab/policies/risk/sampling/cvar.py)
 
 Default known support [0,1], anchor 1. The risk level alpha is the worst-tail mass; alpha=1 gives the mean.
 
@@ -45,10 +45,10 @@ Dirichlet posterior sampling on an explicit known finite support, scored by CVaR
 **Family:** `sampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.risk.sampling import CVaRThompsonSampling
+from ezmab.policies.risk.sampling import CVaRThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/risk/sampling/cvar.py)
+[Implementation](../../../src/ezmab/policies/risk/sampling/cvar.py)
 
 Sources:
 
@@ -63,10 +63,10 @@ Archived empirical-CVaR bootstrap with a Beta upper bonus.
 **Family:** `sampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
 
 ```python
-from mab_library.policies.risk.sampling import CVaRBootstrap
+from ezmab.policies.risk.sampling import CVaRBootstrap
 ```
 
-[Implementation](../../../src/mab_library/policies/risk/sampling/cvar.py)
+[Implementation](../../../src/ezmab/policies/risk/sampling/cvar.py)
 
 The CVAR_NPTSb heuristic is retained separately from B-CVTS; no distinct published optimality statement is assigned to it.
 
@@ -83,10 +83,10 @@ CVaR estimate plus an upper confidence bonus derived from a concentration bound.
 **Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.risk.optimism import BrownUCB
+from ezmab.policies.risk.optimism import BrownUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/risk/optimism/cvar.py)
+[Implementation](../../../src/ezmab/policies/risk/optimism/cvar.py)
 
 Brown supplies the concentration inequality, not a bandit policy named BrownUCB. The archive corrects the inequality direction used for the optimistic comparator.
 
@@ -107,10 +107,10 @@ Historical optimistic empirical-CVaR confidence index labeled Marab.
 **Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.risk.optimism import MARAB
+from ezmab.policies.risk.optimism import MARAB
 ```
 
-[Implementation](../../../src/mab_library/policies/risk/optimism/cvar.py)
+[Implementation](../../../src/ezmab/policies/risk/optimism/cvar.py)
 
 The archived and maintained rule adds an exploration bonus. The original risk-averse MARAB subtracts a confidence term; this retained variant is not an exact reproduction of that algorithm.
 
@@ -127,10 +127,10 @@ Distributionally optimistic CVaR index from a shifted empirical CDF.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.risk.optimism import CVaRUCB
+from ezmab.policies.risk.optimism import CVaRUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/risk/optimism/cvar.py)
+[Implementation](../../../src/ezmab/policies/risk/optimism/cvar.py)
 
 Known support [0,1] by default. The maintained evaluator clips the optimistic CDF to valid probabilities, correcting an archived boundary error.
 
@@ -147,10 +147,10 @@ Archived adaptation of random-block subsampling duels to empirical CVaR.
 **Family:** `subsampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
 
 ```python
-from mab_library.policies.risk.subsampling import CVaRRBSDA
+from ezmab.policies.risk.subsampling import CVaRRBSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/risk/subsampling/cvar.py)
+[Implementation](../../../src/ezmab/policies/risk/subsampling/cvar.py)
 
 Optional upper_bonus controls the historical bounded-support bonus. A separate published CVaR-SDA guarantee is not asserted.
 

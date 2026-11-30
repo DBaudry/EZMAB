@@ -6,7 +6,7 @@
 
 Maximize reward while targeting minimum expected revenue for each arm. Rewards are supported in [0,1]. Realized shortfalls, expected pathwise shortfalls, per-round violations and paper long-term metrics are distinct.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Legacy imports and top-level imports remain supported.
+Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
 | Policy | Family | Source relationship |
 | --- | --- | --- |
@@ -24,10 +24,10 @@ Pure base-bandit allocation using a supplied revenue estimator.
 **Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.revenue.optimism import RevenueBanditPolicy
+from ezmab.policies.revenue.optimism import RevenueBanditPolicy
 ```
 
-[Implementation](../../../src/mab_library/policies/revenue/optimism/allocation.py)
+[Implementation](../../../src/ezmab/policies/revenue/optimism/allocation.py)
 
 This supplies the exploitation component of RGB. On its own it does not enforce per-arm revenue constraints.
 
@@ -46,10 +46,10 @@ Combine a minimum-revenue target allocation with a base-bandit exploitation rule
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.revenue.optimism import FairRevenuePolicy
+from ezmab.policies.revenue.optimism import FairRevenuePolicy
 ```
 
-[Implementation](../../../src/mab_library/policies/revenue/optimism/allocation.py)
+[Implementation](../../../src/ezmab/policies/revenue/optimism/allocation.py)
 
 MinimumRevenueAllocation is the shared target-allocation component, not a standalone full policy. The default greedy target corresponds to the SGOC-style rule.
 
@@ -72,10 +72,10 @@ Four-phase revenue explore-then-commit rule with separate estimation phases.
 **Family:** `exploration`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.revenue.exploration import RevenueETC
+from ezmab.policies.revenue.exploration import RevenueETC
 ```
 
-[Implementation](../../../src/mab_library/policies/revenue/exploration/etc.py)
+[Implementation](../../../src/ezmab/policies/revenue/exploration/etc.py)
 
 Phase counts, initialization and fixed horizon are explicit; consult the migration notes for historical corrections.
 
@@ -92,10 +92,10 @@ Historical anytime mixture of revenue-estimation and exploitation phases.
 **Family:** `exploration`. **Attribution:** Historical prototype; no separate paper origin is asserted
 
 ```python
-from mab_library.policies.revenue.exploration import AnytimeRevenueETC
+from ezmab.policies.revenue.exploration import AnytimeRevenueETC
 ```
 
-[Implementation](../../../src/mab_library/policies/revenue/exploration/etc.py)
+[Implementation](../../../src/ezmab/policies/revenue/exploration/etc.py)
 
 ETCAnytime from the companion source is retained; it is not identified with the fixed-horizon P-SGOC theorem.
 
@@ -112,10 +112,10 @@ Noncontextual covering specialization of the LagrangeCBwLC primal–dual framewo
 **Family:** `primal_dual`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.revenue.primal_dual import LagrangeBwK
+from ezmab.policies.revenue.primal_dual import LagrangeBwK
 ```
 
-[Implementation](../../../src/mab_library/policies/revenue/primal_dual/allocation.py)
+[Implementation](../../../src/ezmab/policies/revenue/primal_dual/allocation.py)
 
 Default uses EXP3.P, Hedge, a time resource and normalized payoffs. The class name is historical: covering requires the later Slivkins framework. eta uses a documented budget-dependent regret proxy, not a finite-sample certificate.
 
@@ -136,10 +136,10 @@ Virtual revenue queues coupled to adaptive scale-free bandit learning.
 **Family:** `primal_dual`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.revenue.primal_dual import BanditQ
+from ezmab.policies.revenue.primal_dual import BanditQ
 ```
 
-[Implementation](../../../src/mab_library/policies/revenue/primal_dual/allocation.py)
+[Implementation](../../../src/ezmab/policies/revenue/primal_dual/allocation.py)
 
 Uses V=sqrt(horizon) and [0,1] library rewards. Independent update checks match the author’s MATLAB implementation; this is not a per-round revenue guarantee.
 

@@ -6,7 +6,7 @@
 
 Known fixed action features and a shared unknown linear Gaussian parameter. The library does not expose a changing-context protocol or a general kernel GP model.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Legacy imports and top-level imports remain supported.
+Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
 | Policy | Family | Source relationship |
 | --- | --- | --- |
@@ -23,10 +23,10 @@ Draw one shared Gaussian regression parameter and score all known action feature
 **Family:** `sampling`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.linear.sampling import LinearThompsonSampling
+from ezmab.policies.linear.sampling import LinearThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/linear/sampling/thompson.py)
+[Implementation](../../../src/ezmab/policies/linear/sampling/thompson.py)
 
 Fixed action features and explicit proper Gaussian prior/noise variance. The default posterior scale does not automatically reproduce the paper’s frequentist variance inflation.
 
@@ -45,10 +45,10 @@ Ridge linear prediction plus alpha times its posterior/design standard deviation
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.linear.optimism import LinearUCB
+from ezmab.policies.linear.optimism import LinearUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/linear/optimism/gaussian.py)
+[Implementation](../../../src/ezmab/policies/linear/optimism/gaussian.py)
 
 Uses known fixed features. The constant alpha is explicit; a data-dependent theoretical confidence schedule is not inferred automatically.
 
@@ -65,10 +65,10 @@ Posterior-quantile optimism with a shared linear Gaussian posterior.
 **Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.linear.optimism import LinearBayesUCB
+from ezmab.policies.linear.optimism import LinearBayesUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/linear/optimism/gaussian.py)
+[Implementation](../../../src/ezmab/policies/linear/optimism/gaussian.py)
 
 The finite-action quantile schedule is the library’s explicit specialization of Bayes-UCB.
 
@@ -85,10 +85,10 @@ GP-UCB-style optimism from a shared finite-dimensional linear posterior.
 **Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.linear.optimism import LinearGPUCB
+from ezmab.policies.linear.optimism import LinearGPUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/linear/optimism/gaussian.py)
+[Implementation](../../../src/ezmab/policies/linear/optimism/gaussian.py)
 
 This is the linear-kernel specialization with known fixed features; tuned retains a historical exploration heuristic.
 
@@ -105,10 +105,10 @@ Variance-based information-directed allocation using shared-parameter posterior 
 **Family:** `information`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.linear.information import LinearVIDS
+from ezmab.policies.linear.information import LinearVIDS
 ```
 
-[Implementation](../../../src/mab_library/policies/linear/information/ids.py)
+[Implementation](../../../src/ezmab/policies/linear/information/ids.py)
 
 Draws reflect correlations across arms. Monte Carlo moments, deterministic/randomized allocation and optional commitment are explicit.
 

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import inspect
 import pytest
-from mab_library import policies, components
+from ezmab import policies, components
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = json.loads((ROOT / "docs/policy_inventory.json").read_text())

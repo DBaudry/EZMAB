@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from mab_library import (
+from ezmab import (
     LBSDA,
     RBSDA,
     UCB,

@@ -6,7 +6,7 @@
 
 Independent stationary arms; maximize expected cumulative reward. Gaussian model defaults use known observation variance one, with an improper flat prior for ordinary Gaussian TS. Bounded methods default to known support [0,1] and NPTS anchor 1.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Legacy imports and top-level imports remain supported.
+Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
 | Policy | Family | Source relationship |
 | --- | --- | --- |
@@ -70,10 +70,10 @@ Empirical mean plus a configurable upper confidence bound.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.optimism import UCB
+from ezmab.policies.mab.optimism import UCB
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/mab/optimism/ucb.py)
 
 Default known Gaussian observation variance is one. The default index also has the UCB1 form for [0,1] rewards; exploration constants are configurable.
 
@@ -90,10 +90,10 @@ UCB1-Tuned, using bounded empirical variance.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.optimism import UCBTuned
+from ezmab.policies.mab.optimism import UCBTuned
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/mab/optimism/ucb.py)
 
 Assumes known support [0,1] by default; this is UCB1-Tuned, not the distinct UCB-V algorithm.
 
@@ -110,10 +110,10 @@ Optimistic inversion of a supplied mean KL divergence.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.optimism import KLUCB
+from ezmab.policies.mab.optimism import KLUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/mab/optimism/ucb.py)
 
 Gaussian variance one is the default. Bernoulli, Exponential and Poisson KL are explicit choices; their assumptions are independent of the reward generator.
 
@@ -134,10 +134,10 @@ KL-UCB with an empirical distribution and a bounded K-inf oracle.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.optimism import EmpiricalKLUCB
+from ezmab.policies.mab.optimism import EmpiricalKLUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/mab/optimism/ucb.py)
 
 Default support [0,1]. Changing support or moment constraints changes the model class.
 
@@ -156,10 +156,10 @@ Empirical KL-UCB with a fixed-horizon budget and exact reuse of unchanged arm in
 **Family:** `optimism`. **Attribution:** Implementation variant of the cited algorithm
 
 ```python
-from mab_library.policies.mab.optimism import CachedEmpiricalKLUCB
+from ezmab.policies.mab.optimism import CachedEmpiricalKLUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/mab/optimism/ucb.py)
 
 The cache is an implementation optimization of this repository, not a separately attributed published algorithm. A fixed budget is essential to its exact cache reuse.
 
@@ -178,10 +178,10 @@ Minimax Optimal Strategy in the Stochastic case.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.optimism import MOSS
+from ezmab.policies.mab.optimism import MOSS
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/mab/optimism/ucb.py)
 
 The horizon-based budget is max(0,log(T/(K*n))). The current-time substitute used when horizon is omitted is an explicit anytime adaptation; confidence scales remain configurable.
 
@@ -198,10 +198,10 @@ Distribution-oblivious light-tail UCB with a slowly growing exploration multipli
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.optimism import RobustUCB
+from ezmab.policies.mab.optimism import RobustUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/mab/optimism/ucb.py)
 
 This name refers to the light-tail rule in Ashutosh et al., not to a truncated-mean or median-of-means robust UCB. Default f(t)=log(t).
 
@@ -218,10 +218,10 @@ Select the largest posterior quantile.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.optimism import BayesUCB
+from ezmab.policies.mab.optimism import BayesUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/optimism/bayes.py)
+[Implementation](../../../src/ezmab/policies/mab/optimism/bayes.py)
 
 The maintained quantile schedule is configurable and need not equal the paper’s asymptotic tuning. Gaussian variance one and a flat improper mean prior are the ordinary MAB defaults.
 
@@ -238,10 +238,10 @@ Minimize the count-weighted divergence to the empirical best mean plus log(count
 **Family:** `divergence`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.divergence import IMED
+from ezmab.policies.mab.divergence import IMED
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/divergence/imed.py)
+[Implementation](../../../src/ezmab/policies/mab/divergence/imed.py)
 
 IMED uses a supplied mean divergence, Gaussian variance one by default. EmpiricalIMED uses a distribution-level K-inf, bounded in [0,1] by default. Model-specific guarantees require the matching oracle.
 
@@ -258,10 +258,10 @@ Minimize the count-weighted divergence to the empirical best mean plus log(count
 **Family:** `divergence`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.divergence import EmpiricalIMED
+from ezmab.policies.mab.divergence import EmpiricalIMED
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/divergence/imed.py)
+[Implementation](../../../src/ezmab/policies/mab/divergence/imed.py)
 
 IMED uses a supplied mean divergence, Gaussian variance one by default. EmpiricalIMED uses a distribution-level K-inf, bounded in [0,1] by default. Model-specific guarantees require the matching oracle.
 
@@ -278,10 +278,10 @@ Randomized minimum empirical divergence: sampling weights proportional to exp(-c
 **Family:** `divergence`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.divergence import MED
+from ezmab.policies.mab.divergence import MED
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/divergence/imed.py)
+[Implementation](../../../src/ezmab/policies/mab/divergence/imed.py)
 
 MED defaults to known unit-variance Gaussian KL; EmpiricalMED defaults to bounded [0,1] K-inf. count_correction and cache_tolerance are explicit historical variants; caching with a positive tolerance is approximate.
 
@@ -300,10 +300,10 @@ Randomized minimum empirical divergence: sampling weights proportional to exp(-c
 **Family:** `divergence`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.divergence import EmpiricalMED
+from ezmab.policies.mab.divergence import EmpiricalMED
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/divergence/imed.py)
+[Implementation](../../../src/ezmab/policies/mab/divergence/imed.py)
 
 MED defaults to known unit-variance Gaussian KL; EmpiricalMED defaults to bounded [0,1] K-inf. count_correction and cache_tolerance are explicit historical variants; caching with a positive tolerance is approximate.
 
@@ -322,10 +322,10 @@ Empirical MED with a supplied moment-constrained divergence.
 **Family:** `divergence`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.mab.divergence import HMED
+from ezmab.policies.mab.divergence import HMED
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/divergence/imed.py)
+[Implementation](../../../src/ezmab/policies/mab/divergence/imed.py)
 
 The default target-centered comparison oracle is the historical centered variant. It does not optimize over every law with a moment about its own unknown mean; the precise constraint is documented in docs/algorithms.md.
 
@@ -342,10 +342,10 @@ Historical IMED preset applied to stochastically binarized rewards.
 **Family:** `divergence`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.mab.divergence import BinarizedIMED
+from ezmab.policies.mab.divergence import BinarizedIMED
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/divergence/binarized.py)
+[Implementation](../../../src/ezmab/policies/mab/divergence/binarized.py)
 
 This composition is not the empirical-distribution IMED policy of Honda–Takemura; the binarization deliberately discards reward-distribution information.
 
@@ -364,10 +364,10 @@ Posterior probability matching through independent draws of arm means.
 **Family:** `sampling.thompson`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.thompson import ThompsonSampling
+from ezmab.policies.mab.sampling.thompson import ThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/thompson/thompson.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/thompson/thompson.py)
 
 The posterior component determines the model and prior. Default: known Gaussian variance one, improper flat mean prior and one initial pull per arm. See the named presets below for prior-specific references.
 
@@ -392,10 +392,10 @@ Beta–Bernoulli Thompson sampling.
 **Family:** `sampling.thompson`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.thompson import BernoulliThompsonSampling
+from ezmab.policies.mab.sampling.thompson import BernoulliThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/thompson/thompson.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/thompson/thompson.py)
 
 Default Beta(1,1) prior. These analyses concern Bernoulli TS; they should not be transferred unchanged to arbitrary reward models or to every custom Beta prior.
 
@@ -418,10 +418,10 @@ Gaussian mean posterior sampling with known observation variance.
 **Family:** `sampling.thompson`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.thompson import GaussianThompsonSampling
+from ezmab.policies.mab.sampling.thompson import GaussianThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/thompson/thompson.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/thompson/thompson.py)
 
 Default variance one and improper flat mean prior. Agrawal–Goyal’s Gaussian sampler is a related prior/regularization choice, not a statement that all constructor defaults reproduce their sampler. Unknown-variance Gaussian TS is not implemented; see Honda–Takemura (2014) in related work.
 
@@ -442,10 +442,10 @@ Gamma posterior on an exponential rate, inverted to draw a mean.
 **Family:** `sampling.thompson`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.thompson import ExponentialThompsonSampling
+from ezmab.policies.mab.sampling.thompson import ExponentialThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/thompson/thompson.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/thompson/thompson.py)
 
 Default improper 1/rate prior (shape=rate=0), matching the exponential Jeffreys prior. Requires positive rewards and initial observations.
 
@@ -464,10 +464,10 @@ Gamma–Poisson conjugate sampling of the arm mean.
 **Family:** `sampling.thompson`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.thompson import PoissonThompsonSampling
+from ezmab.policies.mab.sampling.thompson import PoissonThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/thompson/thompson.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/thompson/thompson.py)
 
 Default Gamma(shape=1,rate=1) is proper and is not the Poisson Jeffreys prior (shape=1/2,rate=0). The cited Jeffreys-prior optimality result does not automatically cover this default.
 
@@ -484,10 +484,10 @@ Dirichlet posterior sampling on a known finite support.
 **Family:** `sampling.thompson`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.mab.sampling.thompson import FiniteThompsonSampling
+from ezmab.policies.mab.sampling.thompson import FiniteThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/thompson/thompson.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/thompson/thompson.py)
 
 The implementation accepts arbitrary explicit finite support. The original paper gives multinomial/grid constructions; assumptions and support must be supplied rather than inferred.
 
@@ -502,10 +502,10 @@ Beta–Bernoulli sampling after a support transformation.
 **Family:** `sampling.thompson`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.mab.sampling.thompson import BinarizedThompsonSampling
+from ezmab.policies.mab.sampling.thompson import BinarizedThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/thompson/thompson.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/thompson/thompson.py)
 
 Binarized TS uses a Bernoulli coin with the normalized reward as success probability. Rademacher TS uses the exact {-1,1} transform. Raw observations remain in the public logs.
 
@@ -522,10 +522,10 @@ Beta–Bernoulli sampling after a support transformation.
 **Family:** `sampling.thompson`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.mab.sampling.thompson import RademacherThompsonSampling
+from ezmab.policies.mab.sampling.thompson import RademacherThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/thompson/thompson.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/thompson/thompson.py)
 
 Binarized TS uses a Bernoulli coin with the normalized reward as success probability. Rademacher TS uses the exact {-1,1} transform. Raw observations remain in the public logs.
 
@@ -542,10 +542,10 @@ Reusable bounded-to-Bernoulli adapter around an explicitly supplied policy.
 **Family:** `sampling.thompson`. **Attribution:** Reusable policy interface or adapter
 
 ```python
-from mab_library.policies.mab.sampling.thompson import BinarizedPolicy
+from ezmab.policies.mab.sampling.thompson import BinarizedPolicy
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/thompson/thompson.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/thompson/thompson.py)
 
 This is an implementation adapter, not an independently published bandit algorithm.
 
@@ -562,10 +562,10 @@ Dirichlet reweighting of observed rewards and an optimistic upper anchor.
 **Family:** `sampling.dirichlet`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.dirichlet import NPTS
+from ezmab.policies.mab.sampling.dirichlet import NPTS
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/dirichlet/npts.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
 Known support [0,1], anchor 1 and anchor concentration one by default. Prior weights are separate from real observation counts.
 
@@ -582,10 +582,10 @@ Historical candidate-set variant of NPTS.
 **Family:** `sampling.dirichlet`. **Attribution:** Implementation variant of the cited algorithm
 
 ```python
-from mab_library.policies.mab.sampling.dirichlet import NPTSStar
+from ezmab.policies.mab.sampling.dirichlet import NPTSStar
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/dirichlet/npts.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
 Retained as NPTS_star from the archive. Its star selection rule is explicit; it is not presented as an additional independently verified publication.
 
@@ -604,10 +604,10 @@ Leader/challenger duels using Dirichlet-weighted reward histories and an adaptiv
 **Family:** `sampling.dirichlet`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.dirichlet import DirichletDueling
+from ezmab.policies.mab.sampling.dirichlet import DirichletDueling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/dirichlet/npts.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
 BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.
 
@@ -622,10 +622,10 @@ Leader/challenger duels using Dirichlet-weighted reward histories and an adaptiv
 **Family:** `sampling.dirichlet`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.dirichlet import BDS
+from ezmab.policies.mab.sampling.dirichlet import BDS
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/dirichlet/npts.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
 BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.
 
@@ -642,10 +642,10 @@ Leader/challenger duels using Dirichlet-weighted reward histories and an adaptiv
 **Family:** `sampling.dirichlet`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.dirichlet import QDS
+from ezmab.policies.mab.sampling.dirichlet import QDS
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/dirichlet/npts.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
 BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.
 
@@ -662,10 +662,10 @@ Leader/challenger duels using Dirichlet-weighted reward histories and an adaptiv
 **Family:** `sampling.dirichlet`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.dirichlet import RDS
+from ezmab.policies.mab.sampling.dirichlet import RDS
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/dirichlet/npts.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
 BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.
 
@@ -682,10 +682,10 @@ Historical configurable Dirichlet-dueling prototype with several anchor rules.
 **Family:** `sampling.dirichlet`. **Attribution:** Historical prototype; no separate paper origin is asserted
 
 ```python
-from mab_library.policies.mab.sampling.dirichlet import GeneralizedNPTS
+from ezmab.policies.mab.sampling.dirichlet import GeneralizedNPTS
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/dirichlet/npts.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
 fixed, gap, pos_gap, ratio_gap, ratio_gap_ssize and constant are implementation variants. No separate published guarantee is assigned to every anchor choice.
 
@@ -702,10 +702,10 @@ Moment-aware nonparametric sampling using exponential weights and an h-moment fe
 **Family:** `sampling.dirichlet`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.dirichlet import HNPTS
+from ezmab.policies.mab.sampling.dirichlet import HNPTS
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/dirichlet/npts.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
 The maintained centered comparison uses the supplied h, bound and slack. The moment model, centering and initialization are part of the algorithm specification.
 
@@ -722,10 +722,10 @@ Uncentered, constraint-tested Dirichlet-sampling prototype from unifying-npts.
 **Family:** `sampling.dirichlet`. **Attribution:** Historical prototype; no separate paper origin is asserted
 
 ```python
-from mab_library.policies.mab.sampling.dirichlet import ConstrainedDS
+from ezmab.policies.mab.sampling.dirichlet import ConstrainedDS
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/dirichlet/npts.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/dirichlet/npts.py)
 
 Uses h_inverse(B) as anchor and tests improvement and moment feasibility. It is not identified with the centered h-NPTS rule or given a separate published-paper identity.
 
@@ -742,10 +742,10 @@ Empirical bootstrap sampling, with optional artificial prior observations.
 **Family:** `sampling.resampling`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.mab.sampling.resampling import BootstrapThompsonSampling
+from ezmab.policies.mab.sampling.resampling import BootstrapThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/resampling/bootstrap.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/resampling/bootstrap.py)
 
 The default is vanilla resampling with no artificial prior. This is a shared bootstrap mechanism, not a claim that the default is the full bootstrap-prior construction analyzed in the cited technical note.
 
@@ -762,10 +762,10 @@ Perturbed-History Exploration using artificial rewards.
 **Family:** `sampling.resampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.resampling import PHE
+from ezmab.policies.mab.sampling.resampling import PHE
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/resampling/bootstrap.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/resampling/bootstrap.py)
 
 The historical pseudo-count offset is explicit: floor(a*n)+artificial_offset, default offset one. The paper’s exact pseudo-reward counts and exploration conditions must be selected when reproducing its results.
 
@@ -782,10 +782,10 @@ Residual bootstrap exploration with artificial residuals for variance inflation.
 **Family:** `sampling.resampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.sampling.resampling import ReBoot
+from ezmab.policies.mab.sampling.resampling import ReBoot
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/resampling/bootstrap.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/resampling/bootstrap.py)
 
 sigma controls the artificial residual scale and weight_func supplies the bootstrap weights.
 
@@ -802,10 +802,10 @@ Efficient Gaussian draw equivalent to the Gaussian-weight ReBoot perturbation.
 **Family:** `sampling.resampling`. **Attribution:** Implementation variant of the cited algorithm
 
 ```python
-from mab_library.policies.mab.sampling.resampling import ReBootG
+from ezmab.policies.mab.sampling.resampling import ReBootG
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/sampling/resampling/bootstrap.py)
+[Implementation](../../../src/ezmab/policies/mab/sampling/resampling/bootstrap.py)
 
 This is a computational specialization, not a second independently originating algorithm.
 
@@ -822,10 +822,10 @@ Subsampling dueling algorithms with different independent leader-history sampler
 **Family:** `subsampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.subsampling import RBSDA
+from ezmab.policies.mab.subsampling import RBSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/sda.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/sda.py)
 
 Random-block endpoint conventions, Sobol sequence starts and forced exploration remain explicit implementation choices. WR-SDA is not the multi-arm BESA tournament.
 
@@ -842,10 +842,10 @@ Subsampling dueling algorithms with different independent leader-history sampler
 **Family:** `subsampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.subsampling import WRSDA
+from ezmab.policies.mab.subsampling import WRSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/dueling.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
 Random-block endpoint conventions, Sobol sequence starts and forced exploration remain explicit implementation choices. WR-SDA is not the multi-arm BESA tournament.
 
@@ -862,10 +862,10 @@ Subsampling dueling algorithms with different independent leader-history sampler
 **Family:** `subsampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.subsampling import LDSSDA
+from ezmab.policies.mab.subsampling import LDSSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/dueling.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
 Random-block endpoint conventions, Sobol sequence starts and forced exploration remain explicit implementation choices. WR-SDA is not the multi-arm BESA tournament.
 
@@ -882,10 +882,10 @@ Stationary last-block subsampling duels.
 **Family:** `subsampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.subsampling import LBSDA
+from ezmab.policies.mab.subsampling import LBSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/sda.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/sda.py)
 
 Sources:
 
@@ -902,10 +902,10 @@ Stationary LB-SDA retaining only a prescribed number of recent rewards per arm.
 **Family:** `subsampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.subsampling import LimitedMemorySDA
+from ezmab.policies.mab.subsampling import LimitedMemorySDA
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/limited_memory.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/limited_memory.py)
 
 Memory limitation is not nonstationarity adaptation; the canonical home is mab.subsampling. The memory schedule is explicit.
 
@@ -922,10 +922,10 @@ Best Empirical Sampled Average using a randomized elimination tournament.
 **Family:** `subsampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.subsampling import BESA
+from ezmab.policies.mab.subsampling import BESA
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/dueling.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
 Each duel matches the smaller history size by subsampling the larger history without replacement.
 
@@ -942,10 +942,10 @@ Subsample-Mean Comparison using low-scoring contiguous leader blocks.
 **Family:** `subsampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.subsampling import SSMC
+from ezmab.policies.mab.subsampling import SSMC
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/dueling.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
 Forced exploration and Bernoulli shortcuts are explicit; the maintained policy corrects archived cache behavior.
 
@@ -962,10 +962,10 @@ Archived disjoint-block variant of subsample-mean comparison.
 **Family:** `subsampling`. **Attribution:** Implementation variant of the cited algorithm
 
 ```python
-from mab_library.policies.mab.subsampling import SSMCStar
+from ezmab.policies.mab.subsampling import SSMCStar
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/dueling.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
 The SSMC_star label identifies a historical implementation variant; no separate paper origin is asserted.
 
@@ -982,10 +982,10 @@ Historical SDA sampler that avoids reusing observation indices until its pool is
 **Family:** `subsampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
 
 ```python
-from mab_library.policies.mab.subsampling import IBSDA
+from ezmab.policies.mab.subsampling import IBSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/dueling.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
 The original IB_SDA docstring explicitly states that this sampler was not introduced in the SDA paper.
 
@@ -1002,10 +1002,10 @@ Archived bounded RB-SDA variant with an upper-support bonus.
 **Family:** `subsampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
 
 ```python
-from mab_library.policies.mab.subsampling import UpperBonusRBSDA
+from ezmab.policies.mab.subsampling import UpperBonusRBSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/subsampling/upper_bonus.py)
+[Implementation](../../../src/ezmab/policies/mab/subsampling/upper_bonus.py)
 
 Default support [0,1]. This local composition has no separately verified publication.
 
@@ -1024,10 +1024,10 @@ Softmax stochastic-gradient bandit update.
 **Family:** `policy_gradient`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.policy_gradient import SGB
+from ezmab.policies.mab.policy_gradient import SGB
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/policy_gradient/sgb.py)
+[Implementation](../../../src/ezmab/policies/mab/policy_gradient/sgb.py)
 
 The basic gradient rule predates the 2025 analysis. Constant rate, optional baseline, reward transform and prior-free uniform start are explicit; arbitrary rates are not claimed to have logarithmic regret.
 
@@ -1046,10 +1046,10 @@ SGB with a user-supplied time-dependent learning-rate schedule.
 **Family:** `policy_gradient`. **Attribution:** Implementation variant of the cited algorithm
 
 ```python
-from mab_library.policies.mab.policy_gradient import ScheduledSGB
+from ezmab.policies.mab.policy_gradient import ScheduledSGB
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/policy_gradient/sgb.py)
+[Implementation](../../../src/ezmab/policies/mab/policy_gradient/sgb.py)
 
 This implements the archived SGB_decay interface; a chosen schedule does not inherit the constant-rate paper’s theorem automatically.
 
@@ -1068,10 +1068,10 @@ Stochastic gradient updates directly on sampling probabilities.
 **Family:** `policy_gradient`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.mab.policy_gradient import SAMBA
+from ezmab.policies.mab.policy_gradient import SAMBA
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/policy_gradient/sgb.py)
+[Implementation](../../../src/ezmab/policies/mab/policy_gradient/sgb.py)
 
 Uses bounded [0,1] learning rewards. Apply the explicit affine transform for Rademacher observations.
 
@@ -1088,10 +1088,10 @@ Independent uniform allocation.
 **Family:** `exploration`. **Attribution:** Generic baseline; no unique origin is asserted
 
 ```python
-from mab_library.policies.mab.exploration import RandomPolicy
+from ezmab.policies.mab.exploration import RandomPolicy
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/exploration/simple.py)
+[Implementation](../../../src/ezmab/policies/mab/exploration/simple.py)
 
 A generic baseline; no unique originating research paper is claimed.
 
@@ -1108,10 +1108,10 @@ Fixed round-robin exploration followed by empirical-mean commitment.
 **Family:** `exploration`. **Attribution:** Generic baseline; no unique origin is asserted
 
 ```python
-from mab_library.policies.mab.exploration import ExploreThenCommit
+from ezmab.policies.mab.exploration import ExploreThenCommit
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/exploration/simple.py)
+[Implementation](../../../src/ezmab/policies/mab/exploration/simple.py)
 
 This is the generic fixed-budget template, not every adaptive stopping rule studied in the cited paper.
 
@@ -1130,10 +1130,10 @@ Generic deterministic or stochastic index callback adapter.
 **Family:** `exploration`. **Attribution:** Reusable policy interface or adapter
 
 ```python
-from mab_library.policies.mab.exploration import IndexPolicy
+from ezmab.policies.mab.exploration import IndexPolicy
 ```
 
-[Implementation](../../../src/mab_library/policies/mab/exploration/index.py)
+[Implementation](../../../src/ezmab/policies/mab/exploration/index.py)
 
 The supplied index defines the algorithm; this class itself has no distinct originating paper.
 

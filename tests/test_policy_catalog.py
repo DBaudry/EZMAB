@@ -9,8 +9,8 @@ import re
 
 import pytest
 
-import mab_library
-from mab_library import policies
+import ezmab
+from ezmab import policies
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "docs/policy_references.json").read_text(encoding="utf-8"))
@@ -34,12 +34,12 @@ def test_documented_setting_family_and_legacy_imports(entry):
     name = entry["name"]
     cls = getattr(policies, name)
     assert cls.__module__ == entry["module"]
-    setting = "mab_library.policies." + entry["setting"]
+    setting = "ezmab.policies." + entry["setting"]
     family = setting + "." + entry["family"]
     assert entry["module"].rsplit(".", 1)[0] == family
     for module_name in [setting, family, entry["module"], entry["legacy_module"]]:
         assert getattr(importlib.import_module(module_name), name) is cls
-    assert getattr(mab_library, name) is cls
+    assert getattr(ezmab, name) is cls
 
 
 def test_every_policy_and_variant_has_resolvable_references():

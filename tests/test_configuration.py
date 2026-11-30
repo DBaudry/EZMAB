@@ -8,9 +8,9 @@ import sys
 
 import pytest
 
-from mab_library import GaussianThompsonSampling, NPTS, KLUCB
-from mab_library.components import BernoulliKL
-from mab_library.configuration import build_component, build_distribution, build_policy
+from ezmab import GaussianThompsonSampling, NPTS, KLUCB
+from ezmab.components import BernoulliKL
+from ezmab.configuration import build_component, build_distribution, build_policy
 
 
 def test_nested_components_and_qualified_defaults_are_constructed():

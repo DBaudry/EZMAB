@@ -6,11 +6,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from mab_library import (
+from ezmab import (
     NPTS, BDS, RDS, GeneralizedNPTS, BootstrapThompsonSampling, ReBoot, ReBootG,
     IMED, SGB, ScheduledSGB, SAMBA,
 )
-from mab_library.components import PowerDecay
+from ezmab.components import PowerDecay
 
 DATA = json.loads((Path(__file__).parent / "fixtures/policy_reference.json").read_text())
 FACTORIES = {

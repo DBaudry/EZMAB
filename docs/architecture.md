@@ -136,7 +136,7 @@ posterior-quantile methods share `optimism`. Limited-memory stationary SDA lives
 in `mab/subsampling`; forgetting methods live in `nonstationary`.
 
 Previous module paths are thin compatibility reexports of the canonical class
-objects. They contain no second implementations. Top-level imports, class names,
+objects within the `ezmab` namespace. They contain no second implementations. Top-level imports, class names,
 constructor signatures, JSON recipe names and algorithm behavior are preserved.
 The setting READMEs and bibliography are generated offline from
 `docs/policy_references.json`; tests require a reference record for every public

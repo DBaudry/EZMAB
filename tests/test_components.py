@@ -3,14 +3,14 @@
 import numpy as np
 import pytest
 
-from mab_library.components import (
+from ezmab.components import (
     GaussianKL, BernoulliKL, ExponentialKL, PoissonKL, GaussianConfidence,
     KLConfidence, BoundedKinf, MomentKinf, PowerMoment, BoundedSupport,
     RawEmpirical, FiniteEmpirical, QuantileEmpirical, GapAnchor, GeneralizedAnchor,
     GaussianPosterior, BetaBernoulliPosterior, GammaExponentialPosterior,
 )
-from mab_library.state import RunningStatistics
-from mab_library.components.empirical import dirichlet_mean
+from ezmab.state import RunningStatistics
+from ezmab.components.empirical import dirichlet_mean
 
 
 def test_divergences_match_closed_forms_and_endpoint_limits():

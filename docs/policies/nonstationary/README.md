@@ -6,7 +6,7 @@
 
 Track changing arms through global windows, discounting, detection, restarts or subsampling. Dynamic pseudo-regret uses the best arm at each pull. Stationary memory-limited SDA is indexed under mab instead.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Legacy imports and top-level imports remain supported.
+Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
 | Policy | Family | Source relationship |
 | --- | --- | --- |
@@ -30,10 +30,10 @@ UCB with global-window or exponentially discounted sufficient statistics.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.nonstationary.optimism import SlidingWindowUCB
+from ezmab.policies.nonstationary.optimism import SlidingWindowUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/optimism/ucb.py)
 
 Confidence functions and exploration budgets are configurable. The library’s log(effective sample size) default is a documented adaptation, not the paper’s exact exploration constants.
 
@@ -50,10 +50,10 @@ UCB with global-window or exponentially discounted sufficient statistics.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.nonstationary.optimism import DiscountedUCB
+from ezmab.policies.nonstationary.optimism import DiscountedUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/optimism/ucb.py)
 
 Confidence functions and exploration budgets are configurable. The library’s log(effective sample size) default is a documented adaptation, not the paper’s exact exploration constants.
 
@@ -70,10 +70,10 @@ Windowed or discounted KL-UCB combination.
 **Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.nonstationary.optimism import SlidingWindowKLUCB
+from ezmab.policies.nonstationary.optimism import SlidingWindowKLUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/optimism/ucb.py)
 
 Default divergence is Bernoulli by historical convention. These compositions are not assigned a separate single originating publication.
 
@@ -92,10 +92,10 @@ Windowed or discounted KL-UCB combination.
 **Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.nonstationary.optimism import DiscountedKLUCB
+from ezmab.policies.nonstationary.optimism import DiscountedKLUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/optimism/ucb.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/optimism/ucb.py)
 
 Default divergence is Bernoulli by historical convention. These compositions are not assigned a separate single originating publication.
 
@@ -114,10 +114,10 @@ Per-arm CUSUM detection followed by reset of the affected arm’s UCB learning s
 **Family:** `optimism`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.nonstationary.optimism import CUSUMUCB
+from ezmab.policies.nonstationary.optimism import CUSUMUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/optimism/detection.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/optimism/detection.py)
 
 The library exposes warmup, drift and threshold directly and accepts bounded rewards. This local specialization is not a claim to reproduce every detector calibration in the paper.
 
@@ -134,10 +134,10 @@ Periodic monitoring and a two-half-window change detector with global restart.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.nonstationary.optimism import MonitoredUCB
+from ezmab.policies.nonstationary.optimism import MonitoredUCB
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/optimism/detection.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/optimism/detection.py)
 
 Monitoring frequency, even window length and detection threshold are explicit. Audit counts are preserved across learning resets.
 
@@ -154,10 +154,10 @@ Thompson sampling based on observations in the last global window.
 **Family:** `sampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.nonstationary.sampling import SlidingWindowThompsonSampling
+from ezmab.policies.nonstationary.sampling import SlidingWindowThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/sampling/thompson.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/sampling/thompson.py)
 
 Supports Beta–Bernoulli and known-variance Gaussian posteriors. The Gaussian default is an archived specialization; choose the posterior and prior explicitly for a particular paper model.
 
@@ -176,10 +176,10 @@ Thompson sampling with discounted observation counts and sums.
 **Family:** `sampling`. **Attribution:** Adaptation; differences from the cited source are explicit below
 
 ```python
-from mab_library.policies.nonstationary.sampling import DiscountedThompsonSampling
+from ezmab.policies.nonstationary.sampling import DiscountedThompsonSampling
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/sampling/thompson.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/sampling/thompson.py)
 
 The supplied base prior stays fixed while observations decay. This distinction matters relative to versions that discount prior parameters as well; Gaussian and Beta–Bernoulli choices are explicit.
 
@@ -198,10 +198,10 @@ Exponential weights with fixed share for a changing best arm.
 **Family:** `adversarial`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.nonstationary.adversarial import EXP3S
+from ezmab.policies.nonstationary.adversarial import EXP3S
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/adversarial/exp3.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/adversarial/exp3.py)
 
 Requires bounded learning rewards, [0,1] by default. Share, learning rate and exploration are explicit inputs.
 
@@ -218,10 +218,10 @@ Periodically restarted exponential-weights bandit.
 **Family:** `adversarial`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.nonstationary.adversarial import RestartedEXP3
+from ezmab.policies.nonstationary.adversarial import RestartedEXP3
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/adversarial/exp3.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/adversarial/exp3.py)
 
 The restart period and exploration determine the variation-budget tuning; every restart-boundary pull is counted.
 
@@ -240,10 +240,10 @@ Global-window last-block subsampling with eligible-leader and diversity rules.
 **Family:** `subsampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.nonstationary.subsampling import SlidingWindowSDA
+from ezmab.policies.nonstationary.subsampling import SlidingWindowSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/subsampling/sda.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/subsampling/sda.py)
 
 Sources:
 
@@ -262,10 +262,10 @@ Generic callback adapter operating on forgetting statistics.
 **Family:** `exploration`. **Attribution:** Reusable policy interface or adapter
 
 ```python
-from mab_library.policies.nonstationary.exploration import ForgettingIndexPolicy
+from ezmab.policies.nonstationary.exploration import ForgettingIndexPolicy
 ```
 
-[Implementation](../../../src/mab_library/policies/nonstationary/exploration/index.py)
+[Implementation](../../../src/ezmab/policies/nonstationary/exploration/index.py)
 
 The user-supplied index defines the policy; this adapter is not a separately published algorithm.
 

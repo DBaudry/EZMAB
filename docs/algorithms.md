@@ -4,7 +4,7 @@ This guide covers stationary `mab` policies and their statistical assumptions.
 The [policy catalog](policies/README.md) provides per-policy papers and a README
 for each setting. Within a setting, policies are grouped by how they select an arm.
 Reward generation is independent of a policy's assumed model. All public classes can be imported from
-`mab_library`, or from the family packages below.
+`ezmab`, or from the family packages below.
 
 | Family | Policies | Components |
 | --- | --- | --- |
@@ -39,8 +39,8 @@ observed counts or reward sums.
 The environment is never used to infer these assumptions. For example:
 
 ```python
-from mab_library import KLUCB, IMED, ThompsonSampling, NPTS, RDS, SGB
-from mab_library.components import (
+from ezmab import KLUCB, IMED, ThompsonSampling, NPTS, RDS, SGB
+from ezmab.components import (
     BernoulliKL, GaussianKL, GaussianPosterior, BoundedSupport,
     PowerDecay, AffineReward,
 )
@@ -103,7 +103,7 @@ oracles accept `(observations, best_empirical_mean)` and return a divergence
 [0,1] by default. It neither appends a fake observation to histories nor changes
 their normalization. `MomentKinf(PowerMoment(bound=B,power=p))` enforces an
 uncentered power-moment bound on the whole real line using a convex dual.
-It requires `pip install 'mab-library[optimization]'` (CVXPY and a compatible
+It requires `pip install 'ezmab[optimization]'` (CVXPY and a compatible
 solver, default CLARABEL). Solver failures are surfaced.
 
 `PowerMoment(centered=True)` uses the historical h-MED **target-centered

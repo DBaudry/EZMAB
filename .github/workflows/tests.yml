@@ -54,5 +54,5 @@ jobs:
       - name: Test installed wheel outside the checkout
         working-directory: ${{ runner.temp }}
         run: |
-          "$RUNNER_TEMP/wheel-env/bin/python" -c "import mab_library; print(mab_library.__file__)"
+          "$RUNNER_TEMP/wheel-env/bin/python" -c "import ezmab; print(ezmab.__file__)"
           "$RUNNER_TEMP/wheel-env/bin/python" -m pytest -c /dev/null --rootdir "$RUNNER_TEMP" "$GITHUB_WORKSPACE/tests"

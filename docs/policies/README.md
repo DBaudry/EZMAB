@@ -2,7 +2,7 @@
 
 # Policy catalog
 
-Start with a setting, then choose a policy family. The code follows the same hierarchy under `mab_library.policies.<setting>.<family>`. `optimism` contains confidence and posterior-quantile methods; shared statistical tools live in `mab_library.components`.
+Start with a setting, then choose a policy family. The code follows the same hierarchy under `ezmab.policies.<setting>.<family>`. `optimism` contains confidence and posterior-quantile methods; shared statistical tools live in `ezmab.components`.
 
 This index covers **101 public policies** and **56 references**. Sources were checked against papers, proceedings or author manuscripts on 2026-11-30. The abstract `Policy` interface is shared infrastructure. The [historical inventory](../policy_coverage.md) separately maps all 357 archived entry points, including duplicate names and components.
 
@@ -31,11 +31,11 @@ Thompson sampling references depend on the reward model and prior. The MAB READM
 ## Imports and maintenance
 
 ```python
-from mab_library.policies.mab.optimism import UCB, KLUCB
-from mab_library.policies.nonstationary.optimism import SlidingWindowUCB
-from mab_library.policies.risk.sampling import CVaRNPTS
+from ezmab.policies.mab.optimism import UCB, KLUCB
+from ezmab.policies.nonstationary.optimism import SlidingWindowUCB
+from ezmab.policies.risk.sampling import CVaRNPTS
 ```
 
-Existing top-level and previous family imports resolve to the same class objects through compatibility reexports. New code should use the setting hierarchy. Limited-memory stationary SDA lives in `mab.subsampling`; sliding-window SDA lives in `nonstationary.subsampling`.
+Top-level and previous family imports within `ezmab` resolve to the same class objects through compatibility reexports. See the [package rename notes](../migration.md#package-name) when updating older package imports. New code should use the setting hierarchy. Limited-memory stationary SDA lives in `mab.subsampling`; sliding-window SDA lives in `nonstationary.subsampling`.
 
 Edit `docs/policy_references.json` to add or correct an entry, then run `python tools/generate_policy_docs.py`. `python tools/generate_policy_docs.py --check` detects stale documentation. Tests require every public policy to have an entry and verify canonical and legacy imports. No historical checkout or network access is needed to generate or validate this catalog.

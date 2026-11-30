@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 from scipy.special import softmax
 
-from mab_library import BanditQ, Bernoulli, LagrangeBwK, RevenueBandit, run_revenue
+from ezmab import BanditQ, Bernoulli, LagrangeBwK, RevenueBandit, run_revenue
 
 
 def author_log_opt(z):

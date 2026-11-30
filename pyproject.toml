@@ -3,13 +3,17 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mab-library"
+name = "ezmab"
 version = "0.2.0"
-description = "Reusable multi-armed bandit policies and reproducible simulations"
+description = "EZ MAB: reusable multi-armed bandit policies and reproducible simulations"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.23", "scipy>=1.9"]
 license-files = ["LICENSES/*.txt", "THIRD_PARTY_NOTICES.md"]
+
+[project.urls]
+Repository = "https://github.com/DBaudry/EZ_MAB"
+Documentation = "https://github.com/DBaudry/EZ_MAB/blob/main/README.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
@@ -17,9 +21,10 @@ optimization = ["cvxpy>=1.4"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["ezmab", "ezmab.*"]
 
 [tool.setuptools.package-data]
-mab_library = ["py.typed"]
+ezmab = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

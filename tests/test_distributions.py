@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from mab_library import Bernoulli, Gaussian
+from ezmab import Bernoulli, Gaussian
 
 
 @pytest.mark.parametrize("p", [0.0, 1.0])

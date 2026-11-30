@@ -8,7 +8,8 @@ The installed package runs independently of them.
 
 ## Install
 
-Python 3.10 or later:
+The distribution and Python import are both named **`ezmab`**. Install from this
+checkout with Python 3.10 or later:
 
 ```bash
 python -m pip install -e '.[dev]'
@@ -19,7 +20,7 @@ Runtime dependencies are NumPy and SciPy. Add `optimization` for CVXPY moment
 constraints: `pip install -e '.[dev,optimization]'`.
 
 ```python
-from mab_library import Bernoulli, BernoulliThompsonSampling, StationaryBandit, run
+from ezmab import Bernoulli, BernoulliThompsonSampling, StationaryBandit, run
 
 bandit = StationaryBandit([Bernoulli(.2), Bernoulli(.5), Bernoulli(.7)])
 result = run(bandit, BernoulliThompsonSampling(3), horizon=2000, seed=42)
@@ -58,7 +59,7 @@ explicit labels for local variants. The [bibliography](docs/references.md) and
 | Per-arm revenue targets | `RevenueBandit` / `run_revenue` | Fair allocation/bandit, LagrangeBwK, BanditQ, fixed-horizon and anytime revenue ETC |
 
 ```python
-from mab_library import Bernoulli, CVaRBandit, CVaRNPTS, run_cvar
+from ezmab import Bernoulli, CVaRBandit, CVaRNPTS, run_cvar
 
 bandit = CVaRBandit([Bernoulli(.8), Bernoulli(.95)], alpha=.2)
 result = run_cvar(bandit, CVaRNPTS(2, alpha=.2), horizon=2000, seed=42)
@@ -73,7 +74,7 @@ pseudo-regret. Revenue results include actual per-arm revenue and target shortfa
 ## Organization
 
 ```text
-src/mab_library/
+src/ezmab/
   components/       # Confidence bounds, posteriors, divergences, anchors, information, allocations
   distributions/    # All historical reward families and mixtures
   environments/     # Reward generation, structured inputs, objective references
@@ -103,9 +104,11 @@ Context/            # Local historical snapshots, ignored by Git
 outputs/            # Generated results, ignored by Git
 ```
 
-Existing imports remain valid through compatibility reexports. New code can use
-`mab_library.policies.mab.optimism` or, for example,
-`mab_library.policies.nonstationary.optimism`. The setting comes first, then the
+Earlier policy family paths remain available under `ezmab` through compatibility
+reexports. See the [package rename notes](docs/migration.md#package-name) for updating
+older imports. New code can use
+`ezmab.policies.mab.optimism` or, for example,
+`ezmab.policies.nonstationary.optimism`. The setting comes first, then the
 action rule. Shared statistical components avoid copying the library into each
 extension. See [architecture](docs/architecture.md), [policy catalog](docs/policies/README.md),
 [stationary assumptions](docs/algorithms.md), and [distributions](docs/distributions.md).

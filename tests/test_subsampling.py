@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from mab_library import LBSDA, RBSDA, UCB, StationaryBandit, run, sqrt_log_exploration
-from mab_library.state import RewardHistory, RunningStatistics
+from ezmab import LBSDA, RBSDA, UCB, StationaryBandit, run, sqrt_log_exploration
+from ezmab.state import RewardHistory, RunningStatistics
 
 
 REFERENCE = json.loads(

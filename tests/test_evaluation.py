@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from mab_library import cumulative_pseudo_regret
+from ezmab import cumulative_pseudo_regret
 
 
 def test_pseudo_regret_accumulates_expected_gaps():

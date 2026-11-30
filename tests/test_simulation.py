@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from mab_library import (
+from ezmab import (
     UCB,
     Bernoulli,
     BernoulliThompsonSampling,

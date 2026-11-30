@@ -6,7 +6,7 @@
 
 Maximize the largest observed reward. Tail-model assumptions, quantiles of batch maxima and actual pull budgets are explicit. Mean regret is not the objective.
 
-Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Legacy imports and top-level imports remain supported.
+Every entry names its canonical import, source relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
 
 | Policy | Family | Source relationship |
 | --- | --- | --- |
@@ -30,10 +30,10 @@ Deterministic round-robin allocation used as an extreme-reward baseline.
 **Family:** `exploration`. **Attribution:** Generic baseline; no unique origin is asserted
 
 ```python
-from mab_library.policies.extreme.exploration import UniformExploration
+from ezmab.policies.extreme.exploration import UniformExploration
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/exploration/etc.py)
+[Implementation](../../../src/ezmab/policies/extreme/exploration/etc.py)
 
 This differs from independently uniform random allocation; there is no unique research-paper origin.
 
@@ -50,10 +50,10 @@ Explore each arm a fixed number of times, then commit using a supplied statistic
 **Family:** `exploration`. **Attribution:** Generic baseline; no unique origin is asserted
 
 ```python
-from mab_library.policies.extreme.exploration import ExtremeExploreThenCommit
+from ezmab.policies.extreme.exploration import ExtremeExploreThenCommit
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/exploration/etc.py)
+[Implementation](../../../src/ezmab/policies/extreme/exploration/etc.py)
 
 The default statistic is the maximum. These generic baselines are not the QoMax-ETC algorithm unless its batch statistic is supplied.
 
@@ -70,10 +70,10 @@ Explore each arm a fixed number of times, then commit using a supplied statistic
 **Family:** `exploration`. **Attribution:** Generic baseline; no unique origin is asserted
 
 ```python
-from mab_library.policies.extreme.exploration import SimpleExtremeETC
+from ezmab.policies.extreme.exploration import SimpleExtremeETC
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/exploration/etc.py)
+[Implementation](../../../src/ezmab/policies/extreme/exploration/etc.py)
 
 The default statistic is the maximum. These generic baselines are not the QoMax-ETC algorithm unless its batch statistic is supplied.
 
@@ -90,10 +90,10 @@ Explore then commit using a quantile of independent batch maxima.
 **Family:** `exploration`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.extreme.exploration import QoMaxETC
+from ezmab.policies.extreme.exploration import QoMaxETC
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/exploration/etc.py)
+[Implementation](../../../src/ezmab/policies/extreme/exploration/etc.py)
 
 Sources:
 
@@ -108,10 +108,10 @@ Median-of-maxima specialization of QoMaxETC.
 **Family:** `exploration`. **Attribution:** Implementation variant of the cited algorithm
 
 ```python
-from mab_library.policies.extreme.exploration import MoMaxETC
+from ezmab.policies.extreme.exploration import MoMaxETC
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/exploration/etc.py)
+[Implementation](../../../src/ezmab/policies/extreme/exploration/etc.py)
 
 MoMax is quantile 0.5 of the same block-maxima statistic, not a separate originating paper.
 
@@ -128,10 +128,10 @@ Adaptive extreme-bandit subsampling with quantile-of-maxima comparisons.
 **Family:** `subsampling`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.extreme.subsampling import QoMaxSDA
+from ezmab.policies.extreme.subsampling import QoMaxSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/subsampling/sda.py)
+[Implementation](../../../src/ezmab/policies/extreme/subsampling/sda.py)
 
 Conceptual batch lengths and actual observations are tracked separately. Stopping within a batch still respects the pull horizon.
 
@@ -150,10 +150,10 @@ Median-of-maxima specialization of QoMaxSDA.
 **Family:** `subsampling`. **Attribution:** Implementation variant of the cited algorithm
 
 ```python
-from mab_library.policies.extreme.subsampling import MoMaxSDA
+from ezmab.policies.extreme.subsampling import MoMaxSDA
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/subsampling/sda.py)
+[Implementation](../../../src/ezmab/policies/extreme/subsampling/sda.py)
 
 Uses quantile 0.5 in the shared QoMax-SDA implementation.
 
@@ -170,10 +170,10 @@ Local subsample-maximum adaptation of last-block SDA.
 **Family:** `subsampling`. **Attribution:** Historical prototype; no separate paper origin is asserted
 
 ```python
-from mab_library.policies.extreme.subsampling import SMAX
+from ezmab.policies.extreme.subsampling import SMAX
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/subsampling/sda.py)
+[Implementation](../../../src/ezmab/policies/extreme/subsampling/sda.py)
 
 SMAX is explicitly described as a basic LB-SDA adaptation in the archived code; no standalone originating paper is assigned.
 
@@ -192,10 +192,10 @@ Extreme-reward exploration using robust order statistics.
 **Family:** `order_statistics`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.extreme.order_statistics import MaxMedian
+from ezmab.policies.extreme.order_statistics import MaxMedian
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/order_statistics/max_median.py)
+[Implementation](../../../src/ezmab/policies/extreme/order_statistics/max_median.py)
 
 Sources:
 
@@ -210,10 +210,10 @@ Adaptive global reward thresholds with exceedance-count confidence bounds.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.extreme.optimism import ThresholdAscent
+from ezmab.policies.extreme.optimism import ThresholdAscent
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/optimism/threshold.py)
+[Implementation](../../../src/ezmab/policies/extreme/optimism/threshold.py)
 
 Sources:
 
@@ -228,10 +228,10 @@ Optimistic tail-index allocation under a second-order Pareto model.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.extreme.optimism import ExtremeHunter
+from ezmab.policies.extreme.optimism import ExtremeHunter
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/optimism/pareto.py)
+[Implementation](../../../src/ezmab/policies/extreme/optimism/pareto.py)
 
 Explicit tail, confidence and exploration parameters are part of the model. The implementation uses log-space calculations; arbitrary reward laws do not inherit Pareto-tail guarantees.
 
@@ -250,10 +250,10 @@ Explore then commit using the second-order Pareto tail index.
 **Family:** `optimism`. **Attribution:** Published algorithm or model-specific specialization
 
 ```python
-from mab_library.policies.extreme.optimism import ExtremeETC
+from ezmab.policies.extreme.optimism import ExtremeETC
 ```
 
-[Implementation](../../../src/mab_library/policies/extreme/optimism/pareto.py)
+[Implementation](../../../src/ezmab/policies/extreme/optimism/pareto.py)
 
 Sources:
 
