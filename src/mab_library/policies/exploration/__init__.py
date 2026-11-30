@@ -1,8 +1,4 @@
-"""Explicit exploration and commitment policies."""
+"""Compatibility imports; implementations live in mab_library.policies.mab.exploration."""
 
-from .simple import RandomPolicy, ExploreThenCommit
-
-__all__ = ["RandomPolicy", "ExploreThenCommit"]
-from .index import IndexPolicy
-
-__all__ += ["IndexPolicy"]
+from mab_library.policies.mab.exploration import *
+from mab_library.policies.mab.exploration import __all__

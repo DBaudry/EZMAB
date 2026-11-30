@@ -1,6 +1,4 @@
-"""Policies that maximize a confidence index."""
+"""Compatibility imports; implementations live in mab_library.policies.mab.optimism."""
 
-from .ucb import UCB, KLUCB, EmpiricalKLUCB, CachedEmpiricalKLUCB, MOSS, RobustUCB, UCBTuned
-from .bayes import BayesUCB
-
-__all__ = ["UCB", "KLUCB", "EmpiricalKLUCB", "CachedEmpiricalKLUCB", "MOSS", "RobustUCB", "UCBTuned", "BayesUCB"]
+from mab_library.policies.mab.optimism import *
+from mab_library.policies.mab.optimism import __all__

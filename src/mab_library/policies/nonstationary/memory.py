@@ -2,7 +2,7 @@
 
 from collections import deque
 import numpy as np
-from ..._validation import integer, finite_float
+from mab_library._validation import integer, finite_float
 
 
 class ForgettingStatistics:

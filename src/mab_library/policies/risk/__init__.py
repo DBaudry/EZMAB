@@ -1,14 +1,12 @@
 """Policies maximizing lower-tail reward CVaR."""
 
-from .cvar import (
+from mab_library.policies.risk.sampling.cvar import (
     CVaRNPTS,
     CVaRBootstrap,
     CVaRThompsonSampling,
-    BrownUCB,
-    MARAB,
-    CVaRUCB,
-    CVaRRBSDA,
 )
+from mab_library.policies.risk.optimism.cvar import BrownUCB, MARAB, CVaRUCB
+from mab_library.policies.risk.subsampling.cvar import CVaRRBSDA
 
 __all__ = [
     "CVaRNPTS",

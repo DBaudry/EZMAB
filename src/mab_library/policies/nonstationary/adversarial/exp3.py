@@ -2,9 +2,9 @@
 
 import numpy as np
 from scipy.special import softmax
-from ..._validation import arm_index, finite_float, integer
-from ...components.constraints import BoundedSupport
-from ..base import Policy
+from mab_library._validation import arm_index, finite_float, integer
+from mab_library.components.constraints import BoundedSupport
+from mab_library.policies.base import Policy
 
 
 class EXP3S(Policy):

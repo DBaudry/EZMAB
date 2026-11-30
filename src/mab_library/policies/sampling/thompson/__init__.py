@@ -1,26 +1,4 @@
-"""Thompson policies with interchangeable posterior models."""
+"""Compatibility imports; implementations live in mab_library.policies.mab.sampling.thompson."""
 
-from .thompson import (
-    ThompsonSampling,
-    BernoulliThompsonSampling,
-    GaussianThompsonSampling,
-    ExponentialThompsonSampling,
-    PoissonThompsonSampling,
-    FiniteThompsonSampling,
-    BinarizedThompsonSampling,
-    RademacherThompsonSampling,
-)
-
-__all__ = [
-    "ThompsonSampling",
-    "BernoulliThompsonSampling",
-    "GaussianThompsonSampling",
-    "ExponentialThompsonSampling",
-    "PoissonThompsonSampling",
-    "FiniteThompsonSampling",
-    "BinarizedThompsonSampling",
-    "RademacherThompsonSampling",
-]
-from .thompson import BinarizedPolicy
-
-__all__ += ["BinarizedPolicy"]
+from mab_library.policies.mab.sampling.thompson import *
+from mab_library.policies.mab.sampling.thompson import __all__

@@ -7,9 +7,9 @@
 | Historical reference | Central implementation | Preserved behavior |
 | --- | --- | --- |
 | [ArmBernoulli and ArmGaussian](../Context/the_ultimate_npts/code/MAB/arms.py) | [distributions](../src/mab_library/distributions/) | Binary rewards with success probability p; Gaussian scale is a standard deviation. |
-| [GenericMAB.UCB1 and Index_Policy](../Context/the_ultimate_npts/code/MAB/MAB.py) | [UCB](../src/mab_library/policies/confidence/ucb.py) | One initial pull per arm; empirical mean plus `rho * sqrt(2 * log(total_pulls) / counts)`. `rho` is now named `exploration`. |
-| [BetaBernoulliMAB.TS](../Context/the_ultimate_npts/code/MAB/BernoulliMAB.py) | [BernoulliThompsonSampling](../src/mab_library/policies/sampling/thompson/thompson.py) | Initial pulls and the Beta(1 + successes, 1 + failures) default posterior. Explicit positive Beta priors are also supported. |
-| [GaussianMAB.TS](../Context/the_ultimate_npts/code/MAB/GaussianMAB.py) | [GaussianThompsonSampling](../src/mab_library/policies/sampling/thompson/thompson.py) | Known observation variances, improper flat mean prior, initialization, and posterior variance `v / n`. |
+| [GenericMAB.UCB1 and Index_Policy](../Context/the_ultimate_npts/code/MAB/MAB.py) | [UCB](../src/mab_library/policies/mab/optimism/ucb.py) | One initial pull per arm; empirical mean plus `rho * sqrt(2 * log(total_pulls) / counts)`. `rho` is now named `exploration`. |
+| [BetaBernoulliMAB.TS](../Context/the_ultimate_npts/code/MAB/BernoulliMAB.py) | [BernoulliThompsonSampling](../src/mab_library/policies/mab/sampling/thompson/thompson.py) | Initial pulls and the Beta(1 + successes, 1 + failures) default posterior. Explicit positive Beta priors are also supported. |
+| [GaussianMAB.TS](../Context/the_ultimate_npts/code/MAB/GaussianMAB.py) | [GaussianThompsonSampling](../src/mab_library/policies/mab/sampling/thompson/thompson.py) | Known observation variances, improper flat mean prior, initialization, and posterior variance `v / n`. |
 | [Tracker2.regret](../Context/the_ultimate_npts/code/MAB/tracker.py) | [cumulative_pseudo_regret](../src/mab_library/evaluation/regret.py) | Cumulative expected reward gaps against the best stationary arm. |
 
 These concepts also occur in the other core candidates. This table identifies concrete reference implementations; it does not select a single historical repository as authoritative for every future method.
@@ -18,8 +18,8 @@ These concepts also occur in the other core candidates. This table identifies co
 
 | Historical reference | Central implementation | Preserved behavior |
 | --- | --- | --- |
-| [GenericMAB.RB_SDA](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/MAB.py) | [RBSDA](../src/mab_library/policies/subsampling/sda.py) | Random contiguous leader blocks, strictly lower-count challengers, inclusive mean comparison, shuffled challenger order, and default zero forced exploration. |
-| [GenericMAB.LB_SDA](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/MAB.py) | [LBSDA](../src/mab_library/policies/subsampling/sda.py) | Last-block comparison with all challengers decided from the same round snapshot. |
+| [GenericMAB.RB_SDA](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/MAB.py) | [RBSDA](../src/mab_library/policies/mab/subsampling/sda.py) | Random contiguous leader blocks, strictly lower-count challengers, inclusive mean comparison, shuffled challenger order, and default zero forced exploration. |
+| [GenericMAB.LB_SDA](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/MAB.py) | [LBSDA](../src/mab_library/policies/mab/subsampling/sda.py) | Last-block comparison with all challengers decided from the same round snapshot. |
 | [get_leader](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/utils.py) | SDA leader selection | Maximal counts, then reward sums, retention of an eligible previous leader, then random tie breaking. |
 | [Tracker2.rewards_arm](../Context/Sub-Sampling-Dueling-Algorithms-Neurips20/tracker.py) | [RewardHistory](../src/mab_library/state/history.py) | Separate ordered histories for each arm, optional on shared statistics. |
 
@@ -158,3 +158,36 @@ policy entry point without importing the archives. New objective runners share
 the scalar budget engine while preserving different comparators. Existing frozen
 stationary traces remain unchanged. See [policy coverage](policy_coverage.md),
 [extension assumptions](extensions.md), and [release validation](release.md).
+
+## Setting-first policy packages and attribution
+
+Implementations now follow the [policy catalog](policies/README.md): setting,
+then family. `optimism` replaces the former `confidence` family. Examples:
+
+| Previous import family | Canonical import family |
+| --- | --- |
+| `policies.confidence` | `policies.mab.optimism` |
+| `policies.sampling.thompson` | `policies.mab.sampling.thompson` |
+| `policies.sampling.dirichlet` | `policies.mab.sampling.dirichlet` |
+| `policies.sampling.resampling` | `policies.mab.sampling.resampling` |
+| `policies.divergence` | `policies.mab.divergence` |
+| `policies.subsampling` | `policies.mab.subsampling` |
+| `policies.policy_gradient` | `policies.mab.policy_gradient` |
+| `policies.exploration` | `policies.mab.exploration` |
+| `policies.nonstationary.LimitedMemorySDA` | `policies.mab.subsampling.LimitedMemorySDA` |
+| `policies.risk.cvar` | `policies.risk.sampling`, `optimism`, or `subsampling` |
+| `policies.extreme.maxima` | `policies.extreme.exploration`, `optimism`, `order_statistics`, or `subsampling` |
+| `policies.nonstationary.forgetting` | `policies.nonstationary.optimism`, `sampling`, or `exploration` |
+| `policies.nonstationary.detection` | `policies.nonstationary.optimism` |
+| `policies.bayesian.ids` | `policies.bayesian.information` |
+| `policies.bayesian.knowledge` | `policies.bayesian.optimism` or `knowledge_gradient` |
+| `policies.linear.gaussian` | `policies.linear.sampling`, `optimism`, or `information` |
+| `policies.revenue.allocation` | `policies.revenue.optimism`, `primal_dual`, or `exploration` |
+
+All paths above are relative to `mab_library`. Previous imports reexport the
+same class objects, including old implementation-module paths. Constructors,
+configuration names and algorithm equations are unchanged by this organization.
+New code should use the canonical setting packages. The root README links to
+one README per setting, and the [bibliography](references.md) and
+[BibTeX](references.bib) centralize sources. Citations distinguish published
+algorithms from archived prototypes, adapters and altered rules.

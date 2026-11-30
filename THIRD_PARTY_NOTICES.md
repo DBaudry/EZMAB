@@ -22,3 +22,9 @@ Other inspected snapshots and the external SGB checkout are identified by source
 path and function hash in the inventory. No blanket license is inferred from
 those sources. A project-wide license and final attribution review remain release
 work; these notices do not assign a license to all of EZ MAB.
+
+
+Paper attribution is indexed separately in the [policy catalog](docs/policies/README.md),
+with a [bibliography](docs/references.md) and [BibTeX](docs/references.bib).
+Citing a paper credits the research contribution; it does not determine the
+license of a source implementation or replace the preserved notices above.

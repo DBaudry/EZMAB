@@ -1,7 +1,7 @@
 """Policies choose actions and learn from observations."""
 
-from .base import Policy
-from .confidence import (
+from mab_library.policies.base import Policy
+from mab_library.policies.mab.optimism import (
     UCB,
     KLUCB,
     EmpiricalKLUCB,
@@ -11,10 +11,16 @@ from .confidence import (
     UCBTuned,
     BayesUCB,
 )
-from .divergence import IMED, MED, EmpiricalIMED, EmpiricalMED, HMED
-from .exploration import RandomPolicy, ExploreThenCommit
-from .policy_gradient import SGB, ScheduledSGB, SAMBA
-from .sampling.dirichlet import (
+from mab_library.policies.mab.divergence import (
+    IMED,
+    MED,
+    EmpiricalIMED,
+    EmpiricalMED,
+    HMED,
+)
+from mab_library.policies.mab.exploration import RandomPolicy, ExploreThenCommit
+from mab_library.policies.mab.policy_gradient import SGB, ScheduledSGB, SAMBA
+from mab_library.policies.mab.sampling.dirichlet import (
     NPTS,
     NPTSStar,
     DirichletDueling,
@@ -25,8 +31,13 @@ from .sampling.dirichlet import (
     HNPTS,
     ConstrainedDS,
 )
-from .sampling.resampling import BootstrapThompsonSampling, PHE, ReBoot, ReBootG
-from .sampling.thompson import (
+from mab_library.policies.mab.sampling.resampling import (
+    BootstrapThompsonSampling,
+    PHE,
+    ReBoot,
+    ReBootG,
+)
+from mab_library.policies.mab.sampling.thompson import (
     ThompsonSampling,
     BernoulliThompsonSampling,
     GaussianThompsonSampling,
@@ -36,7 +47,7 @@ from .sampling.thompson import (
     BinarizedThompsonSampling,
     RademacherThompsonSampling,
 )
-from .subsampling import (
+from mab_library.policies.mab.subsampling import (
     RBSDA,
     LBSDA,
     BESA,
@@ -101,21 +112,21 @@ __all__ = [
 ]
 
 # Different objectives and model structures have their own implementation areas.
-from .risk import *
-from .risk import __all__ as _risk_exports
-from .extreme import *
-from .extreme import __all__ as _extreme_exports
-from .nonstationary import *
-from .nonstationary import __all__ as _nonstationary_exports
-from .bayesian import *
-from .bayesian import __all__ as _bayesian_exports
-from .linear import *
-from .linear import __all__ as _linear_exports
-from .revenue import *
-from .revenue import __all__ as _revenue_exports
-from .divergence.binarized import BinarizedIMED
-from .subsampling.upper_bonus import UpperBonusRBSDA
-from .exploration.index import IndexPolicy
+from mab_library.policies.risk import *
+from mab_library.policies.risk import __all__ as _risk_exports
+from mab_library.policies.extreme import *
+from mab_library.policies.extreme import __all__ as _extreme_exports
+from mab_library.policies.nonstationary import *
+from mab_library.policies.nonstationary import __all__ as _nonstationary_exports
+from mab_library.policies.bayesian import *
+from mab_library.policies.bayesian import __all__ as _bayesian_exports
+from mab_library.policies.linear import *
+from mab_library.policies.linear import __all__ as _linear_exports
+from mab_library.policies.revenue import *
+from mab_library.policies.revenue import __all__ as _revenue_exports
+from mab_library.policies.mab.divergence.binarized import BinarizedIMED
+from mab_library.policies.mab.subsampling.upper_bonus import UpperBonusRBSDA
+from mab_library.policies.mab.exploration.index import IndexPolicy
 
 __all__ += (
     _risk_exports
@@ -126,6 +137,6 @@ __all__ += (
     + _revenue_exports
     + ["BinarizedIMED", "UpperBonusRBSDA", "IndexPolicy"]
 )
-from .sampling.thompson.thompson import BinarizedPolicy
+from mab_library.policies.mab.sampling.thompson.thompson import BinarizedPolicy
 
 __all__ += ["BinarizedPolicy"]

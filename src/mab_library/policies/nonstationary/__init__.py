@@ -1,16 +1,19 @@
 """Policies for changing environments and bounded adversarial rewards."""
 
-from .forgetting import (
+from mab_library.policies.nonstationary.sampling.thompson import (
     SlidingWindowThompsonSampling,
     DiscountedThompsonSampling,
+)
+from mab_library.policies.nonstationary.optimism.ucb import (
     SlidingWindowUCB,
     DiscountedUCB,
     SlidingWindowKLUCB,
     DiscountedKLUCB,
 )
-from .adversarial import EXP3S, RestartedEXP3
-from .detection import CUSUMUCB, MonitoredUCB
-from .subsampling import SlidingWindowSDA, LimitedMemorySDA
+from mab_library.policies.nonstationary.adversarial.exp3 import EXP3S, RestartedEXP3
+from mab_library.policies.nonstationary.optimism.detection import CUSUMUCB, MonitoredUCB
+from mab_library.policies.nonstationary.subsampling.sda import SlidingWindowSDA
+from mab_library.policies.mab.subsampling.limited_memory import LimitedMemorySDA
 
 __all__ = [
     "SlidingWindowThompsonSampling",
@@ -26,6 +29,6 @@ __all__ = [
     "SlidingWindowSDA",
     "LimitedMemorySDA",
 ]
-from .forgetting import ForgettingIndexPolicy
+from mab_library.policies.nonstationary.exploration.index import ForgettingIndexPolicy
 
 __all__ += ["ForgettingIndexPolicy"]

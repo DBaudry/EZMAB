@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 import numpy as np
 from numpy.typing import NDArray
 
-from ..state import RunningStatistics
+from mab_library.state import RunningStatistics
 
 
 def _random_argmax(values: NDArray[np.float64], rng: np.random.Generator) -> int:

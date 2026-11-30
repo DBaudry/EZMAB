@@ -1,19 +1,21 @@
 # Policies and assumptions
 
-Policies are grouped by how they select an arm. Reward generation is independent
-of a policy's assumed model. All public classes can be imported from
+This guide covers stationary `mab` policies and their statistical assumptions.
+The [policy catalog](policies/README.md) provides per-policy papers and a README
+for each setting. Within a setting, policies are grouped by how they select an arm.
+Reward generation is independent of a policy's assumed model. All public classes can be imported from
 `mab_library`, or from the family packages below.
 
 | Family | Policies | Components |
 | --- | --- | --- |
-| `confidence` | `UCB`, `KLUCB`, `EmpiricalKLUCB`, `CachedEmpiricalKLUCB`, `MOSS`, `RobustUCB`, `UCBTuned`, `BayesUCB` | Confidence bound, exploration schedule; posterior quantile for Bayes-UCB |
-| `sampling.thompson` | `ThompsonSampling`, Bernoulli/Gaussian/Exponential/Poisson/finite-support presets, binarized and Rademacher TS | Posterior model; `star=True` selects TS* |
-| `sampling.dirichlet` | `NPTS`, `NPTSStar`, `BDS`, `QDS`, `RDS`, `GeneralizedNPTS`, `DirichletDueling`, `HNPTS`, `ConstrainedDS` | Anchor, empirical representation, support or moment constraint |
-| `sampling.resampling` | `BootstrapThompsonSampling`, `PHE`, `ReBoot`, `ReBootG` | Artificial-history law, residual weights, perturbation scale |
-| `divergence` | `IMED`, `MED`, `EmpiricalIMED`, `EmpiricalMED`, `HMED` | Mean divergence or empirical K-inf oracle |
-| `subsampling` | `RBSDA`, `LBSDA`, `WRSDA`, `IBSDA`, `LDSSDA`, `SSMC`, `SSMCStar`, `BESA` | Subsample/block rule, forced exploration |
-| `policy_gradient` | `SGB`, `ScheduledSGB`, `SAMBA` | Learning rate, explicit reward transform |
-| `exploration` | `RandomPolicy`, `ExploreThenCommit` | Exploration duration |
+| `mab.optimism` | `UCB`, `KLUCB`, `EmpiricalKLUCB`, `CachedEmpiricalKLUCB`, `MOSS`, `RobustUCB`, `UCBTuned`, `BayesUCB` | Confidence bound, exploration schedule; posterior quantile for Bayes-UCB |
+| `mab.sampling.thompson` | `ThompsonSampling`, Bernoulli/Gaussian/Exponential/Poisson/finite-support presets, binarized and Rademacher TS | Posterior model; `star=True` selects TS* |
+| `mab.sampling.dirichlet` | `NPTS`, `NPTSStar`, `BDS`, `QDS`, `RDS`, `GeneralizedNPTS`, `DirichletDueling`, `HNPTS`, `ConstrainedDS` | Anchor, empirical representation, support or moment constraint |
+| `mab.sampling.resampling` | `BootstrapThompsonSampling`, `PHE`, `ReBoot`, `ReBootG` | Artificial-history law, residual weights, perturbation scale |
+| `mab.divergence` | `IMED`, `MED`, `EmpiricalIMED`, `EmpiricalMED`, `HMED` | Mean divergence or empirical K-inf oracle |
+| `mab.subsampling` | `RBSDA`, `LBSDA`, `WRSDA`, `IBSDA`, `LDSSDA`, `SSMC`, `SSMCStar`, `BESA`, `LimitedMemorySDA`, `UpperBonusRBSDA` | Subsample/block rule, forced exploration |
+| `mab.policy_gradient` | `SGB`, `ScheduledSGB`, `SAMBA` | Learning rate, explicit reward transform |
+| `mab.exploration` | `RandomPolicy`, `ExploreThenCommit` | Exploration duration |
 
 ## Defaults and model selection
 
@@ -56,7 +58,7 @@ gradient = SGB(3, eta=PowerDecay(.1, .5),
 `Gaussian(mean, std)` takes a **standard deviation**, while confidence,
 divergence and posterior components take a **variance**.
 
-## Confidence and divergence policies
+## Optimism and divergence policies
 
 `UCB` maximizes `mean + exploration * (confidence(mean,n,budget)-mean)`.
 The default is `mean + exploration * sqrt(2*log(total_pulls)/n)`; existing UCB
@@ -113,6 +115,13 @@ divergence to encourage exploration, as in the source algorithm. Expensive
 moment optimization is kept out of the standard comparison configuration.
 
 ## Thompson sampling
+
+The [sampling entries](policies/mab/README.md#thompsonsampling) distinguish
+Thompson's original rule, Agrawal–Goyal's Bernoulli and Gaussian analyses, and
+Korda–Kaufmann–Munos's Jeffreys-prior exponential-family result. Prior choices
+matter: the default proper Poisson Gamma(1,1) prior is not Jeffreys. Honda–Takemura's
+unknown-variance Gaussian analysis is listed as related work: no unknown-variance
+Gaussian posterior is currently implemented.
 
 `ThompsonSampling` draws one parameter mean per arm and selects the maximum.
 Posterior components are stateless functions of the policy's observed state.
@@ -207,7 +216,8 @@ random. `initial_pulls=1` controls round-robin initialization.
 
 All round policies keep pending pulls until successful updates, so a horizon
 may stop partway through a round. This stationary `LBSDA` is distinct from
-SW-LB-SDA and limited-memory extensions, which are outside this migration.
+SW-LB-SDA in `nonstationary.subsampling`. Stationary `LimitedMemorySDA` lives
+in `mab.subsampling`; it retains bounded per-arm histories with all-time counts.
 
 ## Gradient policies
 

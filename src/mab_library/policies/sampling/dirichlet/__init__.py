@@ -1,8 +1,4 @@
-"""Dirichlet sampling policies and their constrained variants."""
+"""Compatibility imports; implementations live in mab_library.policies.mab.sampling.dirichlet."""
 
-from .npts import (
-    NPTS, NPTSStar, DirichletDueling, BDS, QDS, RDS, GeneralizedNPTS, HNPTS, ConstrainedDS,
-)
-
-__all__ = ["NPTS", "NPTSStar", "DirichletDueling", "BDS", "QDS", "RDS",
-           "GeneralizedNPTS", "HNPTS", "ConstrainedDS"]
+from mab_library.policies.mab.sampling.dirichlet import *
+from mab_library.policies.mab.sampling.dirichlet import __all__

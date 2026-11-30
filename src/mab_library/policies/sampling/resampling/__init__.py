@@ -1,5 +1,4 @@
-"""Bootstrap and perturbed-history policies."""
+"""Compatibility imports; implementations live in mab_library.policies.mab.sampling.resampling."""
 
-from .bootstrap import BootstrapThompsonSampling, PHE, ReBoot, ReBootG
-
-__all__ = ["BootstrapThompsonSampling", "PHE", "ReBoot", "ReBootG"]
+from mab_library.policies.mab.sampling.resampling import *
+from mab_library.policies.mab.sampling.resampling import __all__

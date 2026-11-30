@@ -1,5 +1,4 @@
-"""Gradient bandit policies."""
+"""Compatibility imports; implementations live in mab_library.policies.mab.policy_gradient."""
 
-from .sgb import SGB, ScheduledSGB, SAMBA
-
-__all__ = ["SGB", "ScheduledSGB", "SAMBA"]
+from mab_library.policies.mab.policy_gradient import *
+from mab_library.policies.mab.policy_gradient import __all__

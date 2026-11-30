@@ -36,6 +36,14 @@ proper prior, defaulting to N(0,1). **Bounded NPTS and CVaR-NPTS default to anch
 and known support [0,1]**; configure both bounds and anchor for another interval.
 For Bernoulli likelihoods use an explicit posterior/divergence or a named preset.
 
+## Policy catalog and papers
+
+The [policy catalog](docs/policies/README.md) links to a README for each setting,
+with an entry for every one of the **101 public policies**. Entries give canonical
+imports, originating papers, later analyses, model and prior qualifications, and
+explicit labels for local variants. The [bibliography](docs/references.md) and
+[BibTeX file](docs/references.bib) collect the references in one place.
+
 ## Objectives and policy families
 
 | Problem | Environment / runner | Implementations |
@@ -43,7 +51,7 @@ For Bernoulli likelihoods use an explicit posterior/divergence or a named preset
 | Stationary expected reward | `StationaryBandit` / `run` | UCB/KL-UCB, IMED/MED, TS/NPTS, bootstrap, SDA/BESA/SSMC, SGB/SAMBA |
 | Lower-tail reward CVaR | `CVaRBandit` / `run_cvar` | CVaR-NPTS, bootstrap, finite-support TS, Brown-UCB, MARAB, CVaR-UCB, CVaR-RB-SDA |
 | Maximum observed reward | `ExtremeBandit` / `run_extreme` | ExtremeHunter/ETC, MoMax/QoMax ETC/SDA, SMAX, MaxMedian, ThresholdAscent |
-| Changing expected rewards | `PiecewiseStationaryBandit` / `run_nonstationary` | Sliding-window/discounted TS and UCB/KL-UCB, EXP3.S, restarted EXP3, CUSUM, monitored UCB, SW-SDA and limited-memory SDA |
+| Changing expected rewards | `PiecewiseStationaryBandit` / `run_nonstationary` | Sliding-window/discounted TS and UCB/KL-UCB, EXP3.S, restarted EXP3, CUSUM, monitored UCB, SW-SDA |
 | Bayesian information | `StationaryBandit` / `run` | IDS/VIDS by posterior sampling or quadrature, GP-UCB, knowledge gradient and archived KG* approximations |
 | Shared linear parameter | `LinearGaussianBandit` / `run` | Linear TS, UCB, Bayes-UCB, GP-UCB and VIDS |
 | Finite latent models | `FiniteModelBandit` / `run` | Exact finite-model IDS |
@@ -70,18 +78,19 @@ src/mab_library/
   distributions/    # All historical reward families and mixtures
   environments/     # Reward generation, structured inputs, objective references
   policies/
-    confidence/     # UCB and KL-UCB together, Bayes-UCB, MOSS, robust/tuned indices
-    divergence/     # IMED/MED and empirical/moment variants
-    sampling/       # thompson/, dirichlet/, resampling/
-    subsampling/    # SDA, BESA and SSMC
-    policy_gradient/ # SGB and SAMBA
-    exploration/    # Generic index rules, exploration and commitment
-    risk/           # Lower-tail CVaR
-    extreme/        # Maximum-reward objectives and queued batches
-    nonstationary/  # Forgetting, detection and windowed SDA
-    bayesian/       # IDS, finite models, knowledge gradient and GP-UCB
-    linear/         # Shared-parameter policies
-    revenue/        # Allocation policies and revenue objectives
+    mab/             # Stationary independent-arm mean reward
+      optimism/      # UCB, KL-UCB, Bayes-UCB, MOSS, robust/tuned indices
+      sampling/      # thompson/, dirichlet/, resampling/
+      divergence/    # IMED/MED and empirical/moment variants
+      subsampling/   # SDA, BESA, SSMC and stationary limited-memory SDA
+      policy_gradient/ # SGB and SAMBA
+      exploration/   # Generic index rules, exploration and commitment
+    risk/            # sampling/, optimism/, subsampling/
+    extreme/         # exploration/, optimism/, order_statistics/, subsampling/
+    nonstationary/   # optimism/, sampling/, adversarial/, exploration/, subsampling/
+    bayesian/        # information/, optimism/, knowledge_gradient/
+    linear/          # sampling/, optimism/, information/
+    revenue/         # optimism/, primal_dual/, exploration/
   state/            # Actual observations, optional histories and suffix maxima
   simulation/       # Seeded pull engine, objective runners, repetitions and persistence
   evaluation/       # Mean regret and exact/numerical CVaR references
@@ -89,16 +98,17 @@ experiments/        # Reproducible, editable JSON configurations and drivers
 examples/           # Small demonstrations
 tests/             # Source and installed-wheel checks
 docs/              # Architecture, assumptions, coverage and release work
-tools/             # Read-only source audits and reference-fixture generators
+tools/             # Source audits, reference fixtures and policy documentation generator
 Context/            # Local historical snapshots, ignored by Git
 outputs/            # Generated results, ignored by Git
 ```
 
-Existing imports remain valid. Policies are grouped by their action rule for the
-stationary case, with separate folders where objectives, forgetting, structured
-models or allocations require distinct state. Shared statistical components avoid
-copying the library into each extension. See [architecture](docs/architecture.md),
-[stationary algorithms](docs/algorithms.md), and [distributions](docs/distributions.md).
+Existing imports remain valid through compatibility reexports. New code can use
+`mab_library.policies.mab.optimism` or, for example,
+`mab_library.policies.nonstationary.optimism`. The setting comes first, then the
+action rule. Shared statistical components avoid copying the library into each
+extension. See [architecture](docs/architecture.md), [policy catalog](docs/policies/README.md),
+[stationary assumptions](docs/algorithms.md), and [distributions](docs/distributions.md).
 
 ## Experiments and validation
 

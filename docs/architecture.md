@@ -18,7 +18,8 @@ optional extra used only by moment-constrained divergence optimization.
 The policy receives the number of arms and its explicit model assumptions. It
 never receives the environment, true means or true reward-law parameters.
 Changing the environment does not change the policy's Gaussian variance or
-bounded support. The [policy reference](algorithms.md) records those defaults.
+bounded support. The [assumption guide](algorithms.md) records those defaults; the
+[policy catalog](policies/README.md) records papers and per-model attribution.
 
 ## Components
 
@@ -90,7 +91,10 @@ automatically; experiment drivers supply their explicit settings.
 ## Package and extensions
 
 Top-level imports remain convenient; family packages expose the same public
-classes. There is no `baselines` policy category. [Migration notes](migration.md)
+classes. The canonical hierarchy is setting first, then selection family: for example,
+`policies.mab.optimism`, `policies.nonstationary.optimism`, and
+`policies.risk.sampling`. Shared `components` remain independent of settings.
+There is no `baselines` policy category. [Migration notes](migration.md)
 map archived implementations to maintained modules and explain intentional
 differences. Tests use frozen historical traces, so source and wheel checks do
 not need `Context/` or the external SGB checkout.
@@ -124,7 +128,17 @@ policies expose the probability vector used for the selected arm; revenue
 metrics record both reward and constraint shortfall. A sub-probability fair
 allocation is a component, completed by a full policy before sampling.
 
-The original stationary family paths remain stable. New `risk/`, `extreme/`,
-`nonstationary/`, `bayesian/`, `linear/` and `revenue/` policy packages isolate
-changes to objectives, model structure or learned state. They share statistical
-components, environments, the budget engine and result persistence.
+Stationary implementations live in `policies/mab/`. The `risk/`, `extreme/`,
+`nonstationary/`, `bayesian/`, `linear/` and `revenue/` settings subdivide by
+selection family as appropriate: `optimism`, `sampling`, `subsampling`,
+`information`, `primal_dual`, and other explicit rules. Confidence-based and
+posterior-quantile methods share `optimism`. Limited-memory stationary SDA lives
+in `mab/subsampling`; forgetting methods live in `nonstationary`.
+
+Previous module paths are thin compatibility reexports of the canonical class
+objects. They contain no second implementations. Top-level imports, class names,
+constructor signatures, JSON recipe names and algorithm behavior are preserved.
+The setting READMEs and bibliography are generated offline from
+`docs/policy_references.json`; tests require a reference record for every public
+policy and verify both import paths. Research attribution distinguishes origins,
+analyses, building blocks and local adaptations.

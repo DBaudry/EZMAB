@@ -1,8 +1,4 @@
-"""Minimum empirical divergence policies."""
+"""Compatibility imports; implementations live in mab_library.policies.mab.divergence."""
 
-from .imed import IMED, MED, EmpiricalIMED, EmpiricalMED, HMED
-
-__all__ = ["IMED", "MED", "EmpiricalIMED", "EmpiricalMED", "HMED"]
-from .binarized import BinarizedIMED
-
-__all__ += ["BinarizedIMED"]
+from mab_library.policies.mab.divergence import *
+from mab_library.policies.mab.divergence import __all__

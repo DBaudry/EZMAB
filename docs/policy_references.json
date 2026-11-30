@@ -1,0 +1,3182 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-30",
+  "settings": [
+    {
+      "id": "mab",
+      "title": "Stationary mean-reward MAB",
+      "description": "Independent stationary arms; maximize expected cumulative reward. Gaussian model defaults use known observation variance one, with an improper flat prior for ordinary Gaussian TS. Bounded methods default to known support [0,1] and NPTS anchor 1."
+    },
+    {
+      "id": "risk",
+      "title": "Risk-aware MAB: lower-tail CVaR",
+      "description": "Maximize the CVaR of each selected arm’s reward law. alpha is the worst-tail probability mass; it is not a loss-tail confidence level. Bounded methods default to support [0,1]."
+    },
+    {
+      "id": "extreme",
+      "title": "Extreme bandits",
+      "description": "Maximize the largest observed reward. Tail-model assumptions, quantiles of batch maxima and actual pull budgets are explicit. Mean regret is not the objective."
+    },
+    {
+      "id": "nonstationary",
+      "title": "Nonstationary MAB",
+      "description": "Track changing arms through global windows, discounting, detection, restarts or subsampling. Dynamic pseudo-regret uses the best arm at each pull. Stationary memory-limited SDA is indexed under mab instead."
+    },
+    {
+      "id": "bayesian",
+      "title": "Bayesian information and value of information",
+      "description": "Independent-arm and finite latent-model policies driven by posterior information or value of information. These policies require proper priors where their posterior calculations depend on prior uncertainty."
+    },
+    {
+      "id": "linear",
+      "title": "Shared linear models",
+      "description": "Known fixed action features and a shared unknown linear Gaussian parameter. The library does not expose a changing-context protocol or a general kernel GP model."
+    },
+    {
+      "id": "revenue",
+      "title": "MAB with per-arm revenue constraints",
+      "description": "Maximize reward while targeting minimum expected revenue for each arm. Rewards are supported in [0,1]. Realized shortfalls, expected pathwise shortfalls, per-round violations and paper long-term metrics are distinct."
+    }
+  ],
+  "references": {
+    "ucb2002": {
+      "authors": [
+        "Peter Auer",
+        "Nicolò Cesa-Bianchi",
+        "Paul Fischer"
+      ],
+      "year": 2002,
+      "title": "Finite-time Analysis of the Multiarmed Bandit Problem",
+      "venue": "Machine Learning 47:235–256",
+      "url": "https://doi.org/10.1023/A:1013689704352",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "klucb2011": {
+      "authors": [
+        "Aurélien Garivier",
+        "Olivier Cappé"
+      ],
+      "year": 2011,
+      "title": "The KL-UCB Algorithm for Bounded Stochastic Bandits and Beyond",
+      "venue": "COLT, PMLR 19:359–376",
+      "url": "https://proceedings.mlr.press/v19/garivier11a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "empiricalkl2011": {
+      "authors": [
+        "Odalric-Ambrym Maillard",
+        "Rémi Munos",
+        "Gilles Stoltz"
+      ],
+      "year": 2011,
+      "title": "A Finite-Time Analysis of Multi-armed Bandits Problems with Kullback-Leibler Divergences",
+      "venue": "COLT, PMLR 19:497–514",
+      "url": "https://proceedings.mlr.press/v19/maillard11a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "klucb2013": {
+      "authors": [
+        "Olivier Cappé",
+        "Aurélien Garivier",
+        "Odalric-Ambrym Maillard",
+        "Rémi Munos",
+        "Gilles Stoltz"
+      ],
+      "year": 2013,
+      "title": "Kullback–Leibler Upper Confidence Bounds for Optimal Sequential Allocation",
+      "venue": "Annals of Statistics 41(3):1516–1541",
+      "url": "https://arxiv.org/abs/1210.1136",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "moss2009": {
+      "authors": [
+        "Jean-Yves Audibert",
+        "Sébastien Bubeck"
+      ],
+      "year": 2009,
+      "title": "Minimax Policies for Adversarial and Stochastic Bandits",
+      "venue": "COLT",
+      "url": "https://www.microsoft.com/en-us/research/publication/minimax-policies-adversarial-stochastic-bandits/",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "robust2021": {
+      "authors": [
+        "Kumar Ashutosh",
+        "Jayakrishnan Nair",
+        "Anmol Kagrecha",
+        "Krishna Jagannathan"
+      ],
+      "year": 2021,
+      "title": "Bandit algorithms: Letting go of logarithmic regret for statistical robustness",
+      "venue": "AISTATS, PMLR 130:622–630",
+      "url": "https://proceedings.mlr.press/v130/ashutosh21a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "bayesucb2012": {
+      "authors": [
+        "Emilie Kaufmann",
+        "Olivier Cappé",
+        "Aurélien Garivier"
+      ],
+      "year": 2012,
+      "title": "On Bayesian Upper Confidence Bounds for Bandit Problems",
+      "venue": "AISTATS, PMLR 22:592–600",
+      "url": "https://proceedings.mlr.press/v22/kaufmann12.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "med2011": {
+      "authors": [
+        "Junya Honda",
+        "Akimichi Takemura"
+      ],
+      "year": 2011,
+      "title": "An Asymptotically Optimal Policy for Finite Support Models in the Multiarmed Bandit Problem",
+      "venue": "Machine Learning 85:361–391; preprint 2009",
+      "url": "https://arxiv.org/abs/0905.2776",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "imed2015": {
+      "authors": [
+        "Junya Honda",
+        "Akimichi Takemura"
+      ],
+      "year": 2015,
+      "title": "Non-Asymptotic Analysis of a New Bandit Algorithm for Semi-Bounded Rewards",
+      "venue": "JMLR 16(113):3721–3756",
+      "url": "https://jmlr.org/papers/v16/honda15a.html",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "recipe2023": {
+      "authors": [
+        "Dorian Baudry",
+        "Kazuya Suzuki",
+        "Junya Honda"
+      ],
+      "year": 2023,
+      "title": "A General Recipe for the Analysis of Randomized Multi-Armed Bandit Algorithms",
+      "venue": "arXiv:2303.06058; v3 revised 2024",
+      "url": "https://arxiv.org/abs/2303.06058v3",
+      "type": "misc",
+      "verified": "2026-11-30"
+    },
+    "thompson1933": {
+      "authors": [
+        "William R. Thompson"
+      ],
+      "year": 1933,
+      "title": "On the Likelihood that One Unknown Probability Exceeds Another in View of the Evidence of Two Samples",
+      "venue": "Biometrika 25(3–4):285–294",
+      "url": "https://doi.org/10.1093/biomet/25.3-4.285",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "agrawal2012": {
+      "authors": [
+        "Shipra Agrawal",
+        "Navin Goyal"
+      ],
+      "year": 2012,
+      "title": "Analysis of Thompson Sampling for the Multi-armed Bandit Problem",
+      "venue": "COLT, PMLR 23:39.1–39.26",
+      "url": "https://proceedings.mlr.press/v23/agrawal12.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "agrawal2013": {
+      "authors": [
+        "Shipra Agrawal",
+        "Navin Goyal"
+      ],
+      "year": 2013,
+      "title": "Further Optimal Regret Bounds for Thompson Sampling",
+      "venue": "AISTATS, PMLR 31:99–107",
+      "url": "https://proceedings.mlr.press/v31/agrawal13a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "kaufmann2012": {
+      "authors": [
+        "Emilie Kaufmann",
+        "Nathaniel Korda",
+        "Rémi Munos"
+      ],
+      "year": 2012,
+      "title": "Thompson Sampling: An Asymptotically Optimal Finite-Time Analysis",
+      "venue": "NeurIPS 25",
+      "url": "https://arxiv.org/abs/1205.4217",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "korda2013": {
+      "authors": [
+        "Nathaniel Korda",
+        "Emilie Kaufmann",
+        "Rémi Munos"
+      ],
+      "year": 2013,
+      "title": "Thompson Sampling for 1-Dimensional Exponential Family Bandits",
+      "venue": "NeurIPS 26",
+      "url": "https://arxiv.org/abs/1307.3400",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "honda2014": {
+      "authors": [
+        "Junya Honda",
+        "Akimichi Takemura"
+      ],
+      "year": 2014,
+      "title": "Optimality of Thompson Sampling for Gaussian Bandits Depends on Priors",
+      "venue": "AISTATS, PMLR 33:375–383",
+      "url": "https://proceedings.mlr.press/v33/honda14.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "riou2020": {
+      "authors": [
+        "Charles Riou",
+        "Junya Honda"
+      ],
+      "year": 2020,
+      "title": "Bandit Algorithms Based on Thompson Sampling for Bounded Reward Distributions",
+      "venue": "ALT, PMLR 117:777–826",
+      "url": "https://proceedings.mlr.press/v117/riou20a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "dirichlet2021": {
+      "authors": [
+        "Dorian Baudry",
+        "Patrick Saux",
+        "Odalric-Ambrym Maillard"
+      ],
+      "year": 2021,
+      "title": "From Optimality to Robustness: Dirichlet Sampling Strategies in Stochastic Bandits",
+      "venue": "NeurIPS 34; proceedings also list the title Adaptive Re-Sampling Strategies",
+      "url": "https://proceedings.neurips.cc/paper/2021/file/75429d136f65d2d6168b9b6c5f6ec951-Paper.pdf",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "sda2020": {
+      "authors": [
+        "Dorian Baudry",
+        "Emilie Kaufmann",
+        "Odalric-Ambrym Maillard"
+      ],
+      "year": 2020,
+      "title": "Sub-sampling for Efficient Non-Parametric Bandit Exploration",
+      "venue": "NeurIPS 33",
+      "url": "https://proceedings.neurips.cc/paper/2020/file/3ab6be46e1d6b21d59a3c3a0b9d0f6ef-Paper.pdf",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "limited2021": {
+      "authors": [
+        "Dorian Baudry",
+        "Yoan Russac",
+        "Olivier Cappé"
+      ],
+      "year": 2021,
+      "title": "On Limited-Memory Subsampling Strategies for Bandits",
+      "venue": "ICML, PMLR 139:727–737",
+      "url": "https://proceedings.mlr.press/v139/baudry21b.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "besa2014": {
+      "authors": [
+        "Akram Baransi",
+        "Odalric-Ambrym Maillard",
+        "Shie Mannor"
+      ],
+      "year": 2014,
+      "title": "Sub-sampling for Multi-armed Bandits",
+      "venue": "ECML PKDD",
+      "url": "https://cris.technion.ac.il/en/publications/sub-sampling-for-multi-armed-bandits/",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "ssmc2020": {
+      "authors": [
+        "Hock Peng Chan"
+      ],
+      "year": 2020,
+      "title": "The Multi-Armed Bandit Problem: An Efficient Nonparametric Solution",
+      "venue": "Annals of Statistics 48(1):346–373",
+      "url": "https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/1/11805/files/2022/05/19-AOS1809.pdf",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "phe2019": {
+      "authors": [
+        "Branislav Kveton",
+        "Csaba Szepesvári",
+        "Mohammad Ghavamzadeh",
+        "Craig Boutilier"
+      ],
+      "year": 2019,
+      "title": "Perturbed-History Exploration in Stochastic Multi-Armed Bandits",
+      "venue": "IJCAI:2786–2793",
+      "url": "https://ijcai.org/proceedings/2019/386",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "reboot2020": {
+      "authors": [
+        "Chi-Hua Wang",
+        "Yang Yu",
+        "Botao Hao",
+        "Guang Cheng"
+      ],
+      "year": 2020,
+      "title": "Residual Bootstrap Exploration for Bandit Algorithms",
+      "venue": "arXiv:2002.08436",
+      "url": "https://arxiv.org/abs/2002.08436",
+      "type": "misc",
+      "verified": "2026-11-30"
+    },
+    "bootstrap2015": {
+      "authors": [
+        "Ian Osband",
+        "Benjamin Van Roy"
+      ],
+      "year": 2015,
+      "title": "Bootstrapped Thompson Sampling and Deep Exploration",
+      "venue": "arXiv:1507.00300, technical note",
+      "url": "https://arxiv.org/abs/1507.00300",
+      "type": "misc",
+      "verified": "2026-11-30"
+    },
+    "sutton2018": {
+      "authors": [
+        "Richard S. Sutton",
+        "Andrew G. Barto"
+      ],
+      "year": 2018,
+      "title": "Reinforcement Learning: An Introduction",
+      "venue": "Second edition, MIT Press",
+      "url": "http://incompleteideas.net/book/the-book-2nd.html",
+      "type": "book",
+      "verified": "2026-11-30",
+      "publisher": "MIT Press"
+    },
+    "sgb2025": {
+      "authors": [
+        "Dorian Baudry",
+        "Emmeran Johnson",
+        "Simon Vary",
+        "Ciara Pike-Burke",
+        "Patrick Rebeschini"
+      ],
+      "year": 2025,
+      "title": "Does Stochastic Gradient really succeed for bandits?",
+      "venue": "NeurIPS 38",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/a4e683f0ce6b91e7fbdae9d32642d88f-Abstract-Conference.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "samba2020": {
+      "authors": [
+        "Denis Denisov",
+        "Neil Walton"
+      ],
+      "year": 2020,
+      "title": "Regret Analysis of a Markov Policy Gradient Algorithm for Multi-arm Bandits",
+      "venue": "arXiv:2007.10229; v3 revised 2021",
+      "url": "https://arxiv.org/abs/2007.10229",
+      "type": "misc",
+      "verified": "2026-11-30"
+    },
+    "bandits2020": {
+      "authors": [
+        "Tor Lattimore",
+        "Csaba Szepesvári"
+      ],
+      "year": 2020,
+      "title": "Bandit Algorithms",
+      "venue": "Cambridge University Press",
+      "url": "https://tor-lattimore.com/downloads/book/book.pdf",
+      "type": "book",
+      "verified": "2026-11-30",
+      "publisher": "Cambridge University Press"
+    },
+    "etc2016": {
+      "authors": [
+        "Aurélien Garivier",
+        "Tor Lattimore",
+        "Emilie Kaufmann"
+      ],
+      "year": 2016,
+      "title": "On Explore-Then-Commit Strategies",
+      "venue": "NeurIPS 29",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2016/hash/ef575e8837d065a1683c022d2077d342-Abstract.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "cvar2021": {
+      "authors": [
+        "Dorian Baudry",
+        "Romain Gautron",
+        "Emilie Kaufmann",
+        "Odalric-Ambrym Maillard"
+      ],
+      "year": 2021,
+      "title": "Optimal Thompson Sampling strategies for support-aware CVaR bandits",
+      "venue": "ICML, PMLR 139:716–726",
+      "url": "https://proceedings.mlr.press/v139/baudry21a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "brown2007": {
+      "authors": [
+        "David B. Brown"
+      ],
+      "year": 2007,
+      "title": "Large deviations bounds for estimating conditional value-at-risk",
+      "venue": "Operations Research Letters 35(6):722–730",
+      "url": "https://doi.org/10.1016/j.orl.2007.01.001",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "marab2013": {
+      "authors": [
+        "Nicolas Galichet",
+        "Michèle Sebag",
+        "Olivier Teytaud"
+      ],
+      "year": 2013,
+      "title": "Exploration vs Exploitation vs Safety: Risk-Aware Multi-Armed Bandits",
+      "venue": "ACML, PMLR 29:245–260",
+      "url": "https://proceedings.mlr.press/v29/Galichet13.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "tamkin2019": {
+      "authors": [
+        "Alex Tamkin",
+        "Ramtin Keramati",
+        "Christoph Dann",
+        "Emma Brunskill"
+      ],
+      "year": 2019,
+      "title": "Distributionally-Aware Exploration for CVaR Bandits",
+      "venue": "NeurIPS Workshop on Safety and Robustness in Decision Making / RLDM; author manuscript",
+      "url": "https://rkeramati.github.io/assets/pdf/CVaR_Bandit.pdf",
+      "type": "misc",
+      "verified": "2026-11-30"
+    },
+    "extreme2022": {
+      "authors": [
+        "Dorian Baudry",
+        "Yoan Russac",
+        "Emilie Kaufmann"
+      ],
+      "year": 2022,
+      "title": "Efficient Algorithms for Extreme Bandits",
+      "venue": "AISTATS, PMLR 151:2210–2248",
+      "url": "https://proceedings.mlr.press/v151/baudry22a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "maxmedian2021": {
+      "authors": [
+        "Sujay Bhatt",
+        "Ping Li",
+        "Gennady Samorodnitsky"
+      ],
+      "year": 2021,
+      "title": "Extreme Bandits using Robust Statistics",
+      "venue": "arXiv:2109.04433; later IEEE Transactions on Information Theory",
+      "url": "https://arxiv.org/abs/2109.04433",
+      "type": "misc",
+      "verified": "2026-11-30"
+    },
+    "threshold2006": {
+      "authors": [
+        "Matthew J. Streeter",
+        "Stephen F. Smith"
+      ],
+      "year": 2006,
+      "title": "A Simple Distribution-Free Approach to the Max k-Armed Bandit Problem",
+      "venue": "CP:560–574",
+      "url": "https://www.cs.ubc.ca/~hutter/earg/papers06/mstreeter_cp_2006.pdf",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "hunter2014": {
+      "authors": [
+        "Alexandra Carpentier",
+        "Michal Valko"
+      ],
+      "year": 2014,
+      "title": "Extreme bandits",
+      "venue": "NeurIPS 27:1089–1097",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2014/hash/16577b42c2a7b2820435b84f2f5389ff-Abstract.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "hunter2017": {
+      "authors": [
+        "Mastane Achab",
+        "Stéphan Clémençon",
+        "Aurélien Garivier",
+        "Anne Sabourin",
+        "Claire Vernade"
+      ],
+      "year": 2017,
+      "title": "Max K-armed bandit: On the ExtremeHunter algorithm and beyond",
+      "venue": "ECML PKDD:389–404",
+      "url": "https://arxiv.org/abs/1707.08820",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "switching2011": {
+      "authors": [
+        "Aurélien Garivier",
+        "Eric Moulines"
+      ],
+      "year": 2011,
+      "title": "On Upper-Confidence Bound Policies for Non-Stationary Bandit Problems",
+      "venue": "ALT; preprint first posted 2008",
+      "url": "https://arxiv.org/abs/0805.3415",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "discounted2017": {
+      "authors": [
+        "Vishnu Raj",
+        "Sheetal Kalyani"
+      ],
+      "year": 2017,
+      "title": "Taming Non-stationary Bandits: A Bayesian Approach",
+      "venue": "arXiv:1707.09727",
+      "url": "https://arxiv.org/abs/1707.09727",
+      "type": "misc",
+      "verified": "2026-11-30"
+    },
+    "window2020": {
+      "authors": [
+        "Francesco Trovò",
+        "Stefano Paladino",
+        "Marcello Restelli",
+        "Nicola Gatti"
+      ],
+      "year": 2020,
+      "title": "Sliding-Window Thompson Sampling for Non-Stationary Settings",
+      "venue": "Journal of Artificial Intelligence Research",
+      "url": "https://re.public.polimi.it/handle/11311/1143119",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "exp32002": {
+      "authors": [
+        "Peter Auer",
+        "Nicolò Cesa-Bianchi",
+        "Yoav Freund",
+        "Robert E. Schapire"
+      ],
+      "year": 2002,
+      "title": "The Nonstochastic Multiarmed Bandit Problem",
+      "venue": "SIAM Journal on Computing 32(1):48–77",
+      "url": "https://www.schapire.net/papers/AuerCeFrSc01.pdf",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "rexp32014": {
+      "authors": [
+        "Omar Besbes",
+        "Yonatan Gur",
+        "Assaf Zeevi"
+      ],
+      "year": 2014,
+      "title": "Stochastic Multi-Armed-Bandit Problem with Non-stationary Rewards",
+      "venue": "NeurIPS 27",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2014/hash/91ba7292e5388b90b58d0b839a7f19ec-Abstract.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "cusum2018": {
+      "authors": [
+        "Fang Liu",
+        "Joohyun Lee",
+        "Ness Shroff"
+      ],
+      "year": 2018,
+      "title": "A Change-Detection based Framework for Piecewise-stationary Multi-Armed Bandit Problem",
+      "venue": "AAAI; preprint 2017",
+      "url": "https://arxiv.org/abs/1711.03539",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "monitor2019": {
+      "authors": [
+        "Yang Cao",
+        "Zheng Wen",
+        "Branislav Kveton",
+        "Yao Xie"
+      ],
+      "year": 2019,
+      "title": "Nearly Optimal Adaptive Procedure with Change Detection for Piecewise-Stationary Bandit",
+      "venue": "AISTATS, PMLR 89",
+      "url": "https://proceedings.mlr.press/v89/cao19a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "ids2018": {
+      "authors": [
+        "Daniel Russo",
+        "Benjamin Van Roy"
+      ],
+      "year": 2018,
+      "title": "Learning to Optimize via Information-Directed Sampling",
+      "venue": "Operations Research 66(1):230–252; preprint 2014",
+      "url": "https://arxiv.org/abs/1403.5556",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "gpucb2010": {
+      "authors": [
+        "Niranjan Srinivas",
+        "Andreas Krause",
+        "Sham M. Kakade",
+        "Matthias Seeger"
+      ],
+      "year": 2010,
+      "title": "Gaussian Process Optimization in the Bandit Setting: No Regret and Experimental Design",
+      "venue": "ICML",
+      "url": "https://icml.cc/Conferences/2010/papers/422.pdf",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "kg2012": {
+      "authors": [
+        "Ilya O. Ryzhov",
+        "Warren B. Powell",
+        "Peter I. Frazier"
+      ],
+      "year": 2012,
+      "title": "The Knowledge Gradient Algorithm for a General Class of Online Learning Problems",
+      "venue": "Operations Research 60(1):180–195",
+      "url": "https://doi.org/10.1287/opre.1110.0999",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "lints2013": {
+      "authors": [
+        "Shipra Agrawal",
+        "Navin Goyal"
+      ],
+      "year": 2013,
+      "title": "Thompson Sampling for Contextual Bandits with Linear Payoffs",
+      "venue": "ICML, PMLR 28(3):127–135",
+      "url": "https://proceedings.mlr.press/v28/agrawal13.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "linucb2010": {
+      "authors": [
+        "Lihong Li",
+        "Wei Chu",
+        "John Langford",
+        "Robert E. Schapire"
+      ],
+      "year": 2010,
+      "title": "A Contextual-Bandit Approach to Personalized News Article Recommendation",
+      "venue": "WWW",
+      "url": "https://arxiv.org/abs/1003.0146",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "lagrange2023": {
+      "authors": [
+        "Aleksandrs Slivkins",
+        "Karthik Abinav Sankararaman",
+        "Dylan J. Foster"
+      ],
+      "year": 2023,
+      "title": "Contextual Bandits with Packing and Covering Constraints: A Modular Lagrangian Approach via Regression",
+      "venue": "COLT, PMLR 195:4633–4656",
+      "url": "https://proceedings.mlr.press/v195/foster23c.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "bwk2022": {
+      "authors": [
+        "Nicole Immorlica",
+        "Karthik Abinav Sankararaman",
+        "Robert E. Schapire",
+        "Aleksandrs Slivkins"
+      ],
+      "year": 2022,
+      "title": "Adversarial Bandits with Knapsacks",
+      "venue": "Journal of the ACM 69(6); preliminary FOCS 2019",
+      "url": "https://arxiv.org/abs/1811.11881",
+      "type": "article",
+      "verified": "2026-11-30"
+    },
+    "banditq2024": {
+      "authors": [
+        "Abhishek Sinha"
+      ],
+      "year": 2024,
+      "title": "BanditQ: Fair Bandits with Guaranteed Rewards",
+      "venue": "UAI; arXiv:2304.05219v3",
+      "url": "https://arxiv.org/html/2304.05219v3",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "scalefree2022": {
+      "authors": [
+        "Sudeep Raja Putta",
+        "Shipra Agrawal"
+      ],
+      "year": 2022,
+      "title": "Scale-Free Adversarial Multi Armed Bandits",
+      "venue": "ALT, PMLR 167:910–930",
+      "url": "https://proceedings.mlr.press/v167/putta22a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    },
+    "revenue2024": {
+      "authors": [
+        "Dorian Baudry",
+        "Nadav Merlis",
+        "Mathieu Benjamin Molina",
+        "Hugo Richard",
+        "Vianney Perchet"
+      ],
+      "year": 2024,
+      "title": "Multi-armed bandits with guaranteed revenue per arm",
+      "venue": "AISTATS, PMLR 238:379–387",
+      "url": "https://proceedings.mlr.press/v238/baudry24a.html",
+      "type": "inproceedings",
+      "verified": "2026-11-30"
+    }
+  },
+  "policies": [
+    {
+      "name": "UCB",
+      "setting": "mab",
+      "family": "optimism",
+      "module": "mab_library.policies.mab.optimism.ucb",
+      "legacy_module": "mab_library.policies.confidence.ucb",
+      "relationship": "algorithm",
+      "description": "Empirical mean plus a configurable upper confidence bound.",
+      "notes": "Default known Gaussian observation variance is one. The default index also has the UCB1 form for [0,1] rewards; exploration constants are configurable.",
+      "references": [
+        {
+          "key": "ucb2002",
+          "role": "origin",
+          "locator": "UCB1"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "UCB1"
+      ]
+    },
+    {
+      "name": "UCBTuned",
+      "setting": "mab",
+      "family": "optimism",
+      "module": "mab_library.policies.mab.optimism.ucb",
+      "legacy_module": "mab_library.policies.confidence.ucb",
+      "relationship": "algorithm",
+      "description": "UCB1-Tuned, using bounded empirical variance.",
+      "notes": "Assumes known support [0,1] by default; this is UCB1-Tuned, not the distinct UCB-V algorithm.",
+      "references": [
+        {
+          "key": "ucb2002",
+          "role": "origin",
+          "locator": "UCB1-Tuned"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "UCB_Tuned"
+      ]
+    },
+    {
+      "name": "KLUCB",
+      "setting": "mab",
+      "family": "optimism",
+      "module": "mab_library.policies.mab.optimism.ucb",
+      "legacy_module": "mab_library.policies.confidence.ucb",
+      "relationship": "algorithm",
+      "description": "Optimistic inversion of a supplied mean KL divergence.",
+      "notes": "Gaussian variance one is the default. Bernoulli, Exponential and Poisson KL are explicit choices; their assumptions are independent of the reward generator.",
+      "references": [
+        {
+          "key": "klucb2011",
+          "role": "origin",
+          "locator": ""
+        },
+        {
+          "key": "empiricalkl2011",
+          "role": "origin",
+          "locator": "Independent KL-based finite-support development"
+        },
+        {
+          "key": "klucb2013",
+          "role": "analysis",
+          "locator": "One-parameter exponential families"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "klUCB",
+        "kl_ucb",
+        "kl_ucb_bs"
+      ]
+    },
+    {
+      "name": "EmpiricalKLUCB",
+      "setting": "mab",
+      "family": "optimism",
+      "module": "mab_library.policies.mab.optimism.ucb",
+      "legacy_module": "mab_library.policies.confidence.ucb",
+      "relationship": "algorithm",
+      "description": "KL-UCB with an empirical distribution and a bounded K-inf oracle.",
+      "notes": "Default support [0,1]. Changing support or moment constraints changes the model class.",
+      "references": [
+        {
+          "key": "empiricalkl2011",
+          "role": "origin",
+          "locator": "Empirical finite-support KL confidence construction"
+        },
+        {
+          "key": "klucb2013",
+          "role": "analysis",
+          "locator": "Empirical KL-UCB"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "KL_UCB",
+        "empirical_KL_UCB"
+      ]
+    },
+    {
+      "name": "CachedEmpiricalKLUCB",
+      "setting": "mab",
+      "family": "optimism",
+      "module": "mab_library.policies.mab.optimism.ucb",
+      "legacy_module": "mab_library.policies.confidence.ucb",
+      "relationship": "implementation_variant",
+      "description": "Empirical KL-UCB with a fixed-horizon budget and exact reuse of unchanged arm indices.",
+      "notes": "The cache is an implementation optimization of this repository, not a separately attributed published algorithm. A fixed budget is essential to its exact cache reuse.",
+      "references": [
+        {
+          "key": "empiricalkl2011",
+          "role": "building_block",
+          "locator": "Empirical finite-support KL confidence construction"
+        },
+        {
+          "key": "klucb2013",
+          "role": "building_block",
+          "locator": "Empirical KL-UCB"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "KL_UCB_proxy"
+      ]
+    },
+    {
+      "name": "MOSS",
+      "setting": "mab",
+      "family": "optimism",
+      "module": "mab_library.policies.mab.optimism.ucb",
+      "legacy_module": "mab_library.policies.confidence.ucb",
+      "relationship": "algorithm",
+      "description": "Minimax Optimal Strategy in the Stochastic case.",
+      "notes": "The horizon-based budget is max(0,log(T/(K*n))). The current-time substitute used when horizon is omitted is an explicit anytime adaptation; confidence scales remain configurable.",
+      "references": [
+        {
+          "key": "moss2009",
+          "role": "origin",
+          "locator": "Stochastic case: MOSS"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "MOSS"
+      ]
+    },
+    {
+      "name": "RobustUCB",
+      "setting": "mab",
+      "family": "optimism",
+      "module": "mab_library.policies.mab.optimism.ucb",
+      "legacy_module": "mab_library.policies.confidence.ucb",
+      "relationship": "algorithm",
+      "description": "Distribution-oblivious light-tail UCB with a slowly growing exploration multiplier.",
+      "notes": "This name refers to the light-tail rule in Ashutosh et al., not to a truncated-mean or median-of-means robust UCB. Default f(t)=log(t).",
+      "references": [
+        {
+          "key": "robust2021",
+          "role": "origin",
+          "locator": "Supplement: robust UCB for light-tailed rewards"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "R_UCB_LT"
+      ]
+    },
+    {
+      "name": "BayesUCB",
+      "setting": "mab",
+      "family": "optimism",
+      "module": "mab_library.policies.mab.optimism.bayes",
+      "legacy_module": "mab_library.policies.confidence.bayes",
+      "relationship": "algorithm",
+      "description": "Select the largest posterior quantile.",
+      "notes": "The maintained quantile schedule is configurable and need not equal the paper’s asymptotic tuning. Gaussian variance one and a flat improper mean prior are the ordinary MAB defaults.",
+      "references": [
+        {
+          "key": "bayesucb2012",
+          "role": "origin",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "BayesUCB"
+      ]
+    },
+    {
+      "name": "IMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "mab_library.policies.mab.divergence.imed",
+      "legacy_module": "mab_library.policies.divergence.imed",
+      "relationship": "algorithm",
+      "description": "Minimize the count-weighted divergence to the empirical best mean plus log(count).",
+      "notes": "IMED uses a supplied mean divergence, Gaussian variance one by default. EmpiricalIMED uses a distribution-level K-inf, bounded in [0,1] by default. Model-specific guarantees require the matching oracle.",
+      "references": [
+        {
+          "key": "imed2015",
+          "role": "origin",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "IMED"
+      ]
+    },
+    {
+      "name": "EmpiricalIMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "mab_library.policies.mab.divergence.imed",
+      "legacy_module": "mab_library.policies.divergence.imed",
+      "relationship": "algorithm",
+      "description": "Minimize the count-weighted divergence to the empirical best mean plus log(count).",
+      "notes": "IMED uses a supplied mean divergence, Gaussian variance one by default. EmpiricalIMED uses a distribution-level K-inf, bounded in [0,1] by default. Model-specific guarantees require the matching oracle.",
+      "references": [
+        {
+          "key": "imed2015",
+          "role": "origin",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "empirical_IMED"
+      ]
+    },
+    {
+      "name": "MED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "mab_library.policies.mab.divergence.imed",
+      "legacy_module": "mab_library.policies.divergence.imed",
+      "relationship": "algorithm",
+      "description": "Randomized minimum empirical divergence: sampling weights proportional to exp(-count*divergence).",
+      "notes": "MED defaults to known unit-variance Gaussian KL; EmpiricalMED defaults to bounded [0,1] K-inf. count_correction and cache_tolerance are explicit historical variants; caching with a positive tolerance is approximate.",
+      "references": [
+        {
+          "key": "med2011",
+          "role": "origin",
+          "locator": ""
+        },
+        {
+          "key": "recipe2023",
+          "role": "analysis",
+          "locator": "MED across exponential-family, bounded and moment models"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "MED",
+        "MED_exp"
+      ]
+    },
+    {
+      "name": "EmpiricalMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "mab_library.policies.mab.divergence.imed",
+      "legacy_module": "mab_library.policies.divergence.imed",
+      "relationship": "algorithm",
+      "description": "Randomized minimum empirical divergence: sampling weights proportional to exp(-count*divergence).",
+      "notes": "MED defaults to known unit-variance Gaussian KL; EmpiricalMED defaults to bounded [0,1] K-inf. count_correction and cache_tolerance are explicit historical variants; caching with a positive tolerance is approximate.",
+      "references": [
+        {
+          "key": "med2011",
+          "role": "origin",
+          "locator": ""
+        },
+        {
+          "key": "recipe2023",
+          "role": "analysis",
+          "locator": "MED across exponential-family, bounded and moment models"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Generic_MED",
+        "MED"
+      ]
+    },
+    {
+      "name": "HMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "mab_library.policies.mab.divergence.imed",
+      "legacy_module": "mab_library.policies.divergence.imed",
+      "relationship": "adaptation",
+      "description": "Empirical MED with a supplied moment-constrained divergence.",
+      "notes": "The default target-centered comparison oracle is the historical centered variant. It does not optimize over every law with a moment about its own unknown mean; the precise constraint is documented in docs/algorithms.md.",
+      "references": [
+        {
+          "key": "recipe2023",
+          "role": "building_block",
+          "locator": "h-moment models and MED"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "h_MED"
+      ]
+    },
+    {
+      "name": "ThompsonSampling",
+      "setting": "mab",
+      "family": "sampling.thompson",
+      "module": "mab_library.policies.mab.sampling.thompson.thompson",
+      "legacy_module": "mab_library.policies.sampling.thompson.thompson",
+      "relationship": "algorithm",
+      "description": "Posterior probability matching through independent draws of arm means.",
+      "notes": "The posterior component determines the model and prior. Default: known Gaussian variance one, improper flat mean prior and one initial pull per arm. See the named presets below for prior-specific references.",
+      "references": [
+        {
+          "key": "thompson1933",
+          "role": "origin",
+          "locator": ""
+        },
+        {
+          "key": "agrawal2012",
+          "role": "analysis",
+          "locator": ""
+        },
+        {
+          "key": "agrawal2013",
+          "role": "analysis",
+          "locator": ""
+        },
+        {
+          "key": "korda2013",
+          "role": "analysis",
+          "locator": ""
+        },
+        {
+          "key": "recipe2023",
+          "role": "analysis",
+          "locator": ""
+        }
+      ],
+      "variants": [
+        {
+          "name": "star=True (TS*)",
+          "relationship": "historical variant",
+          "references": [
+            "recipe2023"
+          ],
+          "notes": "Candidate-set selection around the empirical leader; this is distinct from ordinary posterior argmax."
+        }
+      ],
+      "historical_names": []
+    },
+    {
+      "name": "BernoulliThompsonSampling",
+      "setting": "mab",
+      "family": "sampling.thompson",
+      "module": "mab_library.policies.mab.sampling.thompson.thompson",
+      "legacy_module": "mab_library.policies.sampling.thompson.thompson",
+      "relationship": "algorithm",
+      "description": "Beta–Bernoulli Thompson sampling.",
+      "notes": "Default Beta(1,1) prior. These analyses concern Bernoulli TS; they should not be transferred unchanged to arbitrary reward models or to every custom Beta prior.",
+      "references": [
+        {
+          "key": "thompson1933",
+          "role": "origin",
+          "locator": ""
+        },
+        {
+          "key": "agrawal2012",
+          "role": "analysis",
+          "locator": ""
+        },
+        {
+          "key": "agrawal2013",
+          "role": "analysis",
+          "locator": ""
+        },
+        {
+          "key": "kaufmann2012",
+          "role": "analysis",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "TS",
+        "TS_star"
+      ]
+    },
+    {
+      "name": "GaussianThompsonSampling",
+      "setting": "mab",
+      "family": "sampling.thompson",
+      "module": "mab_library.policies.mab.sampling.thompson.thompson",
+      "legacy_module": "mab_library.policies.sampling.thompson.thompson",
+      "relationship": "algorithm",
+      "description": "Gaussian mean posterior sampling with known observation variance.",
+      "notes": "Default variance one and improper flat mean prior. Agrawal–Goyal’s Gaussian sampler is a related prior/regularization choice, not a statement that all constructor defaults reproduce their sampler. Unknown-variance Gaussian TS is not implemented; see Honda–Takemura (2014) in related work.",
+      "references": [
+        {
+          "key": "thompson1933",
+          "role": "origin",
+          "locator": ""
+        },
+        {
+          "key": "korda2013",
+          "role": "analysis",
+          "locator": "Known-variance Gaussian member of the exponential family"
+        },
+        {
+          "key": "agrawal2013",
+          "role": "analysis",
+          "locator": "Gaussian sampling variant"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "TS",
+        "TS_star"
+      ]
+    },
+    {
+      "name": "ExponentialThompsonSampling",
+      "setting": "mab",
+      "family": "sampling.thompson",
+      "module": "mab_library.policies.mab.sampling.thompson.thompson",
+      "legacy_module": "mab_library.policies.sampling.thompson.thompson",
+      "relationship": "algorithm",
+      "description": "Gamma posterior on an exponential rate, inverted to draw a mean.",
+      "notes": "Default improper 1/rate prior (shape=rate=0), matching the exponential Jeffreys prior. Requires positive rewards and initial observations.",
+      "references": [
+        {
+          "key": "korda2013",
+          "role": "analysis",
+          "locator": "Jeffreys-prior exponential model"
+        },
+        {
+          "key": "recipe2023",
+          "role": "analysis",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "TS"
+      ]
+    },
+    {
+      "name": "PoissonThompsonSampling",
+      "setting": "mab",
+      "family": "sampling.thompson",
+      "module": "mab_library.policies.mab.sampling.thompson.thompson",
+      "legacy_module": "mab_library.policies.sampling.thompson.thompson",
+      "relationship": "algorithm",
+      "description": "Gamma–Poisson conjugate sampling of the arm mean.",
+      "notes": "Default Gamma(shape=1,rate=1) is proper and is not the Poisson Jeffreys prior (shape=1/2,rate=0). The cited Jeffreys-prior optimality result does not automatically cover this default.",
+      "references": [
+        {
+          "key": "korda2013",
+          "role": "analysis",
+          "locator": "Poisson exponential-family model"
+        },
+        {
+          "key": "recipe2023",
+          "role": "analysis",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": []
+    },
+    {
+      "name": "FiniteThompsonSampling",
+      "setting": "mab",
+      "family": "sampling.thompson",
+      "module": "mab_library.policies.mab.sampling.thompson.thompson",
+      "legacy_module": "mab_library.policies.sampling.thompson.thompson",
+      "relationship": "adaptation",
+      "description": "Dirichlet posterior sampling on a known finite support.",
+      "notes": "The implementation accepts arbitrary explicit finite support. The original paper gives multinomial/grid constructions; assumptions and support must be supplied rather than inferred.",
+      "references": [
+        {
+          "key": "riou2020",
+          "role": "origin",
+          "locator": "Multinomial Thompson sampling"
+        }
+      ],
+      "variants": [],
+      "historical_names": []
+    },
+    {
+      "name": "BinarizedThompsonSampling",
+      "setting": "mab",
+      "family": "sampling.thompson",
+      "module": "mab_library.policies.mab.sampling.thompson.thompson",
+      "legacy_module": "mab_library.policies.sampling.thompson.thompson",
+      "relationship": "adaptation",
+      "description": "Beta–Bernoulli sampling after a support transformation.",
+      "notes": "Binarized TS uses a Bernoulli coin with the normalized reward as success probability. Rademacher TS uses the exact {-1,1} transform. Raw observations remain in the public logs.",
+      "references": [
+        {
+          "key": "agrawal2012",
+          "role": "building_block",
+          "locator": "Bernoulli resampling for bounded rewards"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "TS",
+        "TS_binarized"
+      ]
+    },
+    {
+      "name": "RademacherThompsonSampling",
+      "setting": "mab",
+      "family": "sampling.thompson",
+      "module": "mab_library.policies.mab.sampling.thompson.thompson",
+      "legacy_module": "mab_library.policies.sampling.thompson.thompson",
+      "relationship": "adaptation",
+      "description": "Beta–Bernoulli sampling after a support transformation.",
+      "notes": "Binarized TS uses a Bernoulli coin with the normalized reward as success probability. Rademacher TS uses the exact {-1,1} transform. Raw observations remain in the public logs.",
+      "references": [
+        {
+          "key": "agrawal2012",
+          "role": "building_block",
+          "locator": "Bernoulli resampling for bounded rewards"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "TS"
+      ]
+    },
+    {
+      "name": "BinarizedPolicy",
+      "setting": "mab",
+      "family": "sampling.thompson",
+      "module": "mab_library.policies.mab.sampling.thompson.thompson",
+      "legacy_module": "mab_library.policies.sampling.thompson.thompson",
+      "relationship": "framework",
+      "description": "Reusable bounded-to-Bernoulli adapter around an explicitly supplied policy.",
+      "notes": "This is an implementation adapter, not an independently published bandit algorithm.",
+      "references": [
+        {
+          "key": "agrawal2012",
+          "role": "building_block",
+          "locator": "Bernoulli resampling for bounded rewards"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Index_Policy_Binarized"
+      ]
+    },
+    {
+      "name": "BinarizedIMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "mab_library.policies.mab.divergence.binarized",
+      "legacy_module": "mab_library.policies.divergence.binarized",
+      "relationship": "adaptation",
+      "description": "Historical IMED preset applied to stochastically binarized rewards.",
+      "notes": "This composition is not the empirical-distribution IMED policy of Honda–Takemura; the binarization deliberately discards reward-distribution information.",
+      "references": [
+        {
+          "key": "imed2015",
+          "role": "building_block",
+          "locator": ""
+        },
+        {
+          "key": "agrawal2012",
+          "role": "building_block",
+          "locator": "Bernoulli resampling"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "IMED"
+      ]
+    },
+    {
+      "name": "NPTS",
+      "setting": "mab",
+      "family": "sampling.dirichlet",
+      "module": "mab_library.policies.mab.sampling.dirichlet.npts",
+      "legacy_module": "mab_library.policies.sampling.dirichlet.npts",
+      "relationship": "algorithm",
+      "description": "Dirichlet reweighting of observed rewards and an optimistic upper anchor.",
+      "notes": "Known support [0,1], anchor 1 and anchor concentration one by default. Prior weights are separate from real observation counts.",
+      "references": [
+        {
+          "key": "riou2020",
+          "role": "origin",
+          "locator": "Non-parametric Thompson sampling"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "NPTS",
+        "non_parametric_TS"
+      ]
+    },
+    {
+      "name": "NPTSStar",
+      "setting": "mab",
+      "family": "sampling.dirichlet",
+      "module": "mab_library.policies.mab.sampling.dirichlet.npts",
+      "legacy_module": "mab_library.policies.sampling.dirichlet.npts",
+      "relationship": "implementation_variant",
+      "description": "Historical candidate-set variant of NPTS.",
+      "notes": "Retained as NPTS_star from the archive. Its star selection rule is explicit; it is not presented as an additional independently verified publication.",
+      "references": [
+        {
+          "key": "riou2020",
+          "role": "building_block",
+          "locator": "NPTS"
+        },
+        {
+          "key": "recipe2023",
+          "role": "building_block",
+          "locator": "Randomized candidate-selection framework"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "NPTS_star"
+      ]
+    },
+    {
+      "name": "DirichletDueling",
+      "setting": "mab",
+      "family": "sampling.dirichlet",
+      "module": "mab_library.policies.mab.sampling.dirichlet.npts",
+      "legacy_module": "mab_library.policies.sampling.dirichlet.npts",
+      "relationship": "algorithm",
+      "description": "Leader/challenger duels using Dirichlet-weighted reward histories and an adaptive anchor.",
+      "notes": "BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.",
+      "references": [
+        {
+          "key": "dirichlet2021",
+          "role": "origin",
+          "locator": "Dirichlet Sampling framework; BDS, QDS and RDS"
+        }
+      ],
+      "variants": [],
+      "historical_names": []
+    },
+    {
+      "name": "BDS",
+      "setting": "mab",
+      "family": "sampling.dirichlet",
+      "module": "mab_library.policies.mab.sampling.dirichlet.npts",
+      "legacy_module": "mab_library.policies.sampling.dirichlet.npts",
+      "relationship": "algorithm",
+      "description": "Leader/challenger duels using Dirichlet-weighted reward histories and an adaptive anchor.",
+      "notes": "BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.",
+      "references": [
+        {
+          "key": "dirichlet2021",
+          "role": "origin",
+          "locator": "Dirichlet Sampling framework; BDS, QDS and RDS"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "BDS"
+      ]
+    },
+    {
+      "name": "QDS",
+      "setting": "mab",
+      "family": "sampling.dirichlet",
+      "module": "mab_library.policies.mab.sampling.dirichlet.npts",
+      "legacy_module": "mab_library.policies.sampling.dirichlet.npts",
+      "relationship": "algorithm",
+      "description": "Leader/challenger duels using Dirichlet-weighted reward histories and an adaptive anchor.",
+      "notes": "BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.",
+      "references": [
+        {
+          "key": "dirichlet2021",
+          "role": "origin",
+          "locator": "Dirichlet Sampling framework; BDS, QDS and RDS"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "QDS"
+      ]
+    },
+    {
+      "name": "RDS",
+      "setting": "mab",
+      "family": "sampling.dirichlet",
+      "module": "mab_library.policies.mab.sampling.dirichlet.npts",
+      "legacy_module": "mab_library.policies.sampling.dirichlet.npts",
+      "relationship": "algorithm",
+      "description": "Leader/challenger duels using Dirichlet-weighted reward histories and an adaptive anchor.",
+      "notes": "BDS uses a gap bonus, QDS additionally compresses empirical tails, and RDS uses a growing gap multiplier. Their defaults and misspecification assumptions differ; the common framework does not give identical guarantees for all parameter choices.",
+      "references": [
+        {
+          "key": "dirichlet2021",
+          "role": "origin",
+          "locator": "Dirichlet Sampling framework; BDS, QDS and RDS"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "RDS"
+      ]
+    },
+    {
+      "name": "GeneralizedNPTS",
+      "setting": "mab",
+      "family": "sampling.dirichlet",
+      "module": "mab_library.policies.mab.sampling.dirichlet.npts",
+      "legacy_module": "mab_library.policies.sampling.dirichlet.npts",
+      "relationship": "prototype",
+      "description": "Historical configurable Dirichlet-dueling prototype with several anchor rules.",
+      "notes": "fixed, gap, pos_gap, ratio_gap, ratio_gap_ssize and constant are implementation variants. No separate published guarantee is assigned to every anchor choice.",
+      "references": [
+        {
+          "key": "dirichlet2021",
+          "role": "building_block",
+          "locator": "Adaptive Dirichlet bonuses"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Generalized_NPTS"
+      ]
+    },
+    {
+      "name": "HNPTS",
+      "setting": "mab",
+      "family": "sampling.dirichlet",
+      "module": "mab_library.policies.mab.sampling.dirichlet.npts",
+      "legacy_module": "mab_library.policies.sampling.dirichlet.npts",
+      "relationship": "algorithm",
+      "description": "Moment-aware nonparametric sampling using exponential weights and an h-moment feasibility test.",
+      "notes": "The maintained centered comparison uses the supplied h, bound and slack. The moment model, centering and initialization are part of the algorithm specification.",
+      "references": [
+        {
+          "key": "recipe2023",
+          "role": "origin",
+          "locator": "h-NPTS"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "h_NPTS"
+      ]
+    },
+    {
+      "name": "ConstrainedDS",
+      "setting": "mab",
+      "family": "sampling.dirichlet",
+      "module": "mab_library.policies.mab.sampling.dirichlet.npts",
+      "legacy_module": "mab_library.policies.sampling.dirichlet.npts",
+      "relationship": "prototype",
+      "description": "Uncentered, constraint-tested Dirichlet-sampling prototype from unifying-npts.",
+      "notes": "Uses h_inverse(B) as anchor and tests improvement and moment feasibility. It is not identified with the centered h-NPTS rule or given a separate published-paper identity.",
+      "references": [
+        {
+          "key": "recipe2023",
+          "role": "building_block",
+          "locator": "Moment-aware nonparametric sampling"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "DS"
+      ]
+    },
+    {
+      "name": "BootstrapThompsonSampling",
+      "setting": "mab",
+      "family": "sampling.resampling",
+      "module": "mab_library.policies.mab.sampling.resampling.bootstrap",
+      "legacy_module": "mab_library.policies.sampling.resampling.bootstrap",
+      "relationship": "adaptation",
+      "description": "Empirical bootstrap sampling, with optional artificial prior observations.",
+      "notes": "The default is vanilla resampling with no artificial prior. This is a shared bootstrap mechanism, not a claim that the default is the full bootstrap-prior construction analyzed in the cited technical note.",
+      "references": [
+        {
+          "key": "bootstrap2015",
+          "role": "building_block",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Bootstrapped_TS",
+        "vanilla_bootstrap"
+      ]
+    },
+    {
+      "name": "PHE",
+      "setting": "mab",
+      "family": "sampling.resampling",
+      "module": "mab_library.policies.mab.sampling.resampling.bootstrap",
+      "legacy_module": "mab_library.policies.sampling.resampling.bootstrap",
+      "relationship": "algorithm",
+      "description": "Perturbed-History Exploration using artificial rewards.",
+      "notes": "The historical pseudo-count offset is explicit: floor(a*n)+artificial_offset, default offset one. The paper’s exact pseudo-reward counts and exploration conditions must be selected when reproducing its results.",
+      "references": [
+        {
+          "key": "phe2019",
+          "role": "origin",
+          "locator": "Algorithm 1"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "PHE"
+      ]
+    },
+    {
+      "name": "ReBoot",
+      "setting": "mab",
+      "family": "sampling.resampling",
+      "module": "mab_library.policies.mab.sampling.resampling.bootstrap",
+      "legacy_module": "mab_library.policies.sampling.resampling.bootstrap",
+      "relationship": "algorithm",
+      "description": "Residual bootstrap exploration with artificial residuals for variance inflation.",
+      "notes": "sigma controls the artificial residual scale and weight_func supplies the bootstrap weights.",
+      "references": [
+        {
+          "key": "reboot2020",
+          "role": "origin",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "ReBoot"
+      ]
+    },
+    {
+      "name": "ReBootG",
+      "setting": "mab",
+      "family": "sampling.resampling",
+      "module": "mab_library.policies.mab.sampling.resampling.bootstrap",
+      "legacy_module": "mab_library.policies.sampling.resampling.bootstrap",
+      "relationship": "implementation_variant",
+      "description": "Efficient Gaussian draw equivalent to the Gaussian-weight ReBoot perturbation.",
+      "notes": "This is a computational specialization, not a second independently originating algorithm.",
+      "references": [
+        {
+          "key": "reboot2020",
+          "role": "building_block",
+          "locator": "Gaussian residual perturbations"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "ReBootG"
+      ]
+    },
+    {
+      "name": "RBSDA",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.sda",
+      "legacy_module": "mab_library.policies.subsampling.sda",
+      "relationship": "algorithm",
+      "description": "Subsampling dueling algorithms with different independent leader-history samplers.",
+      "notes": "Random-block endpoint conventions, Sobol sequence starts and forced exploration remain explicit implementation choices. WR-SDA is not the multi-arm BESA tournament.",
+      "references": [
+        {
+          "key": "sda2020",
+          "role": "origin",
+          "locator": "SP-SDA; random-block, without-replacement and low-discrepancy samplers"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "RB_SDA",
+        "SSMC_draw_time"
+      ]
+    },
+    {
+      "name": "WRSDA",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.dueling",
+      "legacy_module": "mab_library.policies.subsampling.dueling",
+      "relationship": "algorithm",
+      "description": "Subsampling dueling algorithms with different independent leader-history samplers.",
+      "notes": "Random-block endpoint conventions, Sobol sequence starts and forced exploration remain explicit implementation choices. WR-SDA is not the multi-arm BESA tournament.",
+      "references": [
+        {
+          "key": "sda2020",
+          "role": "origin",
+          "locator": "SP-SDA; random-block, without-replacement and low-discrepancy samplers"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SSMC_BESA_step",
+        "WR_SDA"
+      ]
+    },
+    {
+      "name": "LDSSDA",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.dueling",
+      "legacy_module": "mab_library.policies.subsampling.dueling",
+      "relationship": "algorithm",
+      "description": "Subsampling dueling algorithms with different independent leader-history samplers.",
+      "notes": "Random-block endpoint conventions, Sobol sequence starts and forced exploration remain explicit implementation choices. WR-SDA is not the multi-arm BESA tournament.",
+      "references": [
+        {
+          "key": "sda2020",
+          "role": "origin",
+          "locator": "SP-SDA; random-block, without-replacement and low-discrepancy samplers"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "LDS",
+        "LDS_SDA"
+      ]
+    },
+    {
+      "name": "LBSDA",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.sda",
+      "legacy_module": "mab_library.policies.subsampling.sda",
+      "relationship": "algorithm",
+      "description": "Stationary last-block subsampling duels.",
+      "notes": "",
+      "references": [
+        {
+          "key": "sda2020",
+          "role": "origin",
+          "locator": "Last-block sampler"
+        },
+        {
+          "key": "limited2021",
+          "role": "analysis",
+          "locator": "LB-SDA asymptotic analysis"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "LB",
+        "LB_SDA"
+      ]
+    },
+    {
+      "name": "LimitedMemorySDA",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.limited_memory",
+      "legacy_module": "mab_library.policies.nonstationary.subsampling",
+      "relationship": "algorithm",
+      "description": "Stationary LB-SDA retaining only a prescribed number of recent rewards per arm.",
+      "notes": "Memory limitation is not nonstationarity adaptation; the canonical home is mab.subsampling. The memory schedule is explicit.",
+      "references": [
+        {
+          "key": "limited2021",
+          "role": "origin",
+          "locator": "LB-SDA-LM"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "LB_SDA_LM"
+      ]
+    },
+    {
+      "name": "BESA",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.dueling",
+      "legacy_module": "mab_library.policies.subsampling.dueling",
+      "relationship": "algorithm",
+      "description": "Best Empirical Sampled Average using a randomized elimination tournament.",
+      "notes": "Each duel matches the smaller history size by subsampling the larger history without replacement.",
+      "references": [
+        {
+          "key": "besa2014",
+          "role": "origin",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "BESA"
+      ]
+    },
+    {
+      "name": "SSMC",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.dueling",
+      "legacy_module": "mab_library.policies.subsampling.dueling",
+      "relationship": "algorithm",
+      "description": "Subsample-Mean Comparison using low-scoring contiguous leader blocks.",
+      "notes": "Forced exploration and Bernoulli shortcuts are explicit; the maintained policy corrects archived cache behavior.",
+      "references": [
+        {
+          "key": "ssmc2020",
+          "role": "origin",
+          "locator": "Section 2.3: subsample-mean comparison"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SSMC"
+      ]
+    },
+    {
+      "name": "SSMCStar",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.dueling",
+      "legacy_module": "mab_library.policies.subsampling.dueling",
+      "relationship": "implementation_variant",
+      "description": "Archived disjoint-block variant of subsample-mean comparison.",
+      "notes": "The SSMC_star label identifies a historical implementation variant; no separate paper origin is asserted.",
+      "references": [
+        {
+          "key": "ssmc2020",
+          "role": "building_block",
+          "locator": "Subsample-mean comparison"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SSMC_star"
+      ]
+    },
+    {
+      "name": "IBSDA",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.dueling",
+      "legacy_module": "mab_library.policies.subsampling.dueling",
+      "relationship": "prototype",
+      "description": "Historical SDA sampler that avoids reusing observation indices until its pool is exhausted.",
+      "notes": "The original IB_SDA docstring explicitly states that this sampler was not introduced in the SDA paper.",
+      "references": [
+        {
+          "key": "sda2020",
+          "role": "building_block",
+          "locator": "SP-SDA framework"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "IB_SDA",
+        "SSMC_id_chunks"
+      ]
+    },
+    {
+      "name": "UpperBonusRBSDA",
+      "setting": "mab",
+      "family": "subsampling",
+      "module": "mab_library.policies.mab.subsampling.upper_bonus",
+      "legacy_module": "mab_library.policies.subsampling.upper_bonus",
+      "relationship": "prototype",
+      "description": "Archived bounded RB-SDA variant with an upper-support bonus.",
+      "notes": "Default support [0,1]. This local composition has no separately verified publication.",
+      "references": [
+        {
+          "key": "sda2020",
+          "role": "building_block",
+          "locator": "RB-SDA"
+        },
+        {
+          "key": "dirichlet2021",
+          "role": "building_block",
+          "locator": "Optimistic upper anchors"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "RB_SDA_UB"
+      ]
+    },
+    {
+      "name": "SGB",
+      "setting": "mab",
+      "family": "policy_gradient",
+      "module": "mab_library.policies.mab.policy_gradient.sgb",
+      "legacy_module": "mab_library.policies.policy_gradient.sgb",
+      "relationship": "algorithm",
+      "description": "Softmax stochastic-gradient bandit update.",
+      "notes": "The basic gradient rule predates the 2025 analysis. Constant rate, optional baseline, reward transform and prior-free uniform start are explicit; arbitrary rates are not claimed to have logarithmic regret.",
+      "references": [
+        {
+          "key": "sutton2018",
+          "role": "algorithm_description",
+          "locator": "Section 2.8: gradient bandit algorithms"
+        },
+        {
+          "key": "sgb2025",
+          "role": "analysis",
+          "locator": "Stochastic Gradient Bandit and learning-rate regimes"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SGB"
+      ]
+    },
+    {
+      "name": "ScheduledSGB",
+      "setting": "mab",
+      "family": "policy_gradient",
+      "module": "mab_library.policies.mab.policy_gradient.sgb",
+      "legacy_module": "mab_library.policies.policy_gradient.sgb",
+      "relationship": "implementation_variant",
+      "description": "SGB with a user-supplied time-dependent learning-rate schedule.",
+      "notes": "This implements the archived SGB_decay interface; a chosen schedule does not inherit the constant-rate paper’s theorem automatically.",
+      "references": [
+        {
+          "key": "sutton2018",
+          "role": "algorithm_description",
+          "locator": "Section 2.8"
+        },
+        {
+          "key": "sgb2025",
+          "role": "building_block",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SGB_decay"
+      ]
+    },
+    {
+      "name": "SAMBA",
+      "setting": "mab",
+      "family": "policy_gradient",
+      "module": "mab_library.policies.mab.policy_gradient.sgb",
+      "legacy_module": "mab_library.policies.policy_gradient.sgb",
+      "relationship": "algorithm",
+      "description": "Stochastic gradient updates directly on sampling probabilities.",
+      "notes": "Uses bounded [0,1] learning rewards. Apply the explicit affine transform for Rademacher observations.",
+      "references": [
+        {
+          "key": "samba2020",
+          "role": "origin",
+          "locator": "Stochastic Approximation Markov Bandit Algorithm"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SAMBA"
+      ]
+    },
+    {
+      "name": "RandomPolicy",
+      "setting": "mab",
+      "family": "exploration",
+      "module": "mab_library.policies.mab.exploration.simple",
+      "legacy_module": "mab_library.policies.exploration.simple",
+      "relationship": "baseline",
+      "description": "Independent uniform allocation.",
+      "notes": "A generic baseline; no unique originating research paper is claimed.",
+      "references": [
+        {
+          "key": "bandits2020",
+          "role": "background",
+          "locator": "Stochastic bandit baselines"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "DummyPolicy",
+        "RandomPolicy"
+      ]
+    },
+    {
+      "name": "ExploreThenCommit",
+      "setting": "mab",
+      "family": "exploration",
+      "module": "mab_library.policies.mab.exploration.simple",
+      "legacy_module": "mab_library.policies.exploration.simple",
+      "relationship": "baseline",
+      "description": "Fixed round-robin exploration followed by empirical-mean commitment.",
+      "notes": "This is the generic fixed-budget template, not every adaptive stopping rule studied in the cited paper.",
+      "references": [
+        {
+          "key": "etc2016",
+          "role": "analysis",
+          "locator": ""
+        },
+        {
+          "key": "bandits2020",
+          "role": "background",
+          "locator": "Explore-then-commit"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "ExploreCommit"
+      ]
+    },
+    {
+      "name": "IndexPolicy",
+      "setting": "mab",
+      "family": "exploration",
+      "module": "mab_library.policies.mab.exploration.index",
+      "legacy_module": "mab_library.policies.exploration.index",
+      "relationship": "framework",
+      "description": "Generic deterministic or stochastic index callback adapter.",
+      "notes": "The supplied index defines the algorithm; this class itself has no distinct originating paper.",
+      "references": [
+        {
+          "key": "bandits2020",
+          "role": "background",
+          "locator": "Index policies"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Index_Policy"
+      ]
+    },
+    {
+      "name": "CVaRNPTS",
+      "setting": "risk",
+      "family": "sampling",
+      "module": "mab_library.policies.risk.sampling.cvar",
+      "legacy_module": "mab_library.policies.risk.cvar",
+      "relationship": "algorithm",
+      "description": "Score a Dirichlet-reweighted reward law by lower-tail reward CVaR.",
+      "notes": "Default known support [0,1], anchor 1. The risk level alpha is the worst-tail mass; alpha=1 gives the mean.",
+      "references": [
+        {
+          "key": "cvar2021",
+          "role": "origin",
+          "locator": "Bounded CVaR Thompson sampling (B-CVTS)"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "CVAR_NPTS"
+      ]
+    },
+    {
+      "name": "CVaRThompsonSampling",
+      "setting": "risk",
+      "family": "sampling",
+      "module": "mab_library.policies.risk.sampling.cvar",
+      "legacy_module": "mab_library.policies.risk.cvar",
+      "relationship": "algorithm",
+      "description": "Dirichlet posterior sampling on an explicit known finite support, scored by CVaR.",
+      "notes": "",
+      "references": [
+        {
+          "key": "cvar2021",
+          "role": "origin",
+          "locator": "Multinomial CVaR Thompson sampling (M-CVTS)"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "CVAR_multinomial_TS"
+      ]
+    },
+    {
+      "name": "CVaRBootstrap",
+      "setting": "risk",
+      "family": "sampling",
+      "module": "mab_library.policies.risk.sampling.cvar",
+      "legacy_module": "mab_library.policies.risk.cvar",
+      "relationship": "prototype",
+      "description": "Archived empirical-CVaR bootstrap with a Beta upper bonus.",
+      "notes": "The CVAR_NPTSb heuristic is retained separately from B-CVTS; no distinct published optimality statement is assigned to it.",
+      "references": [
+        {
+          "key": "cvar2021",
+          "role": "building_block",
+          "locator": "Support-aware CVaR sampling"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "CVAR_NPTSb"
+      ]
+    },
+    {
+      "name": "BrownUCB",
+      "setting": "risk",
+      "family": "optimism",
+      "module": "mab_library.policies.risk.optimism.cvar",
+      "legacy_module": "mab_library.policies.risk.cvar",
+      "relationship": "adaptation",
+      "description": "CVaR estimate plus an upper confidence bonus derived from a concentration bound.",
+      "notes": "Brown supplies the concentration inequality, not a bandit policy named BrownUCB. The archive corrects the inequality direction used for the optimistic comparator.",
+      "references": [
+        {
+          "key": "brown2007",
+          "role": "concentration_bound",
+          "locator": ""
+        },
+        {
+          "key": "tamkin2019",
+          "role": "algorithm_description",
+          "locator": "U-UCB comparator"
+        },
+        {
+          "key": "cvar2021",
+          "role": "implementation_source",
+          "locator": "CVaR baseline comparisons"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Brown_UCB"
+      ]
+    },
+    {
+      "name": "MARAB",
+      "setting": "risk",
+      "family": "optimism",
+      "module": "mab_library.policies.risk.optimism.cvar",
+      "legacy_module": "mab_library.policies.risk.cvar",
+      "relationship": "adaptation",
+      "description": "Historical optimistic empirical-CVaR confidence index labeled Marab.",
+      "notes": "The archived and maintained rule adds an exploration bonus. The original risk-averse MARAB subtracts a confidence term; this retained variant is not an exact reproduction of that algorithm.",
+      "references": [
+        {
+          "key": "marab2013",
+          "role": "building_block",
+          "locator": "Section 3, Equation (2), original subtractive rule"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Marab"
+      ]
+    },
+    {
+      "name": "CVaRUCB",
+      "setting": "risk",
+      "family": "optimism",
+      "module": "mab_library.policies.risk.optimism.cvar",
+      "legacy_module": "mab_library.policies.risk.cvar",
+      "relationship": "algorithm",
+      "description": "Distributionally optimistic CVaR index from a shifted empirical CDF.",
+      "notes": "Known support [0,1] by default. The maintained evaluator clips the optimistic CDF to valid probabilities, correcting an archived boundary error.",
+      "references": [
+        {
+          "key": "tamkin2019",
+          "role": "origin",
+          "locator": "Algorithm 1: CVaR-UCB"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "CVAR_UCB"
+      ]
+    },
+    {
+      "name": "CVaRRBSDA",
+      "setting": "risk",
+      "family": "subsampling",
+      "module": "mab_library.policies.risk.subsampling.cvar",
+      "legacy_module": "mab_library.policies.risk.cvar",
+      "relationship": "prototype",
+      "description": "Archived adaptation of random-block subsampling duels to empirical CVaR.",
+      "notes": "Optional upper_bonus controls the historical bounded-support bonus. A separate published CVaR-SDA guarantee is not asserted.",
+      "references": [
+        {
+          "key": "sda2020",
+          "role": "building_block",
+          "locator": ""
+        },
+        {
+          "key": "cvar2021",
+          "role": "building_block",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "CVAR_RB_SDA"
+      ]
+    },
+    {
+      "name": "UniformExploration",
+      "setting": "extreme",
+      "family": "exploration",
+      "module": "mab_library.policies.extreme.exploration.etc",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "baseline",
+      "description": "Deterministic round-robin allocation used as an extreme-reward baseline.",
+      "notes": "This differs from independently uniform random allocation; there is no unique research-paper origin.",
+      "references": [
+        {
+          "key": "extreme2022",
+          "role": "implementation_source",
+          "locator": "Experimental comparisons"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Uniform_Exploration"
+      ]
+    },
+    {
+      "name": "ExtremeExploreThenCommit",
+      "setting": "extreme",
+      "family": "exploration",
+      "module": "mab_library.policies.extreme.exploration.etc",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "baseline",
+      "description": "Explore each arm a fixed number of times, then commit using a supplied statistic.",
+      "notes": "The default statistic is the maximum. These generic baselines are not the QoMax-ETC algorithm unless its batch statistic is supplied.",
+      "references": [
+        {
+          "key": "extreme2022",
+          "role": "building_block",
+          "locator": "Explore-then-commit comparisons"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "ETC"
+      ]
+    },
+    {
+      "name": "SimpleExtremeETC",
+      "setting": "extreme",
+      "family": "exploration",
+      "module": "mab_library.policies.extreme.exploration.etc",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "baseline",
+      "description": "Explore each arm a fixed number of times, then commit using a supplied statistic.",
+      "notes": "The default statistic is the maximum. These generic baselines are not the QoMax-ETC algorithm unless its batch statistic is supplied.",
+      "references": [
+        {
+          "key": "extreme2022",
+          "role": "building_block",
+          "locator": "Explore-then-commit comparisons"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "simple_ETC"
+      ]
+    },
+    {
+      "name": "QoMaxETC",
+      "setting": "extreme",
+      "family": "exploration",
+      "module": "mab_library.policies.extreme.exploration.etc",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "algorithm",
+      "description": "Explore then commit using a quantile of independent batch maxima.",
+      "notes": "",
+      "references": [
+        {
+          "key": "extreme2022",
+          "role": "origin",
+          "locator": "QoMax-ETC"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "QoMax_ETC"
+      ]
+    },
+    {
+      "name": "MoMaxETC",
+      "setting": "extreme",
+      "family": "exploration",
+      "module": "mab_library.policies.extreme.exploration.etc",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "implementation_variant",
+      "description": "Median-of-maxima specialization of QoMaxETC.",
+      "notes": "MoMax is quantile 0.5 of the same block-maxima statistic, not a separate originating paper.",
+      "references": [
+        {
+          "key": "extreme2022",
+          "role": "building_block",
+          "locator": "Quantile-of-maxima construction"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "MoMax_ETC"
+      ]
+    },
+    {
+      "name": "QoMaxSDA",
+      "setting": "extreme",
+      "family": "subsampling",
+      "module": "mab_library.policies.extreme.subsampling.sda",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "algorithm",
+      "description": "Adaptive extreme-bandit subsampling with quantile-of-maxima comparisons.",
+      "notes": "Conceptual batch lengths and actual observations are tracked separately. Stopping within a batch still respects the pull horizon.",
+      "references": [
+        {
+          "key": "extreme2022",
+          "role": "origin",
+          "locator": "QoMax-SDA"
+        },
+        {
+          "key": "limited2021",
+          "role": "building_block",
+          "locator": "Last-block subsampling"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "QoMax_SDA"
+      ]
+    },
+    {
+      "name": "MoMaxSDA",
+      "setting": "extreme",
+      "family": "subsampling",
+      "module": "mab_library.policies.extreme.subsampling.sda",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "implementation_variant",
+      "description": "Median-of-maxima specialization of QoMaxSDA.",
+      "notes": "Uses quantile 0.5 in the shared QoMax-SDA implementation.",
+      "references": [
+        {
+          "key": "extreme2022",
+          "role": "building_block",
+          "locator": "QoMax-SDA"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "MoMax_SDA"
+      ]
+    },
+    {
+      "name": "MaxMedian",
+      "setting": "extreme",
+      "family": "order_statistics",
+      "module": "mab_library.policies.extreme.order_statistics.max_median",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "algorithm",
+      "description": "Extreme-reward exploration using robust order statistics.",
+      "notes": "",
+      "references": [
+        {
+          "key": "maxmedian2021",
+          "role": "origin",
+          "locator": "Max-Median"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "MaxMedian"
+      ]
+    },
+    {
+      "name": "ThresholdAscent",
+      "setting": "extreme",
+      "family": "optimism",
+      "module": "mab_library.policies.extreme.optimism.threshold",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "algorithm",
+      "description": "Adaptive global reward thresholds with exceedance-count confidence bounds.",
+      "notes": "",
+      "references": [
+        {
+          "key": "threshold2006",
+          "role": "origin",
+          "locator": "ThresholdAscent"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Threshold_Ascent"
+      ]
+    },
+    {
+      "name": "ExtremeHunter",
+      "setting": "extreme",
+      "family": "optimism",
+      "module": "mab_library.policies.extreme.optimism.pareto",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "algorithm",
+      "description": "Optimistic tail-index allocation under a second-order Pareto model.",
+      "notes": "Explicit tail, confidence and exploration parameters are part of the model. The implementation uses log-space calculations; arbitrary reward laws do not inherit Pareto-tail guarantees.",
+      "references": [
+        {
+          "key": "hunter2014",
+          "role": "origin",
+          "locator": ""
+        },
+        {
+          "key": "hunter2017",
+          "role": "analysis",
+          "locator": "Refined analysis and implementation details"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "ExtremeHunter"
+      ]
+    },
+    {
+      "name": "ExtremeETC",
+      "setting": "extreme",
+      "family": "optimism",
+      "module": "mab_library.policies.extreme.optimism.pareto",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "algorithm",
+      "description": "Explore then commit using the second-order Pareto tail index.",
+      "notes": "",
+      "references": [
+        {
+          "key": "hunter2017",
+          "role": "origin",
+          "locator": "ExtremeETC"
+        },
+        {
+          "key": "hunter2014",
+          "role": "building_block",
+          "locator": "ExtremeHunter tail index"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "ExtremeETC"
+      ]
+    },
+    {
+      "name": "SMAX",
+      "setting": "extreme",
+      "family": "subsampling",
+      "module": "mab_library.policies.extreme.subsampling.sda",
+      "legacy_module": "mab_library.policies.extreme.maxima",
+      "relationship": "prototype",
+      "description": "Local subsample-maximum adaptation of last-block SDA.",
+      "notes": "SMAX is explicitly described as a basic LB-SDA adaptation in the archived code; no standalone originating paper is assigned.",
+      "references": [
+        {
+          "key": "limited2021",
+          "role": "building_block",
+          "locator": "LB-SDA"
+        },
+        {
+          "key": "extreme2022",
+          "role": "implementation_source",
+          "locator": "Companion extreme-bandit experiments"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SMAX"
+      ]
+    },
+    {
+      "name": "SlidingWindowUCB",
+      "setting": "nonstationary",
+      "family": "optimism",
+      "module": "mab_library.policies.nonstationary.optimism.ucb",
+      "legacy_module": "mab_library.policies.nonstationary.forgetting",
+      "relationship": "algorithm",
+      "description": "UCB with global-window or exponentially discounted sufficient statistics.",
+      "notes": "Confidence functions and exploration budgets are configurable. The library’s log(effective sample size) default is a documented adaptation, not the paper’s exact exploration constants.",
+      "references": [
+        {
+          "key": "switching2011",
+          "role": "origin",
+          "locator": "SW-UCB and D-UCB"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SW_UCB"
+      ]
+    },
+    {
+      "name": "DiscountedUCB",
+      "setting": "nonstationary",
+      "family": "optimism",
+      "module": "mab_library.policies.nonstationary.optimism.ucb",
+      "legacy_module": "mab_library.policies.nonstationary.forgetting",
+      "relationship": "algorithm",
+      "description": "UCB with global-window or exponentially discounted sufficient statistics.",
+      "notes": "Confidence functions and exploration budgets are configurable. The library’s log(effective sample size) default is a documented adaptation, not the paper’s exact exploration constants.",
+      "references": [
+        {
+          "key": "switching2011",
+          "role": "origin",
+          "locator": "SW-UCB and D-UCB"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "D_UCB"
+      ]
+    },
+    {
+      "name": "SlidingWindowKLUCB",
+      "setting": "nonstationary",
+      "family": "optimism",
+      "module": "mab_library.policies.nonstationary.optimism.ucb",
+      "legacy_module": "mab_library.policies.nonstationary.forgetting",
+      "relationship": "adaptation",
+      "description": "Windowed or discounted KL-UCB combination.",
+      "notes": "Default divergence is Bernoulli by historical convention. These compositions are not assigned a separate single originating publication.",
+      "references": [
+        {
+          "key": "switching2011",
+          "role": "building_block",
+          "locator": "Window/discount mechanisms"
+        },
+        {
+          "key": "klucb2011",
+          "role": "building_block",
+          "locator": "KL confidence inversion"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SW_klUCB"
+      ]
+    },
+    {
+      "name": "DiscountedKLUCB",
+      "setting": "nonstationary",
+      "family": "optimism",
+      "module": "mab_library.policies.nonstationary.optimism.ucb",
+      "legacy_module": "mab_library.policies.nonstationary.forgetting",
+      "relationship": "adaptation",
+      "description": "Windowed or discounted KL-UCB combination.",
+      "notes": "Default divergence is Bernoulli by historical convention. These compositions are not assigned a separate single originating publication.",
+      "references": [
+        {
+          "key": "switching2011",
+          "role": "building_block",
+          "locator": "Window/discount mechanisms"
+        },
+        {
+          "key": "klucb2011",
+          "role": "building_block",
+          "locator": "KL confidence inversion"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "D_klUCB"
+      ]
+    },
+    {
+      "name": "SlidingWindowThompsonSampling",
+      "setting": "nonstationary",
+      "family": "sampling",
+      "module": "mab_library.policies.nonstationary.sampling.thompson",
+      "legacy_module": "mab_library.policies.nonstationary.forgetting",
+      "relationship": "algorithm",
+      "description": "Thompson sampling based on observations in the last global window.",
+      "notes": "Supports Beta–Bernoulli and known-variance Gaussian posteriors. The Gaussian default is an archived specialization; choose the posterior and prior explicitly for a particular paper model.",
+      "references": [
+        {
+          "key": "window2020",
+          "role": "origin",
+          "locator": ""
+        },
+        {
+          "key": "thompson1933",
+          "role": "building_block",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "SW_TS",
+        "SW_TS_gaussian"
+      ]
+    },
+    {
+      "name": "DiscountedThompsonSampling",
+      "setting": "nonstationary",
+      "family": "sampling",
+      "module": "mab_library.policies.nonstationary.sampling.thompson",
+      "legacy_module": "mab_library.policies.nonstationary.forgetting",
+      "relationship": "adaptation",
+      "description": "Thompson sampling with discounted observation counts and sums.",
+      "notes": "The supplied base prior stays fixed while observations decay. This distinction matters relative to versions that discount prior parameters as well; Gaussian and Beta–Bernoulli choices are explicit.",
+      "references": [
+        {
+          "key": "discounted2017",
+          "role": "building_block",
+          "locator": "Discounted Thompson sampling"
+        },
+        {
+          "key": "thompson1933",
+          "role": "building_block",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "DTS",
+        "DTS_gaussian"
+      ]
+    },
+    {
+      "name": "EXP3S",
+      "setting": "nonstationary",
+      "family": "adversarial",
+      "module": "mab_library.policies.nonstationary.adversarial.exp3",
+      "legacy_module": "mab_library.policies.nonstationary.adversarial",
+      "relationship": "algorithm",
+      "description": "Exponential weights with fixed share for a changing best arm.",
+      "notes": "Requires bounded learning rewards, [0,1] by default. Share, learning rate and exploration are explicit inputs.",
+      "references": [
+        {
+          "key": "exp32002",
+          "role": "origin",
+          "locator": "Section 8: Exp3.S"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "EXP3S"
+      ]
+    },
+    {
+      "name": "RestartedEXP3",
+      "setting": "nonstationary",
+      "family": "adversarial",
+      "module": "mab_library.policies.nonstationary.adversarial.exp3",
+      "legacy_module": "mab_library.policies.nonstationary.adversarial",
+      "relationship": "algorithm",
+      "description": "Periodically restarted exponential-weights bandit.",
+      "notes": "The restart period and exploration determine the variation-budget tuning; every restart-boundary pull is counted.",
+      "references": [
+        {
+          "key": "rexp32014",
+          "role": "origin",
+          "locator": "Rexp3"
+        },
+        {
+          "key": "exp32002",
+          "role": "building_block",
+          "locator": "Exp3"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "REXP3"
+      ]
+    },
+    {
+      "name": "CUSUMUCB",
+      "setting": "nonstationary",
+      "family": "optimism",
+      "module": "mab_library.policies.nonstationary.optimism.detection",
+      "legacy_module": "mab_library.policies.nonstationary.detection",
+      "relationship": "adaptation",
+      "description": "Per-arm CUSUM detection followed by reset of the affected arm’s UCB learning state.",
+      "notes": "The library exposes warmup, drift and threshold directly and accepts bounded rewards. This local specialization is not a claim to reproduce every detector calibration in the paper.",
+      "references": [
+        {
+          "key": "cusum2018",
+          "role": "origin",
+          "locator": "CUSUM-UCB / CD-UCB framework"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "CUSUM"
+      ]
+    },
+    {
+      "name": "MonitoredUCB",
+      "setting": "nonstationary",
+      "family": "optimism",
+      "module": "mab_library.policies.nonstationary.optimism.detection",
+      "legacy_module": "mab_library.policies.nonstationary.detection",
+      "relationship": "algorithm",
+      "description": "Periodic monitoring and a two-half-window change detector with global restart.",
+      "notes": "Monitoring frequency, even window length and detection threshold are explicit. Audit counts are preserved across learning resets.",
+      "references": [
+        {
+          "key": "monitor2019",
+          "role": "origin",
+          "locator": "M-UCB"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "M_UCB"
+      ]
+    },
+    {
+      "name": "SlidingWindowSDA",
+      "setting": "nonstationary",
+      "family": "subsampling",
+      "module": "mab_library.policies.nonstationary.subsampling.sda",
+      "legacy_module": "mab_library.policies.nonstationary.subsampling",
+      "relationship": "algorithm",
+      "description": "Global-window last-block subsampling with eligible-leader and diversity rules.",
+      "notes": "",
+      "references": [
+        {
+          "key": "limited2021",
+          "role": "origin",
+          "locator": "Section 4: SW-LB-SDA"
+        }
+      ],
+      "variants": [
+        {
+          "name": "diversity=False",
+          "relationship": "historical baseline",
+          "references": [
+            "limited2021"
+          ],
+          "notes": "SW-LB-SDA baseline without diversity."
+        },
+        {
+          "name": "random_blocks=True, diversity=False",
+          "relationship": "historical variant",
+          "references": [
+            "sda2020",
+            "limited2021"
+          ],
+          "notes": "Windowed RB-SDA comparison rule."
+        }
+      ],
+      "historical_names": [
+        "LB_SDA",
+        "LB_SDA_baseline",
+        "RB_SDA"
+      ]
+    },
+    {
+      "name": "ForgettingIndexPolicy",
+      "setting": "nonstationary",
+      "family": "exploration",
+      "module": "mab_library.policies.nonstationary.exploration.index",
+      "legacy_module": "mab_library.policies.nonstationary.forgetting",
+      "relationship": "framework",
+      "description": "Generic callback adapter operating on forgetting statistics.",
+      "notes": "The user-supplied index defines the policy; this adapter is not a separately published algorithm.",
+      "references": [
+        {
+          "key": "switching2011",
+          "role": "building_block",
+          "locator": "Windowed and discounted estimates"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Index_Policy",
+        "Index_Policy_Discount"
+      ]
+    },
+    {
+      "name": "InformationDirectedSampling",
+      "setting": "bayesian",
+      "family": "information",
+      "module": "mab_library.policies.bayesian.information.ids",
+      "legacy_module": "mab_library.policies.bayesian.ids",
+      "relationship": "algorithm",
+      "description": "Choose actions by balancing squared posterior expected regret and information gain.",
+      "notes": "BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.",
+      "references": [
+        {
+          "key": "ids2018",
+          "role": "origin",
+          "locator": "Information ratio, variance surrogate and finite-model algorithms"
+        }
+      ],
+      "variants": [],
+      "historical_names": []
+    },
+    {
+      "name": "BernoulliIDS",
+      "setting": "bayesian",
+      "family": "information",
+      "module": "mab_library.policies.bayesian.information.ids",
+      "legacy_module": "mab_library.policies.bayesian.ids",
+      "relationship": "algorithm",
+      "description": "Choose actions by balancing squared posterior expected regret and information gain.",
+      "notes": "BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.",
+      "references": [
+        {
+          "key": "ids2018",
+          "role": "origin",
+          "locator": "Information ratio, variance surrogate and finite-model algorithms"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "IDS_approx",
+        "IDS_sample",
+        "VIDS_sample"
+      ]
+    },
+    {
+      "name": "GaussianVIDS",
+      "setting": "bayesian",
+      "family": "information",
+      "module": "mab_library.policies.bayesian.information.ids",
+      "legacy_module": "mab_library.policies.bayesian.ids",
+      "relationship": "algorithm",
+      "description": "Choose actions by balancing squared posterior expected regret and information gain.",
+      "notes": "BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.",
+      "references": [
+        {
+          "key": "ids2018",
+          "role": "origin",
+          "locator": "Information ratio, variance surrogate and finite-model algorithms"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "VIDS_approx",
+        "VIDS_sample"
+      ]
+    },
+    {
+      "name": "FiniteModelIDS",
+      "setting": "bayesian",
+      "family": "information",
+      "module": "mab_library.policies.bayesian.information.ids",
+      "legacy_module": "mab_library.policies.bayesian.ids",
+      "relationship": "algorithm",
+      "description": "Choose actions by balancing squared posterior expected regret and information gain.",
+      "notes": "BernoulliIDS uses predictive mutual information; GaussianVIDS uses a variance surrogate. FiniteModelIDS is exact on explicit finite models. Sampling and grid integration are numerical approximations; deterministic ratio selection and permanent commitment are explicit variants, with commitment disabled by default.",
+      "references": [
+        {
+          "key": "ids2018",
+          "role": "origin",
+          "locator": "Information ratio, variance surrogate and finite-model algorithms"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "IDS"
+      ]
+    },
+    {
+      "name": "GPUCB",
+      "setting": "bayesian",
+      "family": "optimism",
+      "module": "mab_library.policies.bayesian.optimism.gp",
+      "legacy_module": "mab_library.policies.bayesian.knowledge",
+      "relationship": "adaptation",
+      "description": "Upper posterior confidence bound for independent Gaussian arms.",
+      "notes": "This is the diagonal-kernel/independent-arm specialization, not a general kernel GP implementation. Proper priors are required; tuned is an explicit historical heuristic.",
+      "references": [
+        {
+          "key": "gpucb2010",
+          "role": "origin",
+          "locator": "Finite-action GP-UCB"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "GPUCB",
+        "Tuned_GPUCB"
+      ]
+    },
+    {
+      "name": "GaussianKnowledgeGradient",
+      "setting": "bayesian",
+      "family": "knowledge_gradient",
+      "module": "mab_library.policies.bayesian.knowledge_gradient.knowledge",
+      "legacy_module": "mab_library.policies.bayesian.knowledge",
+      "relationship": "algorithm",
+      "description": "Online knowledge-gradient allocation with Gaussian beliefs.",
+      "notes": "optimized=True retains an archived KG* approximation with finite guards. It is not an exact implementation of every optimized KG policy.",
+      "references": [
+        {
+          "key": "kg2012",
+          "role": "origin",
+          "locator": "Online Gaussian KG"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "KG",
+        "KG_star"
+      ]
+    },
+    {
+      "name": "BernoulliKnowledgeGradient",
+      "setting": "bayesian",
+      "family": "knowledge_gradient",
+      "module": "mab_library.policies.bayesian.knowledge_gradient.knowledge",
+      "legacy_module": "mab_library.policies.bayesian.knowledge",
+      "relationship": "adaptation",
+      "description": "Beta–Bernoulli one-step knowledge-gradient adaptation.",
+      "notes": "The Bernoulli formula and optimized=True KG* approximation are retained from the archive. The Gaussian KG theorem is not attributed to this Bernoulli specialization.",
+      "references": [
+        {
+          "key": "kg2012",
+          "role": "building_block",
+          "locator": "Online knowledge-gradient principle"
+        },
+        {
+          "key": "ids2018",
+          "role": "implementation_source",
+          "locator": "Bayesian comparison methods"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Approx_KG_star",
+        "KG"
+      ]
+    },
+    {
+      "name": "LinearThompsonSampling",
+      "setting": "linear",
+      "family": "sampling",
+      "module": "mab_library.policies.linear.sampling.thompson",
+      "legacy_module": "mab_library.policies.linear.gaussian",
+      "relationship": "adaptation",
+      "description": "Draw one shared Gaussian regression parameter and score all known action features.",
+      "notes": "Fixed action features and explicit proper Gaussian prior/noise variance. The default posterior scale does not automatically reproduce the paper’s frequentist variance inflation.",
+      "references": [
+        {
+          "key": "lints2013",
+          "role": "building_block",
+          "locator": "Linear Thompson sampling"
+        },
+        {
+          "key": "thompson1933",
+          "role": "building_block",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "TS"
+      ]
+    },
+    {
+      "name": "LinearUCB",
+      "setting": "linear",
+      "family": "optimism",
+      "module": "mab_library.policies.linear.optimism.gaussian",
+      "legacy_module": "mab_library.policies.linear.gaussian",
+      "relationship": "algorithm",
+      "description": "Ridge linear prediction plus alpha times its posterior/design standard deviation.",
+      "notes": "Uses known fixed features. The constant alpha is explicit; a data-dependent theoretical confidence schedule is not inferred automatically.",
+      "references": [
+        {
+          "key": "linucb2010",
+          "role": "origin",
+          "locator": "LinUCB"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "LinUCB"
+      ]
+    },
+    {
+      "name": "LinearBayesUCB",
+      "setting": "linear",
+      "family": "optimism",
+      "module": "mab_library.policies.linear.optimism.gaussian",
+      "legacy_module": "mab_library.policies.linear.gaussian",
+      "relationship": "adaptation",
+      "description": "Posterior-quantile optimism with a shared linear Gaussian posterior.",
+      "notes": "The finite-action quantile schedule is the library’s explicit specialization of Bayes-UCB.",
+      "references": [
+        {
+          "key": "bayesucb2012",
+          "role": "building_block",
+          "locator": "Posterior quantiles and linear models"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "BayesUCB"
+      ]
+    },
+    {
+      "name": "LinearGPUCB",
+      "setting": "linear",
+      "family": "optimism",
+      "module": "mab_library.policies.linear.optimism.gaussian",
+      "legacy_module": "mab_library.policies.linear.gaussian",
+      "relationship": "adaptation",
+      "description": "GP-UCB-style optimism from a shared finite-dimensional linear posterior.",
+      "notes": "This is the linear-kernel specialization with known fixed features; tuned retains a historical exploration heuristic.",
+      "references": [
+        {
+          "key": "gpucb2010",
+          "role": "building_block",
+          "locator": "Linear kernel specialization"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "GPUCB",
+        "Tuned_GPUCB"
+      ]
+    },
+    {
+      "name": "LinearVIDS",
+      "setting": "linear",
+      "family": "information",
+      "module": "mab_library.policies.linear.information.ids",
+      "legacy_module": "mab_library.policies.linear.gaussian",
+      "relationship": "algorithm",
+      "description": "Variance-based information-directed allocation using shared-parameter posterior draws.",
+      "notes": "Draws reflect correlations across arms. Monte Carlo moments, deterministic/randomized allocation and optional commitment are explicit.",
+      "references": [
+        {
+          "key": "ids2018",
+          "role": "origin",
+          "locator": "Variance-based IDS; linear models"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "VIDS_sample"
+      ]
+    },
+    {
+      "name": "RevenueBanditPolicy",
+      "setting": "revenue",
+      "family": "optimism",
+      "module": "mab_library.policies.revenue.optimism.allocation",
+      "legacy_module": "mab_library.policies.revenue.allocation",
+      "relationship": "adaptation",
+      "description": "Pure base-bandit allocation using a supplied revenue estimator.",
+      "notes": "This supplies the exploitation component of RGB. On its own it does not enforce per-arm revenue constraints.",
+      "references": [
+        {
+          "key": "revenue2024",
+          "role": "building_block",
+          "locator": "RGB base bandit"
+        },
+        {
+          "key": "klucb2011",
+          "role": "building_block",
+          "locator": ""
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "Bandit"
+      ]
+    },
+    {
+      "name": "FairRevenuePolicy",
+      "setting": "revenue",
+      "family": "optimism",
+      "module": "mab_library.policies.revenue.optimism.allocation",
+      "legacy_module": "mab_library.policies.revenue.allocation",
+      "relationship": "algorithm",
+      "description": "Combine a minimum-revenue target allocation with a base-bandit exploitation rule.",
+      "notes": "MinimumRevenueAllocation is the shared target-allocation component, not a standalone full policy. The default greedy target corresponds to the SGOC-style rule.",
+      "references": [
+        {
+          "key": "revenue2024",
+          "role": "origin",
+          "locator": "Algorithm 1 (RGB); DOC, SGOC and SPOC target allocations"
+        }
+      ],
+      "variants": [
+        {
+          "name": "DOC-style target",
+          "relationship": "published target rule",
+          "references": [
+            "revenue2024"
+          ],
+          "notes": "Use a UCB/KL-UCB target RevenueEstimator."
+        },
+        {
+          "name": "SGOC-style target (default)",
+          "relationship": "published target rule",
+          "references": [
+            "revenue2024"
+          ],
+          "notes": "Use greedy target estimates."
+        },
+        {
+          "name": "SPOC-style target",
+          "relationship": "published target rule",
+          "references": [
+            "revenue2024"
+          ],
+          "notes": "Use LCB/KL-LCB target estimates and normalize=False to attempt optimistic fallback."
+        }
+      ],
+      "historical_names": [
+        "FairBandit"
+      ]
+    },
+    {
+      "name": "RevenueETC",
+      "setting": "revenue",
+      "family": "exploration",
+      "module": "mab_library.policies.revenue.exploration.etc",
+      "legacy_module": "mab_library.policies.revenue.allocation",
+      "relationship": "algorithm",
+      "description": "Four-phase revenue explore-then-commit rule with separate estimation phases.",
+      "notes": "Phase counts, initialization and fixed horizon are explicit; consult the migration notes for historical corrections.",
+      "references": [
+        {
+          "key": "revenue2024",
+          "role": "origin",
+          "locator": "Section 4.2 and Appendix B.4: phase-based SGOC"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "ETC"
+      ]
+    },
+    {
+      "name": "AnytimeRevenueETC",
+      "setting": "revenue",
+      "family": "exploration",
+      "module": "mab_library.policies.revenue.exploration.etc",
+      "legacy_module": "mab_library.policies.revenue.allocation",
+      "relationship": "prototype",
+      "description": "Historical anytime mixture of revenue-estimation and exploitation phases.",
+      "notes": "ETCAnytime from the companion source is retained; it is not identified with the fixed-horizon P-SGOC theorem.",
+      "references": [
+        {
+          "key": "revenue2024",
+          "role": "building_block",
+          "locator": "Greedy target allocation and phased RGB"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "ETCAnytime"
+      ]
+    },
+    {
+      "name": "LagrangeBwK",
+      "setting": "revenue",
+      "family": "primal_dual",
+      "module": "mab_library.policies.revenue.primal_dual.allocation",
+      "legacy_module": "mab_library.policies.revenue.allocation",
+      "relationship": "adaptation",
+      "description": "Noncontextual covering specialization of the LagrangeCBwLC primal–dual framework.",
+      "notes": "Default uses EXP3.P, Hedge, a time resource and normalized payoffs. The class name is historical: covering requires the later Slivkins framework. eta uses a documented budget-dependent regret proxy, not a finite-sample certificate.",
+      "references": [
+        {
+          "key": "lagrange2023",
+          "role": "origin",
+          "locator": "Section 3, Equation (3.1), Algorithm 1"
+        },
+        {
+          "key": "bwk2022",
+          "role": "building_block",
+          "locator": "Original packing-only LagrangeBwK framework"
+        }
+      ],
+      "variants": [
+        {
+          "name": "variant=\"archived\"",
+          "relationship": "historical adaptation",
+          "references": [
+            "revenue2024"
+          ],
+          "notes": "Preserves the original fairbandits equations, including the discrepancies identified in docs/revenue-paper-audit.md."
+        }
+      ],
+      "historical_names": [
+        "LagrangeBwK"
+      ]
+    },
+    {
+      "name": "BanditQ",
+      "setting": "revenue",
+      "family": "primal_dual",
+      "module": "mab_library.policies.revenue.primal_dual.allocation",
+      "legacy_module": "mab_library.policies.revenue.allocation",
+      "relationship": "algorithm",
+      "description": "Virtual revenue queues coupled to adaptive scale-free bandit learning.",
+      "notes": "Uses V=sqrt(horizon) and [0,1] library rewards. Independent update checks match the author’s MATLAB implementation; this is not a per-round revenue guarantee.",
+      "references": [
+        {
+          "key": "banditq2024",
+          "role": "origin",
+          "locator": "Appendix G, Algorithm 2: bandit feedback"
+        },
+        {
+          "key": "scalefree2022",
+          "role": "building_block",
+          "locator": "Scale-free log-barrier FTRL"
+        }
+      ],
+      "variants": [],
+      "historical_names": [
+        "BanditQ"
+      ]
+    }
+  ],
+  "related_work": [
+    {
+      "name": "Gaussian Thompson sampling with unknown variances",
+      "references": [
+        "honda2014"
+      ],
+      "implemented": false,
+      "notes": "Honda and Takemura (2014) is the relevant prior-sensitive multiparameter analysis. No Student-t/Normal–Inverse-Gamma posterior is currently implemented; GaussianThompsonSampling accepts known observation variances only."
+    }
+  ]
+}

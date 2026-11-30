@@ -1,5 +1,11 @@
 # Extended objectives and models
 
+For individual policy citations and canonical imports, use the setting READMEs:
+[CVaR](policies/risk/README.md), [extreme](policies/extreme/README.md),
+[nonstationary](policies/nonstationary/README.md), [Bayesian](policies/bayesian/README.md),
+[linear](policies/linear/README.md), and [revenue](policies/revenue/README.md).
+The [global catalog](policies/README.md) explains attribution labels.
+
 ## CVaR
 
 `lower_cvar(values, alpha, weights=None)` computes the mean of the worst alpha
@@ -164,7 +170,7 @@ Finite-horizon experiments do not establish unconditional revenue guarantees.
 
 ## Extension points
 
-Confidence policies accept a confidence component; TS/IDS take posterior models;
+Optimism policies accept a confidence component; TS/IDS take posterior models;
 DS takes anchors/empirical representations; IMED/MED take mean or empirical
 per-observation divergences. Forgetting statistics, linear posteriors, optimal-arm
 moments and revenue estimators are separate reusable components.
