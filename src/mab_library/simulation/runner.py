@@ -24,6 +24,17 @@ def run(
     streams, and NumPy's global random state is never used. Policies retain
     their final learned state; result logs are owned by the returned object.
     """
+    actions, rewards = collect(environment, policy, horizon, seed=seed)
+    return SimulationResult(
+        actions=actions,
+        rewards=rewards,
+        pseudo_regret=cumulative_pseudo_regret(actions, environment.means),
+        seed=seed,
+    )
+
+
+def collect(environment, policy, horizon, *, seed=None, record=None):
+    """Shared pull-budget engine; objective-specific runners own evaluation."""
     horizon = integer(horizon, "horizon")
     if policy.n_arms != environment.n_arms:
         raise ValueError("policy and environment must have the same number of arms")
@@ -35,6 +46,8 @@ def run(
 
     actions = np.empty(horizon, dtype=np.int64)
     rewards = np.empty(horizon, dtype=float)
+    if callable(getattr(environment, "reset", None)):
+        environment.reset()
     policy.reset()
     for t in range(horizon):
         arm = policy.select(policy_rng)
@@ -42,10 +55,6 @@ def run(
         policy.update(arm, reward)
         actions[t] = arm
         rewards[t] = reward
-
-    return SimulationResult(
-        actions=actions,
-        rewards=rewards,
-        pseudo_regret=cumulative_pseudo_regret(actions, environment.means),
-        seed=seed,
-    )
+        if record is not None:
+            record(t, arm, reward, policy)
+    return actions, rewards

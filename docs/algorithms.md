@@ -232,6 +232,6 @@ rewards and cumulative rewards are separate. Exactly tied indices use the
 policy's explicit Generator.
 
 The maintained scope here is stationary, independent-arm mean reward bandits.
-IDS/VIDS and knowledge-gradient research, structured models, nonstationarity,
-CVaR, extreme and revenue objectives remain separate extensions. Their reward
-laws are available now; their objectives are not silently treated as mean regret.
+Implemented IDS/VIDS, knowledge gradient, structured models, nonstationarity,
+CVaR, extreme and revenue objectives are described in [extensions](extensions.md).
+They use explicit objective runners and model inputs.

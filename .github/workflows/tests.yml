@@ -41,6 +41,10 @@ jobs:
         run: >-
           python experiments/stationary_families/run.py --horizon 30 --runs 2
           --output "$RUNNER_TEMP/stationary-families"
+      - name: Run extension comparisons
+        run: >-
+          python experiments/extensions/run.py --horizon 30 --runs 2
+          --output "$RUNNER_TEMP/extensions"
       - name: Install wheel in a separate environment
         run: |
           python -m venv "$RUNNER_TEMP/wheel-env"

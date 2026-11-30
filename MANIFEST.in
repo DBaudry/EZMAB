@@ -1,0 +1,11 @@
+include README.md pyproject.toml THIRD_PARTY_NOTICES.md
+recursive-include LICENSES *.txt
+recursive-include src *.py *.typed
+recursive-include tests *.py *.json
+recursive-include docs *.md *.json
+recursive-include examples *.py
+recursive-include experiments *.py *.json *.md
+recursive-include tools *.py
+prune Context
+prune outputs
+global-exclude __pycache__ *.py[cod]

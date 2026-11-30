@@ -55,8 +55,7 @@ Counts/sums use O(K) state. Policies requiring raw observations enable optional
 O(T) per-arm histories. Gaussian TS and analytic KL policies do not store full
 histories. Empirical K-inf, Dirichlet dueling, bootstrap, finite-support TS and
 subsampling do. Quantile compression currently reduces the representation used
-for a draw, not retained history. Limited-memory methods will require an
-explicit bounded-history implementation.
+for a draw, not retained history. Limited-memory methods use separate bounded buffers rather than full histories.
 
 Round-based policies plan a leader and all challengers from one snapshot and
 queue the resulting pulls. `select` reads the next action; a successful matching
@@ -101,6 +100,31 @@ drivers; 2,000 pulls and 80 independent repetitions are the standard reproductio
 budget. Solver checks and automated smoke tests use smaller horizons.
 
 Structured observations, allocation vectors, changing environments, CVaR and
-extreme objectives need their own interfaces and comparators. They are not
-represented as aliases of this stationary mean-reward pipeline. `Context/`
-remains unchanged and excluded from package/test discovery.
+extreme objectives use dedicated environments, policy state and comparators.
+`Context/` remains unchanged and excluded from package/test discovery.
+
+## Objective and structure extensions
+
+`simulation.runner.collect` is the shared scalar pull-budget engine. Objective
+runners own references and metrics: `run_cvar`, `run_extreme`,
+`run_nonstationary` and `run_revenue`. They produce `ObjectiveResult`; repeated
+runs retain named metric arrays in `ObjectiveRepeatedResult`. None of these
+runners feeds reference parameters back to a policy.
+
+Forgetting counts/sums are separate from audit statistics. Global-window
+policies retain bounded `(arm,reward)` observations; discounted methods retain
+only sufficient statistics. Limited-memory SDA has bounded per-arm buffers and
+no full reward history. QoMax-SDA stores undominated suffix maxima and queues
+actual observations separately from conceptual batch sizes.
+
+IDS splits posterior moments, information gain, and allocation optimization.
+Finite-model IDS computes predictive information exactly. Linear methods own a
+shared Gaussian regression posterior and explicit action features. Allocation
+policies expose the probability vector used for the selected arm; revenue
+metrics record both reward and constraint shortfall. A sub-probability fair
+allocation is a component, completed by a full policy before sampling.
+
+The original stationary family paths remain stable. New `risk/`, `extreme/`,
+`nonstationary/`, `bayesian/`, `linear/` and `revenue/` policy packages isolate
+changes to objectives, model structure or learned state. They share statistical
+components, environments, the budget engine and result persistence.

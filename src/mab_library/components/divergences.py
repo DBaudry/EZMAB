@@ -129,13 +129,19 @@ class MomentKinf:
 
     @property
     def upper(self):
-        return np.inf if self.constraint.centered else float(self.constraint.inverse(self.constraint.bound))
+        return (
+            np.inf
+            if self.constraint.centered
+            else float(self.constraint.inverse(self.constraint.bound))
+        )
 
     def __call__(self, observations, target):
         try:
             import cvxpy as cp
         except ImportError:
-            raise ImportError("MomentKinf requires pip install 'mab-library[optimization]'") from None
+            raise ImportError(
+                "MomentKinf requires pip install 'mab-library[optimization]'"
+            ) from None
 
         x = np.asarray(observations, dtype=float)
         if x.ndim != 1 or not x.size or not np.all(np.isfinite(x)):
@@ -152,11 +158,46 @@ class MomentKinf:
             return np.inf
         lam, eta = cp.Variable(nonneg=True), cp.Variable(nonneg=True)
         q = c.power / (c.power - 1)
-        penalty = (c.power - 1) * c.power ** (-q) * cp.perspective(cp.power(lam, q), eta)
+        penalty = (
+            (c.power - 1) * c.power ** (-q) * cp.perspective(cp.power(lam, q), eta)
+        )
         positivity = 1 + lam * target - eta * c.bound - penalty
         terms = 1 + lam * (target - x) + eta * (c.h(x) - c.bound)
-        problem = cp.Problem(cp.Maximize(cp.sum(cp.log(terms)) / x.size), [positivity >= 0])
+        problem = cp.Problem(
+            cp.Maximize(cp.sum(cp.log(terms)) / x.size), [positivity >= 0]
+        )
         value = problem.solve(solver=self.solver)
         if problem.status not in (cp.OPTIMAL, cp.OPTIMAL_INACCURATE) or value is None:
             raise RuntimeError(f"moment K-inf solver failed: {problem.status}")
         return max(0.0, float(value))
+
+
+@dataclass(frozen=True)
+class AffineDivergence:
+    """Apply a mean divergence after an increasing affine reward transform.
+
+    Defaults give Rademacher KL by mapping [-1,1] to Bernoulli means [0,1].
+    """
+
+    divergence: object = BernoulliKL()
+    scale: float = 0.5
+    offset: float = 0.5
+
+    def __post_init__(self):
+        if finite_float(self.scale, "scale") <= 0:
+            raise ValueError("scale must be positive")
+        finite_float(self.offset, "offset")
+
+    @property
+    def upper(self):
+        return (getattr(self.divergence, "upper", np.inf) - self.offset) / self.scale
+
+    def validate(self, reward):
+        reward = finite_float(reward, "reward")
+        if hasattr(self.divergence, "validate"):
+            self.divergence.validate(self.scale * reward + self.offset)
+
+    def __call__(self, x, y):
+        return self.divergence(
+            self.scale * x + self.offset, self.scale * y + self.offset
+        )

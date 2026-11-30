@@ -1,0 +1,575 @@
+{
+  "horizon": 2000,
+  "runs": 80,
+  "seed": 42,
+  "problems": [
+    {
+      "name": "lower-tail",
+      "objective": "cvar",
+      "alpha": 0.2,
+      "arms": [
+        {
+          "distribution": "FiniteSupport",
+          "parameters": {
+            "values": [
+              0,
+              0.6
+            ],
+            "probabilities": [
+              0.1,
+              0.9
+            ]
+          }
+        },
+        {
+          "distribution": "FiniteSupport",
+          "parameters": {
+            "values": [
+              0.2,
+              1
+            ],
+            "probabilities": [
+              0.4,
+              0.6
+            ]
+          }
+        }
+      ],
+      "policies": [
+        {
+          "policy": "CVaRNPTS",
+          "parameters": {
+            "alpha": 0.2
+          }
+        },
+        {
+          "policy": "CVaRBootstrap",
+          "parameters": {
+            "alpha": 0.2
+          }
+        },
+        {
+          "policy": "BrownUCB",
+          "parameters": {
+            "alpha": 0.2
+          }
+        },
+        {
+          "policy": "MARAB",
+          "parameters": {
+            "alpha": 0.2
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "parameters": {
+            "alpha": 0.2
+          }
+        },
+        {
+          "policy": "CVaRRBSDA",
+          "parameters": {
+            "alpha": 0.2
+          }
+        },
+        {
+          "policy": "CVaRThompsonSampling",
+          "parameters": {
+            "values": [
+              0,
+              0.2,
+              0.6,
+              1
+            ],
+            "alpha": 0.2
+          }
+        }
+      ]
+    },
+    {
+      "name": "pareto-maxima",
+      "objective": "extreme",
+      "arms": [
+        {
+          "distribution": "Pareto",
+          "parameters": {
+            "shape": 2.0,
+            "scale": 1.0
+          }
+        },
+        {
+          "distribution": "Pareto",
+          "parameters": {
+            "shape": 1.5,
+            "scale": 1.0
+          }
+        }
+      ],
+      "policies": [
+        {
+          "policy": "UniformExploration",
+          "parameters": {}
+        },
+        {
+          "policy": "SimpleExtremeETC",
+          "parameters": {}
+        },
+        {
+          "policy": "MoMaxETC",
+          "parameters": {}
+        },
+        {
+          "policy": "QoMaxETC",
+          "parameters": {
+            "quantile": 0.8
+          }
+        },
+        {
+          "policy": "MaxMedian",
+          "parameters": {}
+        },
+        {
+          "policy": "ThresholdAscent",
+          "parameters": {}
+        },
+        {
+          "policy": "ExtremeHunter",
+          "parameters": {}
+        },
+        {
+          "policy": "ExtremeETC",
+          "parameters": {}
+        },
+        {
+          "policy": "SMAX",
+          "parameters": {}
+        },
+        {
+          "policy": "MoMaxSDA",
+          "parameters": {}
+        },
+        {
+          "policy": "QoMaxSDA",
+          "parameters": {
+            "quantile": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "switching-bernoulli",
+      "objective": "nonstationary",
+      "segments": [
+        {
+          "start_fraction": 0,
+          "arms": [
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.2
+              }
+            },
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.7
+              }
+            }
+          ]
+        },
+        {
+          "start_fraction": 0.5,
+          "arms": [
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.7
+              }
+            },
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.2
+              }
+            }
+          ]
+        }
+      ],
+      "policies": [
+        {
+          "policy": "SlidingWindowThompsonSampling",
+          "parameters": {
+            "window": 200,
+            "posterior": {
+              "component": "BetaBernoulliPosterior"
+            }
+          }
+        },
+        {
+          "policy": "DiscountedThompsonSampling",
+          "parameters": {
+            "discount": 0.99,
+            "posterior": {
+              "component": "BetaBernoulliPosterior"
+            }
+          }
+        },
+        {
+          "policy": "SlidingWindowUCB",
+          "parameters": {
+            "window": 200
+          }
+        },
+        {
+          "policy": "DiscountedUCB",
+          "parameters": {}
+        },
+        {
+          "policy": "SlidingWindowKLUCB",
+          "parameters": {}
+        },
+        {
+          "policy": "DiscountedKLUCB",
+          "parameters": {}
+        },
+        {
+          "policy": "EXP3S",
+          "parameters": {}
+        },
+        {
+          "policy": "RestartedEXP3",
+          "parameters": {}
+        },
+        {
+          "policy": "CUSUMUCB",
+          "parameters": {}
+        },
+        {
+          "policy": "MonitoredUCB",
+          "parameters": {}
+        },
+        {
+          "policy": "SlidingWindowSDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LimitedMemorySDA",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "name": "bayesian-bernoulli",
+      "objective": "mean",
+      "arms": [
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.2
+          }
+        },
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.7
+          }
+        }
+      ],
+      "policies": [
+        {
+          "policy": "BernoulliIDS",
+          "parameters": {
+            "samples": 256
+          }
+        }
+      ]
+    },
+    {
+      "name": "bayesian-gaussian",
+      "objective": "mean",
+      "arms": [
+        {
+          "distribution": "Gaussian",
+          "parameters": {
+            "mean": 0.0
+          }
+        },
+        {
+          "distribution": "Gaussian",
+          "parameters": {
+            "mean": 0.5
+          }
+        }
+      ],
+      "policies": [
+        {
+          "policy": "GaussianVIDS",
+          "parameters": {
+            "samples": 256
+          }
+        },
+        {
+          "policy": "GPUCB",
+          "parameters": {}
+        },
+        {
+          "policy": "GaussianKnowledgeGradient",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "name": "linear-gaussian",
+      "objective": "linear",
+      "features": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "theta": [
+        0.2,
+        0.8
+      ],
+      "policies": [
+        {
+          "policy": "LinearThompsonSampling",
+          "parameters": {
+            "features": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0.5,
+                0.5
+              ]
+            ]
+          }
+        },
+        {
+          "policy": "LinearUCB",
+          "parameters": {
+            "features": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0.5,
+                0.5
+              ]
+            ]
+          }
+        },
+        {
+          "policy": "LinearBayesUCB",
+          "parameters": {
+            "features": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0.5,
+                0.5
+              ]
+            ]
+          }
+        },
+        {
+          "policy": "LinearGPUCB",
+          "parameters": {
+            "features": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0.5,
+                0.5
+              ]
+            ]
+          }
+        },
+        {
+          "policy": "LinearVIDS",
+          "parameters": {
+            "features": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0.5,
+                0.5
+              ]
+            ],
+            "samples": 256
+          }
+        }
+      ]
+    },
+    {
+      "name": "finite-model",
+      "objective": "finite_model",
+      "likelihoods": [
+        [
+          [
+            0.8,
+            0.2
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ],
+        [
+          [
+            0.1,
+            0.9
+          ],
+          [
+            0.9,
+            0.1
+          ]
+        ]
+      ],
+      "outcomes": [
+        0,
+        1
+      ],
+      "model": 1,
+      "policies": [
+        {
+          "policy": "FiniteModelIDS",
+          "parameters": {
+            "likelihoods": [
+              [
+                [
+                  0.8,
+                  0.2
+                ],
+                [
+                  0.2,
+                  0.8
+                ]
+              ],
+              [
+                [
+                  0.1,
+                  0.9
+                ],
+                [
+                  0.9,
+                  0.1
+                ]
+              ]
+            ],
+            "outcomes": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "minimum-revenue",
+      "objective": "revenue",
+      "arms": [
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.2
+          }
+        },
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.7
+          }
+        }
+      ],
+      "minimum_revenues": [
+        0.05,
+        0.1
+      ],
+      "policies": [
+        {
+          "policy": "FairRevenuePolicy",
+          "parameters": {
+            "minimum_revenues": [
+              0.05,
+              0.1
+            ]
+          }
+        },
+        {
+          "policy": "LagrangeBwK",
+          "parameters": {
+            "minimum_revenues": [
+              0.05,
+              0.1
+            ]
+          }
+        },
+        {
+          "policy": "BanditQ",
+          "parameters": {
+            "minimum_revenues": [
+              0.05,
+              0.1
+            ]
+          }
+        },
+        {
+          "policy": "RevenueETC",
+          "parameters": {
+            "minimum_revenues": [
+              0.05,
+              0.1
+            ]
+          }
+        },
+        {
+          "policy": "AnytimeRevenueETC",
+          "parameters": {
+            "minimum_revenues": [
+              0.05,
+              0.1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

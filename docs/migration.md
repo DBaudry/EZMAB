@@ -68,11 +68,12 @@ The full historical experiment suites have not been executed or modified. Future
 | All historical `arms.py` reward types | [Distribution catalogue and legacy mappings](distributions.md) |
 
 Duplicate algorithm names and distribution-specific environment wrappers map to
-one maintained action rule with model components. Experimental `bandits_xp`
-sampler optimizations and broken aliases are not duplicated as independent
-public algorithms. IDS/VIDS, knowledge-gradient, linear/latent-model, windowed,
-CVaR, extreme and allocation policies remain in the extension inventory. Their
-reward distributions are available independently of their specialized objectives.
+one maintained action rule with model components. Experimental `bandits_xp` samplers map to their distinct maintained SDA
+implementations and explicit variants. The CVaR, extreme, nonstationary,
+IDS/knowledge-gradient, structured and allocation extensions are now implemented;
+[complete coverage](policy_coverage.md) records all 357 source entry points and
+intentional corrections. [Extension assumptions](extensions.md) define their
+objectives and approximation limits.
 
 ### Intentional fixes and explicit variants
 
@@ -148,3 +149,12 @@ bounded NPTS/RDS/SGB and Gaussian flat-prior TS/IMED/RDS/SGB. Results and standa
 errors are recorded in the [experiment guide](../experiments/stationary_families/README.md).
 This validates the pipeline and provides a small comparison; it is not a claim
 to reproduce every original figure.
+
+## Extended objectives milestone
+
+The full source audit, including the external SGB checkout, is recorded in
+[policy_inventory.json](policy_inventory.json). It resolves every executable
+policy entry point without importing the archives. New objective runners share
+the scalar budget engine while preserving different comparators. Existing frozen
+stationary traces remain unchanged. See [policy coverage](policy_coverage.md),
+[extension assumptions](extensions.md), and [release validation](release.md).

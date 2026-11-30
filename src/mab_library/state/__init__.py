@@ -2,5 +2,6 @@
 
 from .history import RewardHistory
 from .running import RunningStatistics
+from .maxima import SuffixMaxima
 
-__all__ = ["RunningStatistics", "RewardHistory"]
+__all__ = ["RunningStatistics", "RewardHistory", "SuffixMaxima"]

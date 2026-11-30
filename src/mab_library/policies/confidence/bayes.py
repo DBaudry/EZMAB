@@ -15,18 +15,24 @@ class BayesUCB(ThompsonSampling):
     must implement quantile(stats, probability) as well as validate/sample.
     """
 
-    def __init__(self, n_arms, *, posterior=None, schedule=None):
-        super().__init__(n_arms, posterior=posterior)
+    def __init__(self, n_arms, *, posterior=None, schedule=None, initial_pulls=1):
+        super().__init__(n_arms, posterior=posterior, initial_pulls=initial_pulls)
         if not callable(getattr(self.posterior, "quantile", None)):
-            raise TypeError("BayesUCB requires a posterior with quantile(stats, probability)")
+            raise TypeError(
+                "BayesUCB requires a posterior with quantile(stats, probability)"
+            )
         self.schedule = schedule or LogExploration()
 
     def select(self, rng):
-        arm = self._unpulled_arm()
+        arm = self._initial_arm()
         if arm is not None:
             return arm
-        budget = finite_float(self.schedule(self.stats.n_observations+1), "exploration budget")
+        budget = finite_float(
+            self.schedule(max(2, self.stats.n_observations + 1)), "exploration budget"
+        )
         if budget <= 0:
             raise ValueError("BayesUCB exploration budget must be positive")
         probability = min(np.nextafter(1.0, 0.0), -np.expm1(-budget))
-        return _random_argmax(np.asarray(self.posterior.quantile(self.stats, probability)), rng)
+        return _random_argmax(
+            np.asarray(self.posterior.quantile(self.stats, probability)), rng
+        )

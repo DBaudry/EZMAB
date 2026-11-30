@@ -9,15 +9,16 @@ from ..state import RunningStatistics
 
 
 def _random_argmax(values: NDArray[np.float64], rng: np.random.Generator) -> int:
+    values = np.asarray(values)
     return int(rng.choice(np.flatnonzero(values == values.max())))
 
 
 class Policy(ABC):
     """Choose one arm, then incorporate its observed reward.
 
-    The first interface covers sequential independent-arm policies. Structured
-    observations, allocations, and batched actions can add explicit interfaces
-    when those problem families are migrated.
+    Structured policies own their model state. Allocation policies sample one
+    arm from an explicit probability vector; batched policies queue individual
+    pulls so initialization and partial batches respect the same pull budget.
     """
 
     def __init__(self, n_arms: int, *, store_history: bool = False) -> None:

@@ -1,0 +1,179 @@
+"""Objective-specific results, repetitions and portable numeric persistence."""
+
+from dataclasses import dataclass
+import json
+from pathlib import Path
+
+import numpy as np
+
+from .._validation import integer
+from .runner import collect
+from .repeated import _software_metadata
+
+
+@dataclass(frozen=True)
+class ObjectiveResult:
+    actions: np.ndarray
+    rewards: np.ndarray
+    metrics: dict
+    objective: str
+    seed: int | None
+    settings: dict
+
+    @property
+    def running_maximum(self):
+        return np.maximum.accumulate(self.rewards)
+
+
+def run_cvar(environment, policy, horizon, *, seed=None):
+    if hasattr(policy, "risk_level") and policy.risk_level != environment.alpha:
+        raise ValueError("policy and environment CVaR levels differ")
+    actions, rewards = collect(environment, policy, horizon, seed=seed)
+    gaps = environment.cvars.max() - environment.cvars[actions]
+    return ObjectiveResult(
+        actions,
+        rewards,
+        {"cvar_pseudo_regret": np.cumsum(gaps)},
+        "lower_cvar",
+        seed,
+        {"alpha": environment.alpha, "reference_cvars": environment.cvars.tolist()},
+    )
+
+
+def run_extreme(environment, policy, horizon, *, seed=None):
+    actions, rewards = collect(environment, policy, horizon, seed=seed)
+    return ObjectiveResult(
+        actions,
+        rewards,
+        {"running_maximum": np.maximum.accumulate(rewards)},
+        "extreme",
+        seed,
+        {},
+    )
+
+
+def run_nonstationary(environment, policy, horizon, *, seed=None):
+    actions, rewards = collect(environment, policy, horizon, seed=seed)
+    gaps = np.array(
+        [
+            environment.means_at(t).max() - environment.means_at(t)[a]
+            for t, a in enumerate(actions)
+        ]
+    )
+    return ObjectiveResult(
+        actions,
+        rewards,
+        {"dynamic_pseudo_regret": np.cumsum(gaps)},
+        "nonstationary_mean",
+        seed,
+        {"change_points": list(environment.starts)},
+    )
+
+
+def run_revenue(environment, policy, horizon, *, seed=None):
+    allocations = []
+    actions, rewards = collect(
+        environment,
+        policy,
+        horizon,
+        seed=seed,
+        record=lambda t, a, r, p: allocations.append(p.last_allocation.copy()),
+    )
+    p = np.asarray(allocations).reshape(-1, environment.n_arms)
+    received = np.zeros((len(actions), environment.n_arms))
+    received[np.arange(len(actions)), actions] = rewards
+    cumulative = np.cumsum(received, axis=0)
+    shortfall = np.maximum(
+        0,
+        np.arange(1, len(actions) + 1)[:, None] * environment.minimum_revenues
+        - cumulative,
+    )
+    best = environment.oracle_allocation @ environment.means
+    metrics = {
+        "allocations": p,
+        "cumulative_revenue": cumulative,
+        "revenue_shortfall": shortfall,
+        "feasible_oracle_reward_gap": np.cumsum(best - p @ environment.means),
+    }
+    return ObjectiveResult(
+        actions,
+        rewards,
+        metrics,
+        "minimum_revenue",
+        seed,
+        {
+            "minimum_revenues": environment.minimum_revenues.tolist(),
+            "oracle_allocation": environment.oracle_allocation.tolist(),
+        },
+    )
+
+
+@dataclass(frozen=True)
+class ObjectiveRepeatedResult:
+    actions: np.ndarray
+    rewards: np.ndarray
+    metrics: dict
+    run_seeds: np.ndarray
+    seed: int
+    objective: str
+    settings: dict
+
+    def mean(self, metric):
+        return self.metrics[metric].mean(axis=0)
+
+    def standard_error(self, metric):
+        x = self.metrics[metric]
+        return (
+            x.std(axis=0, ddof=1) / np.sqrt(len(x))
+            if len(x) > 1
+            else np.full(x.shape[1:], np.nan)
+        )
+
+    def save(self, directory, *, metadata=None):
+        payload = {
+            "schema_version": 1,
+            "objective": self.objective,
+            "settings": self.settings,
+            "seed": self.seed,
+            "run_seeds": [int(s) for s in self.run_seeds],
+            "trajectory_axes": ["repetition", "pull"],
+            "software": _software_metadata(),
+            "experiment": metadata or {},
+        }
+        serialized = json.dumps(payload, indent=2, allow_nan=False) + "\n"
+        directory = Path(directory)
+        directory.mkdir(parents=True)
+        np.savez_compressed(
+            directory / "trajectories.npz",
+            actions=self.actions,
+            rewards=self.rewards,
+            run_seeds=self.run_seeds,
+            **self.metrics,
+        )
+        (directory / "metadata.json").write_text(serialized)
+        return directory
+
+
+def run_objective_repeated(
+    runner, environment, policy_factory, horizon, repetitions, *, seed=0
+):
+    repetitions = integer(repetitions, "repetitions", minimum=1)
+    seed = integer(seed, "seed")
+    seeds = np.array(
+        [
+            s.generate_state(1, dtype=np.uint64)[0]
+            for s in np.random.SeedSequence(seed).spawn(repetitions)
+        ]
+    )
+    results = [
+        runner(environment, policy_factory(), horizon, seed=int(s)) for s in seeds
+    ]
+    return ObjectiveRepeatedResult(
+        np.stack([r.actions for r in results]),
+        np.stack([r.rewards for r in results]),
+        {k: np.stack([r.metrics[k] for r in results]) for k in results[0].metrics},
+        seeds,
+        seed,
+        results[0].objective,
+        results[0].settings,
+    )

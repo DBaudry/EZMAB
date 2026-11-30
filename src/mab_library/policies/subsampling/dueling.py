@@ -19,17 +19,22 @@ class BESA(Policy):
         histories = [np.asarray(self.stats.history.values(k)) for k in (i, j)]
         counts = np.array([len(x) for x in histories])
         larger = _random_argmax(counts, rng)
-        histories[larger] = rng.choice(histories[larger], size=int(counts.min()), replace=False)
+        histories[larger] = rng.choice(
+            histories[larger], size=int(counts.min()), replace=False
+        )
         return (i, j)[_random_argmax(np.array([x.mean() for x in histories]), rng)]
 
     def select(self, rng):
-        if self.stats.n_observations < self.n_arms*self.initial_pulls:
+        if self.stats.n_observations < self.n_arms * self.initial_pulls:
             return self.stats.n_observations % self.n_arms
         candidates = list(range(self.n_arms))
         while len(candidates) > 1:
             rng.shuffle(candidates)
             winners = [candidates[-1]] if len(candidates) % 2 else []
-            winners.extend(self.duel(candidates[i], candidates[i+1], rng) for i in range(0, len(candidates)-1, 2))
+            winners.extend(
+                self.duel(candidates[i], candidates[i + 1], rng)
+                for i in range(0, len(candidates) - 1, 2)
+            )
             candidates = winners
         return candidates[0]
 
@@ -44,20 +49,33 @@ class _RoundComparison(_SDA):
         pass
 
     def _wins(self, arm, leader, rng):
-        return self.stats.means[arm] >= self._leader_block_mean(leader, int(self.stats.counts[arm]), rng)
+        return self.stats.means[arm] >= self._leader_block_mean(
+            leader, int(self.stats.counts[arm]), rng
+        )
 
     def _plan_round(self, rng):
         leader = self._choose_leader(rng)
-        threshold = 0 if self.forced_exploration is None else finite_float(
-            self.forced_exploration(self.round_number+1), "forced exploration")
+        threshold = (
+            0
+            if self.forced_exploration is None
+            else finite_float(
+                self.forced_exploration(self.round_number + 1), "forced exploration"
+            )
+        )
         if threshold < 0:
             raise ValueError("forced exploration must be nonnegative")
         self._prepare(leader)
         winners = []
         for arm in range(self.n_arms):
-            if arm == leader or (not self.compare_equal_counts and self.stats.counts[arm] >= self.stats.counts[leader]):
+            if arm == leader or (
+                not self.compare_equal_counts
+                and self.stats.counts[arm] >= self.stats.counts[leader]
+            ):
                 continue
-            forced = self.stats.counts[arm] < self.stats.counts[leader] and self.stats.counts[arm] < threshold
+            forced = (
+                self.stats.counts[arm] < self.stats.counts[leader]
+                and self.stats.counts[arm] < threshold
+            )
             if forced or self._wins(arm, leader, rng):
                 winners.append(arm)
         if winners:
@@ -78,19 +96,40 @@ class SSMC(_RoundComparison):
 
     compare_equal_counts = True
 
-    def __init__(self, n_arms, *, forced_exploration=sqrt_log_exploration):
+    def __init__(
+        self,
+        n_arms,
+        *,
+        forced_exploration=sqrt_log_exploration,
+        bernoulli_shortcut=False,
+    ):
         super().__init__(n_arms, forced_exploration=forced_exploration)
+        self.bernoulli_shortcut = bool(bernoulli_shortcut)
 
     def _prepare(self, leader):
         self._same_leader = leader == self.leader
         self._comparison_leader = leader
+
+    def _wins(self, arm, leader, rng):
+        if (
+            self.bernoulli_shortcut
+            and self._same_leader
+            and self.stats.history.values(leader)[-1] == 1
+        ):
+            return False
+        return super()._wins(arm, leader, rng)
+
+    def update(self, arm, reward):
+        if self.bernoulli_shortcut and reward not in (0, 1):
+            raise ValueError("Bernoulli SSMC shortcut requires binary rewards")
+        super().update(arm, reward)
 
     def _leader_block_mean(self, leader, size, rng):
         x = np.asarray(self.stats.history.values(leader))
         if self._same_leader:
             return float(x[-size:].mean())
         sums = np.concatenate(([0.0], np.cumsum(x)))
-        return float(np.min((sums[size:]-sums[:-size])/size))
+        return float(np.min((sums[size:] - sums[:-size]) / size))
 
 
 class SSMCStar(SSMC):
@@ -100,7 +139,7 @@ class SSMCStar(SSMC):
         if self._same_leader:
             return super()._leader_block_mean(leader, size, rng)
         x = np.asarray(self.stats.history.values(leader))
-        return float(x[:len(x)//size*size].reshape(-1, size).mean(axis=1).min())
+        return float(x[: len(x) // size * size].reshape(-1, size).mean(axis=1).min())
 
 
 class WRSDA(_RoundComparison):
@@ -128,7 +167,7 @@ class IBSDA(_RoundComparison):
         size = int(self.stats.counts[arm])
         mask = self._available.get(arm, np.ones(n, dtype=bool))
         if len(mask) < n:
-            mask = np.append(mask, np.ones(n-len(mask), dtype=bool))
+            mask = np.append(mask, np.ones(n - len(mask), dtype=bool))
         if mask.sum() < size:
             mask[:] = True
         indices = rng.choice(np.flatnonzero(mask), size=size, replace=False)
@@ -156,8 +195,8 @@ class LDSSDA(_RoundComparison):
 
     def _leader_block_mean(self, leader, size, rng):
         x = np.asarray(self.stats.history.values(leader))
-        start = int(self._fraction*len(x))
-        return float(x[(start+np.arange(size)) % len(x)].mean())
+        start = int(self._fraction * len(x))
+        return float(x[(start + np.arange(size)) % len(x)].mean())
 
     def reset(self):
         super().reset()

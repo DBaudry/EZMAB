@@ -41,12 +41,13 @@ class PHE(Policy):
     law explicitly when using another reward scale.
     """
 
-    def __init__(self, n_arms, a=2.0, *, perturbation=None):
+    def __init__(self, n_arms, a=2.0, *, perturbation=None, artificial_offset=1):
         super().__init__(n_arms)
         self.a = finite_float(a, "a")
         if self.a < 0:
             raise ValueError("a must be nonnegative")
         self.perturbation = perturbation or Bernoulli(0.5)
+        self.artificial_offset = integer(artificial_offset, "artificial_offset")
 
     def select(self, rng):
         arm = self._unpulled_arm()
@@ -54,8 +55,10 @@ class PHE(Policy):
             return arm
         indices = []
         for n, total in zip(self.stats.counts, self.stats.reward_sums):
-            m = int(self.a*n)+1
-            indices.append((total+np.sum(self.perturbation.sample(rng, size=m)))/(n+m))
+            m = int(self.a * n) + self.artificial_offset
+            indices.append(
+                (total + np.sum(self.perturbation.sample(rng, size=m))) / (n + m)
+            )
         return _random_argmax(np.asarray(indices), rng)
 
 
@@ -82,16 +85,22 @@ class ReBoot(Policy):
         draws = []
         for arm, mean in enumerate(self.stats.means):
             x = np.asarray(self.stats.history.values(arm))
-            m = len(x)+2
-            e = np.append(x-mean, [np.sqrt(m)*self.sigma, -np.sqrt(m)*self.sigma])
+            m = len(x) + 2
+            e = np.append(x - mean, [np.sqrt(m) * self.sigma, -np.sqrt(m) * self.sigma])
             if self.gaussian:
-                draw = rng.normal(0, np.linalg.norm(e)/m)
+                draw = rng.normal(0, np.linalg.norm(e) / m)
             else:
-                w = rng.normal(size=m) if self.weights is None else np.asarray(self.weights(rng, m))
+                w = (
+                    rng.normal(size=m)
+                    if self.weights is None
+                    else np.asarray(self.weights(rng, m))
+                )
                 if w.shape != e.shape or not np.all(np.isfinite(w)):
-                    raise ValueError("weights must return a finite vector of the requested length")
-                draw = np.mean(e*w)
-            draws.append(mean+draw)
+                    raise ValueError(
+                        "weights must return a finite vector of the requested length"
+                    )
+                draw = np.mean(e * w)
+            draws.append(mean + draw)
         return _random_argmax(np.asarray(draws), rng)
 
 

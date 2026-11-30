@@ -1,0 +1,88 @@
+# Validation and release work
+
+This is the 0.2.0 migration candidate. All historical executable policy families
+are represented; the source inventory covers 357 entry points across eleven local
+repositories and the external SGB checkout. The public catalogue has 101 concrete
+policy classes, with additional behavior expressed through explicit components
+and parameters. The original snapshots remain local and unchanged.
+
+## Checks completed
+
+| Check | Result |
+| --- | --- |
+| Python 3.10, NumPy 1.26.3, source | 1,406 tests passed |
+| Python 3.10, NumPy 2.2.6, source | 1,406 tests passed |
+| Installed wheel, NumPy 1.26.3, outside checkout | 1,406 tests passed |
+| Installed wheel, NumPy 2.2.6, outside checkout | 1,406 tests passed |
+| Historical references | All 170 stationary traces retained; two allocation traces added |
+| Public policies | Every one of the 101 concrete classes executes with a compatible reward/model configuration |
+| Source coverage audit | 357 mapped entry points; no unmapped methods, parse failures or additional notebook policy classes |
+| Small comparison drivers | Subsampling, stationary families, and all 45 extension configurations |
+| Wheel contents | All 77 Python modules present; upstream notices included; Context, tests and outputs excluded |
+| Source distribution | Complete fixtures/docs/recipes/tools; 1,405 passed, one archive-audit check skipped without Context |
+| Local archive integrity | All 1,787 non-Git Context files match the initial SHA256 snapshot |
+
+Tests cover exact pull budgets, partial queues, one-arm cases, resets, independent
+random streams, posterior updates, CVaR fractional atoms and endpoints, negative
+maxima, suffix-maximum queries, global-window expiration, discounting, detection,
+IDS mixture optimality against dense searches, analytic posterior moments, exact
+finite-model mutual information, tiny-prior underflow, linear posterior sharing,
+allocation simplex conditions, revenue references, recipes and saved result replay.
+The large comparison inputs are deliberately modest: 2,000 pulls × 80 repetitions.
+
+The extended implementations intentionally fix several archived errors, so they
+are not all byte-for-byte action-trace replicas. Existing stationary reference
+fixtures remain frozen. New extensions are checked against independent analytic
+cases and mathematical invariants, plus configured experiments. See
+[coverage and corrections](policy_coverage.md) and [assumptions](extensions.md).
+
+## Representative comparisons
+
+The extension driver runs seven representative configurations at the standard
+budget: CVaRNPTS, QoMaxSDA, sliding-window Bernoulli TS, Gaussian VIDS, linear TS,
+finite-model IDS and BanditQ. Full numeric trajectories, independent seeds,
+standard errors, recipes and source hashes are saved locally under
+`outputs/extensions-final-validation/`, which is intentionally ignored by Git.
+The [checked-in summary](validation/extension-summary.json) records the source
+hash, software versions and final metrics. A median/quantile summary is included
+for extreme rewards; sample standard errors for the shape-1.5 Pareto scenario are
+descriptive because its reward variance is infinite.
+
+The revenue run is a concrete release concern: BanditQ receives about **15.0**
+units on the first arm against a **100**-unit target, a mean shortfall of about
+**85.0** at this budget. Its signed reward gap is negative because it allocates
+more pulls to the more profitable arm. Two independent frozen allocation traces
+verify BanditQ and LagrangeBwK against the archived update equations. Passing
+those checks does not make the finite-horizon shortfall acceptable. Set and test
+a constraint-violation tolerance, and review the reward/constraint tradeoff before
+using revenue guarantees in an application.
+
+These runs validate execution and evaluation. They do not establish that one
+method is uniformly better, reproduce every paper figure, or prove revenue
+constraints over every finite horizon. Heavy-tailed maxima in particular need
+careful uncertainty reporting.
+
+## Before publishing a release
+
+1. Review the documented corrections and model assumptions, especially lower-tail
+   CVaR, Pareto-tail confidence, IDS quadrature/Monte Carlo approximations, KG*
+   approximations, source SSMC shortcuts, and revenue target feasibility/finite-horizon shortfall. Add small
+   independently reproduced paper cases for the methods selected for publication.
+2. Confirm GitHub CI is green after this push, including Python 3.13 and its
+   current NumPy/SciPy resolution. Only Python 3.10 was available locally. CI runs
+   source and isolated-wheel tests plus all comparison smoke drivers. Private
+   Actions results are not available through the current unauthenticated API.
+3. Settle the project-wide license and final attribution. Upstream BSD notices
+   are included; the revenue source still names its copyright holder `TBD`.
+   No blanket license has been assigned to all historical sources.
+4. Review the public constructor/metric API and document a versioning policy.
+   Add a changelog and a tagged-release workflow to rebuild/check the sdist and wheel,
+   then use a test package index before publishing to the intended registry.
+5. Profile policies at the actual intended workload. Empirical/Dirichlet histories,
+   dense linear covariance solves, posterior sampling and optional convex solvers
+   have different costs. Choose supported defaults from measurements; the current
+   2,000-pull validation budget is not a scaling benchmark.
+
+Historical datasets, research notebooks, paper PDFs and generated experiment
+outputs remain outside the distributable library. Movie-feature matrices and
+empirical reward samples are explicit user/experiment inputs.
