@@ -1,0 +1,39 @@
+# Historical repositories stay local; the library is self-contained.
+/Context/
+
+# Local workspace settings and repository-cleanup reports.
+/.agents/
+/.codex/
+/.aws/
+/gitlab-*-cleanup.commit-map
+/gitlab-*-cleanup.json
+
+# Python bytecode, package metadata, and build artifacts.
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test, lint, and coverage artifacts.
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Local Python environments.
+.venv/
+venv/
+
+# Generated experiments and notebook state; keep configurations and fixtures.
+outputs/
+.ipynb_checkpoints/
+
+# Operating-system metadata.
+.DS_Store
+Thumbs.db

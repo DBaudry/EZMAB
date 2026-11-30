@@ -1,0 +1,45 @@
+{
+  "horizon": 2000,
+  "repetitions": 80,
+  "seed": 42,
+  "problems": [
+    {
+      "name": "bounded",
+      "arms": [
+        {"distribution": "Bernoulli", "parameters": {"p": 0.3}},
+        {"distribution": "Bernoulli", "parameters": {"p": 0.6}},
+        {"distribution": "Bernoulli", "parameters": {"p": 0.9}}
+      ],
+      "policies": [
+        {"policy": "NPTS", "parameters": {"anchor": 1, "support": {"component": "BoundedSupport", "parameters": {"lower": 0, "upper": 1}}}},
+        {"policy": "NPTSStar"},
+        {"policy": "KLUCB", "parameters": {"divergence": {"component": "BernoulliKL"}}},
+        {"policy": "EmpiricalIMED"},
+        {"policy": "EmpiricalMED"},
+        {"policy": "BDS"},
+        {"policy": "QDS"},
+        {"policy": "RDS"},
+        {"policy": "SGB", "parameters": {"eta": 0.1}},
+        {"policy": "SAMBA", "parameters": {"alpha": 0.1}}
+      ]
+    },
+    {
+      "name": "gaussian",
+      "arms": [
+        {"distribution": "Gaussian", "parameters": {"mean": 0, "std": 1}},
+        {"distribution": "Gaussian", "parameters": {"mean": 0.5, "std": 1}},
+        {"distribution": "Gaussian", "parameters": {"mean": 0.2, "std": 1}}
+      ],
+      "policies": [
+        {"policy": "GaussianThompsonSampling", "parameters": {"observation_variance": 1, "prior_precision": 0}},
+        {"policy": "KLUCB"},
+        {"policy": "IMED"},
+        {"policy": "MED"},
+        {"policy": "BDS"},
+        {"policy": "QDS"},
+        {"policy": "RDS"},
+        {"policy": "SGB", "parameters": {"eta": 0.1}}
+      ]
+    }
+  ]
+}

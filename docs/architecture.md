@@ -1,0 +1,106 @@
+# Architecture
+
+The package separates true reward laws, policy assumptions, decisions and
+experiment execution. NumPy and SciPy are runtime dependencies. CVXPY is an
+optional extra used only by moment-constrained divergence optimization.
+
+| Module | Owns | Interface |
+| --- | --- | --- |
+| `distributions` | Reward laws, actual moments and support | `sample(rng,size=None)` |
+| `environments` | Available arms and reward generation | `StationaryBandit.pull(arm,rng)` |
+| `components` | Confidence functions, posterior models, divergences, anchors, empirical representations, constraints and schedules | Small callable protocols or immutable parameter objects |
+| `policies` | Action rules and learned state | `select(rng)`, `update(arm,reward)`, `reset()` |
+| `state` | Actual observed counts, sums and optional per-arm histories | `RunningStatistics`, `RewardHistory` |
+| `simulation` | Pull budgets, random streams, logs, repetitions and result files | `run`, `run_repeated` |
+| `configuration` | Explicit public constructors from JSON recipes | `build_policy`, `build_component`, `build_distribution` |
+| `evaluation` | Metrics using reference model properties | `cumulative_pseudo_regret` |
+
+The policy receives the number of arms and its explicit model assumptions. It
+never receives the environment, true means or true reward-law parameters.
+Changing the environment does not change the policy's Gaussian variance or
+bounded support. The [policy reference](algorithms.md) records those defaults.
+
+## Components
+
+An index policy can use a confidence callable `(mean,count,budget)`. KL-UCB
+can wrap a mean divergence; empirical KL-UCB wraps a history-based oracle.
+IMED and MED share the divergence contract but implement different selections.
+A posterior provides observation validation and draws from sufficient state;
+Thompson sampling supplies the action rule. Dirichlet sampling combines an
+anchor, empirical mass representation, and argmax or dueling selection rule.
+
+The protocols are deliberately small. Components do not inherit the simulator
+or inspect hidden environment properties. Concrete presets are convenient
+defaults rather than mandatory model-family inheritance. Custom callables work
+in direct Python usage; only named public presets can appear in JSON recipes.
+Confidence and divergence components can be shared or supplied as an explicit
+list per arm, covering known heteroscedastic Gaussian models without giving
+policies access to their environment.
+
+`configuration` recursively constructs explicit component/distribution recipes
+from a fixed registry. It does not evaluate code or import arbitrary names.
+For example, `{"policy":"KLUCB","parameters":{"divergence":
+{"component":"BernoulliKL"}}}` records a Bernoulli model independently of
+the configured environment. Effective recipes are saved beside trajectories.
+
+## State and initialization
+
+Counts and sums contain actual observations only. Prior concentrations and
+anchors are separate parameters. Most confidence, TS, divergence and bootstrap
+policies initialize each arm once. NPTS can start from anchor-only laws, SGB
+and SAMBA start uniformly, and constrained DS explicitly defaults to 10 pulls
+per arm. The simulator owns none of these rules.
+
+Counts/sums use O(K) state. Policies requiring raw observations enable optional
+O(T) per-arm histories. Gaussian TS and analytic KL policies do not store full
+histories. Empirical K-inf, Dirichlet dueling, bootstrap, finite-support TS and
+subsampling do. Quantile compression currently reduces the representation used
+for a draw, not retained history. Limited-memory methods will require an
+explicit bounded-history implementation.
+
+Round-based policies plan a leader and all challengers from one snapshot and
+queue the resulting pulls. `select` reads the next action; a successful matching
+`update` consumes it. The simulator can therefore stop at any actual pull,
+including within a round, without a special batched-action API.
+
+## Execution and randomness
+
+`run` validates arm counts and horizon, resets the policy, creates separate
+reward/policy generators, and executes exactly the specified number of pulls.
+Results retain actions, original rewards and cumulative pseudo-regret. A zero
+horizon is valid. Reusing a policy in a new run starts a fresh experiment.
+Policies clear all extra state in `reset`, including pending actions, caches,
+preferences, probabilities, histories and Sobol sequence position.
+
+Sampling uses explicit `numpy.random.Generator` instances, also passed to SciPy
+as `random_state`. No implementation uses NumPy's global RNG. Reward and policy
+streams are independent children of the run's SeedSequence. A policy-side
+reward transform changes learning, while logs retain the actual reward.
+
+`run_repeated` constructs a fresh policy for each independent repetition. Child
+seeds retain their prefix when the requested repetition count changes. Results
+have axes `(repetition,pull)`, and expose mean regret, sample standard errors and
+final summaries. A single repetition has undefined standard errors. All
+trajectories remain available, so memory scales with repetitions times horizon.
+
+`save(new_directory,metadata=...)` writes numeric NPZ trajectories and JSON
+recipes, seeds, software versions and package-source hash. Existing directories
+are rejected. Factories and arbitrary callables cannot be reconstructed
+automatically; experiment drivers supply their explicit settings.
+
+## Package and extensions
+
+Top-level imports remain convenient; family packages expose the same public
+classes. There is no `baselines` policy category. [Migration notes](migration.md)
+map archived implementations to maintained modules and explain intentional
+differences. Tests use frozen historical traces, so source and wheel checks do
+not need `Context/` or the external SGB checkout.
+
+`examples/` contains small demonstrations. `experiments/` holds thin configured
+drivers; 2,000 pulls and 80 independent repetitions are the standard reproduction
+budget. Solver checks and automated smoke tests use smaller horizons.
+
+Structured observations, allocation vectors, changing environments, CVaR and
+extreme objectives need their own interfaces and comparators. They are not
+represented as aliases of this stationary mean-reward pipeline. `Context/`
+remains unchanged and excluded from package/test discovery.

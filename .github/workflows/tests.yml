@@ -1,0 +1,44 @@
+name: Tests and package installation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install development package
+        run: python -m pip install -e '.[dev,optimization]'
+      - name: Test source package
+        run: python -m pytest
+      - name: Run a small comparison experiment
+        run: >-
+          python experiments/subsampling/run.py --horizon 60 --runs 2
+          --output "$RUNNER_TEMP/subsampling"
+      - name: Build wheel
+        run: python -m pip wheel . --no-deps --wheel-dir dist
+      - name: Run a small family comparison
+        run: >-
+          python experiments/stationary_families/run.py --horizon 30 --runs 2
+          --output "$RUNNER_TEMP/stationary-families"
+      - name: Install wheel in a separate environment
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel-env"
+          "$RUNNER_TEMP/wheel-env/bin/python" -m pip install dist/*.whl pytest cvxpy
+      - name: Test installed wheel outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          "$RUNNER_TEMP/wheel-env/bin/python" -c "import mab_library; print(mab_library.__file__)"
+          "$RUNNER_TEMP/wheel-env/bin/python" -m pytest -c /dev/null --rootdir "$RUNNER_TEMP" "$GITHUB_WORKSPACE/tests"

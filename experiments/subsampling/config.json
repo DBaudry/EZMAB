@@ -1,0 +1,20 @@
+{
+  "horizon": 2000,
+  "repetitions": 80,
+  "seed": 42,
+  "forced_exploration": "none",
+  "rb_include_last_block": false,
+  "problems": [
+    {
+      "name": "bernoulli_two_arms",
+      "distribution": "bernoulli",
+      "probabilities": [0.9, 0.8]
+    },
+    {
+      "name": "gaussian_two_arms",
+      "distribution": "gaussian",
+      "means": [0.0, 0.5],
+      "stds": [1.0, 1.0]
+    }
+  ]
+}
