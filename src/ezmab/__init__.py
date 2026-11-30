@@ -6,7 +6,7 @@ from .environments import StationaryBandit
 from .evaluation import cumulative_pseudo_regret
 from .policies import *
 from .policies import __all__ as _policy_exports
-from .simulation import RepeatedResult, SimulationResult, run, run_repeated
+from .simulation import RepeatedResult, SimulationResult, load_result, run, run_repeated
 
 __all__ = (
     _distribution_exports
@@ -17,6 +17,7 @@ __all__ = (
         "run",
         "RepeatedResult",
         "run_repeated",
+        "load_result",
         "cumulative_pseudo_regret",
     ]
 )

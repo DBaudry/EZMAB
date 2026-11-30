@@ -25,7 +25,9 @@ def _problems(config):
     for recipe in config["problems"]:
         name = recipe["name"]
         if not isinstance(name, str) or re.fullmatch(r"[A-Za-z0-9_-]+", name) is None:
-            raise ValueError("problem names must contain only letters, digits, '_' or '-'")
+            raise ValueError(
+                "problem names must contain only letters, digits, '_' or '-'"
+            )
         if name in names:
             raise ValueError(f"duplicate problem name: {name}")
         names.add(name)
@@ -34,7 +36,10 @@ def _problems(config):
         elif recipe["distribution"] == "gaussian":
             if len(recipe["means"]) != len(recipe["stds"]):
                 raise ValueError("Gaussian means and stds must have equal lengths")
-            arms = [Gaussian(mean, std) for mean, std in zip(recipe["means"], recipe["stds"])]
+            arms = [
+                Gaussian(mean, std)
+                for mean, std in zip(recipe["means"], recipe["stds"])
+            ]
         else:
             raise ValueError(f"unknown distribution: {recipe['distribution']}")
         problems.append((recipe, StationaryBandit(arms)))
@@ -45,11 +50,16 @@ def _problems(config):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=Path(__file__).with_name("config.json"))
+    parser.add_argument(
+        "--config", type=Path, default=Path(__file__).with_name("config.json")
+    )
     parser.add_argument("--output", type=Path, default=Path("outputs/subsampling"))
     parser.add_argument("--horizon", type=int)
     parser.add_argument("--repetitions", "--runs", type=int)
     parser.add_argument("--seed", type=int)
+    parser.add_argument(
+        "--jobs", type=int, default=1, help="Trajectory workers; -1 uses all CPUs"
+    )
     args = parser.parse_args()
     try:
         config = json.loads(args.config.read_text(encoding="utf-8"))
@@ -69,11 +79,16 @@ def main() -> None:
         if not isinstance(config["rb_include_last_block"], bool):
             raise ValueError("rb_include_last_block must be a boolean")
         problems = _problems(config)
+        if args.jobs == 0 or args.jobs < -1:
+            raise ValueError("jobs must be -1 or a positive integer")
+        config["n_jobs"] = args.jobs
         args.output.mkdir(parents=True)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))
 
-    (args.output / "config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+    (args.output / "config.json").write_text(
+        json.dumps(config, indent=2) + "\n", encoding="utf-8"
+    )
     forced = exploration_functions[exploration_name]
     summaries = []
     for recipe, environment in problems:
@@ -85,28 +100,45 @@ def main() -> None:
         else:
             variances = [arm.variance for arm in environment.arms]
             ts_factory = lambda n=n, v=variances: GaussianThompsonSampling(n, v)
-            ts_settings = {"class": "GaussianThompsonSampling", "observation_variance": variances}
+            ts_settings = {
+                "class": "GaussianThompsonSampling",
+                "observation_variance": variances,
+            }
         policies = [
-            ("ucb", lambda n=n, s=scale: UCB(n, s), {"class": "UCB", "exploration": scale}),
+            (
+                "ucb",
+                lambda n=n, s=scale: UCB(n, s),
+                {"class": "UCB", "exploration": scale},
+            ),
             ("thompson", ts_factory, ts_settings),
             (
                 "rb_sda",
                 lambda n=n: RBSDA(
-                    n, forced_exploration=forced,
+                    n,
+                    forced_exploration=forced,
                     include_last_block=config["rb_include_last_block"],
                 ),
-                {"class": "RBSDA", "forced_exploration": exploration_name,
-                 "include_last_block": config["rb_include_last_block"]},
+                {
+                    "class": "RBSDA",
+                    "forced_exploration": exploration_name,
+                    "include_last_block": config["rb_include_last_block"],
+                },
             ),
             (
-                "lb_sda", lambda n=n: LBSDA(n, forced_exploration=forced),
+                "lb_sda",
+                lambda n=n: LBSDA(n, forced_exploration=forced),
                 {"class": "LBSDA", "forced_exploration": exploration_name},
             ),
         ]
         print(f"\n{recipe['name']}: means={environment.means}", flush=True)
         for name, factory, settings in policies:
             result = run_repeated(
-                environment, factory, config["horizon"], config["repetitions"], seed=config["seed"]
+                environment,
+                factory,
+                config["horizon"],
+                config["repetitions"],
+                seed=config["seed"],
+                n_jobs=args.jobs,
             )
             result.save(
                 args.output / recipe["name"] / name,

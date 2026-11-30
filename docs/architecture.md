@@ -3,6 +3,7 @@
 The package separates true reward laws, policy assumptions, decisions and
 experiment execution. NumPy and SciPy are runtime dependencies. CVXPY is an
 optional extra used only by moment-constrained divergence optimization.
+The `parallel` extra adds joblib for trajectory workers; `plot` adds Matplotlib.
 
 | Module | Owns | Interface |
 | --- | --- | --- |
@@ -14,6 +15,7 @@ optional extra used only by moment-constrained divergence optimization.
 | `simulation` | Pull budgets, random streams, logs, repetitions and result files | `run`, `run_repeated` |
 | `configuration` | Explicit public constructors from JSON recipes | `build_policy`, `build_component`, `build_distribution` |
 | `evaluation` | Metrics using reference model properties | `cumulative_pseudo_regret` |
+| `plotting` | Monte Carlo curves, explicit error bands, distributions and figure styling | `plot_regret`, `plot_metric`, `plot_final`, `plot_allocation` |
 
 The policy receives the number of arms and its explicit model assumptions. It
 never receives the environment, true means or true reward-law parameters.
@@ -77,16 +79,24 @@ as `random_state`. No implementation uses NumPy's global RNG. Reward and policy
 streams are independent children of the run's SeedSequence. A policy-side
 reward transform changes learning, while logs retain the actual reward.
 
-`run_repeated` constructs a fresh policy for each independent repetition. Child
+Both repeated runners use a shared Monte Carlo executor: fresh policies and
+copied environments (or environment factories) isolate each repetition.
+`n_jobs=1` is serial; `-1` or a positive count selects joblib workers with a soft
+process preference. Workers return results in repetition order. Child
 seeds retain their prefix when the requested repetition count changes. Results
 have axes `(repetition,pull)`, and expose mean regret, sample standard errors and
 final summaries. A single repetition has undefined standard errors. All
 trajectories remain available, so memory scales with repetitions times horizon.
+The [Monte Carlo guide](monte_carlo.md) describes seed replay, process configuration
+and memory overhead. Serial execution does not import joblib.
 
 `save(new_directory,metadata=...)` writes numeric NPZ trajectories and JSON
 recipes, seeds, software versions and package-source hash. Existing directories
 are rejected. Factories and arbitrary callables cannot be reconstructed
 automatically; experiment drivers supply their explicit settings.
+`load_result` reads either repeated result type without executing recipes or
+loading pickle. The [plotting helpers](plotting.md) accept results or saved
+directories and import Matplotlib only when used.
 
 ## Package and extensions
 

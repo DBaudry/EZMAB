@@ -14,13 +14,16 @@ checks require the `optimization` extra.
 
 | Check | Result |
 | --- | --- |
-| Python 3.10, NumPy 1.26.3, source | 1,180 tests passed |
-| Python 3.10, NumPy 2.2.6, source | 1,180 tests passed |
-| Installed wheel tested using the source distribution's tests | 1,180 tests passed |
+| Python 3.10, NumPy 1.26.3, source | 1,212 tests passed |
+| Python 3.10, NumPy 2.2.6, source | 1,212 tests passed |
+| Installed wheel tested outside the checkout using the source distribution's tests | 1,212 tests passed on each of NumPy 1 and 2 |
 | Frozen regression cases | 170 stationary action/reward cases and two allocation cases retained |
 | Independent revenue checks | 600 BanditQ updates and 800 covering-game updates |
 | Policy catalog | Every public policy has a reference record and import checks |
 | Examples and comparison drivers | Small pull budgets exercise standard and extended objectives |
+| Parallel Monte Carlo | Exact serial/parallel replay across objective settings, isolated mutable arms, real worker processes, seed prefixes and worker error propagation |
+| Plotting | Mean/SE and Student-t intervals, quantiles, vector metric selection, allocation, saved-result loading and PNG/SVG/PDF export |
+| Complete Monte Carlo example | UCB, Bernoulli TS and bounded NPTS each completed 300 trajectories × 1,000 pulls with four workers |
 | Distribution contents | Runtime modules, type marker and required license notices; tests/docs/recipes included in the source distribution |
 
 Tests cover exact pull budgets, partial queues, one-arm cases, resets, independent
@@ -29,6 +32,15 @@ change detection, IDS allocation, posterior moments, finite-model information,
 linear parameter sharing, revenue metrics, solver optimality, JSON recipes and
 saved result replay. Documentation checks validate local links and generated
 policy entries.
+
+Parallel and plotting tests exercise joblib 1.4.2 / Matplotlib 3.9.0 with NumPy 1,
+and joblib 1.6.0 / Matplotlib 3.10.9 with NumPy 2. Core imports remain independent
+of these optional packages. CI also runs parallel configured comparisons and
+headless figure export; Python 3.13 remains a CI check rather than a local result.
+
+The [Monte Carlo guide](monte_carlo.md) documents deterministic trajectory seeds,
+environment isolation and memory costs. The [plotting guide](plotting.md)
+distinguishes uncertainty in a Monte Carlo mean from trajectory variability.
 
 ## Representative comparisons
 

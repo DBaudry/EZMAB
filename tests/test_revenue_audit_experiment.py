@@ -19,10 +19,11 @@ def driver():
     return module
 
 
-def test_revenue_audit_driver_outputs_and_aggregate_metrics(tmp_path):
+@pytest.mark.parametrize("n_jobs", [1, 2])
+def test_revenue_audit_driver_outputs_and_aggregate_metrics(tmp_path, n_jobs):
     module = driver()
     output = tmp_path / "audit"
-    report = module.execute(output, horizon=12, runs=2, seed=42)
+    report = module.execute(output, horizon=12, runs=2, seed=42, n_jobs=n_jobs)
     assert len(report["results"]) == 9
     assert len(report["paired_changes"]) == 3
     assert json.loads((output / "summary.json").read_text()) == report
@@ -40,6 +41,7 @@ def test_revenue_audit_driver_outputs_and_aggregate_metrics(tmp_path):
         )
         metadata = json.loads((location / "metadata.json").read_text())
         assert metadata["software"] == report["software"]
+        assert metadata["execution"]["n_jobs"] == n_jobs
     with pytest.raises(FileExistsError):
         module.execute(output, horizon=12, runs=2)
 

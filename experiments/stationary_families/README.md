@@ -9,6 +9,16 @@ Gaussian problems and explicit policy assumptions.
 python3 experiments/stationary_families/run.py --output outputs/stationary-families
 ```
 
+Add `--jobs 4` or `--jobs -1` for parallel trajectories (`ezmab[parallel]`).
+Worker count does not change trajectories or seeds. See the
+[Monte Carlo guide](../../docs/monte_carlo.md) and [plotting guide](../../docs/plotting.md).
+For example, plot saved bounded results without rerunning policies:
+
+```bash
+python examples/plot_results.py outputs/stationary-families/bounded \
+  --output outputs/bounded-regret.svg
+```
+
 The default bounded NPTS recipe explicitly records **anchor 1, support [0,1]**.
 Gaussian TS records observation variance 1 and **improper prior precision 0**.
 Bernoulli KL-UCB receives a Bernoulli divergence; Gaussian KL-UCB/IMED/MED use

@@ -27,6 +27,16 @@ python experiments/subsampling/run.py --horizon 60 --runs 2 --seed 42 \
 `--repetitions`) and `--seed` override its run settings. Use a fresh output
 directory for each invocation.
 
+Add `--jobs 4` or `--jobs -1` to parallelize independent trajectories after
+installing `ezmab[parallel]`. Seeds and results are identical to serial execution.
+See the [Monte Carlo guide](../../docs/monte_carlo.md) and
+[plotting helpers](../../docs/plotting.md). To plot a saved problem:
+
+```bash
+python examples/plot_results.py outputs/subsampling-comparison/bernoulli_two_arms \
+  --output outputs/subsampling-regret.svg
+```
+
 UCB uses exploration scale 1 for Bernoulli rewards and the largest specified
 standard deviation for Gaussian rewards. Gaussian TS receives the specified
 observation variances. SDA methods accept forced-exploration settings `none` and
@@ -39,7 +49,8 @@ The output contains the effective `config.json`, a `summary.json` with means and
 sample standard errors, and a subdirectory for each problem/policy pair. Each
 pair has `metadata.json` and `trajectories.npz`. The numeric arrays contain
 `actions`, `rewards`, `pseudo_regret` and `run_seeds`, with trajectories indexed
-by `(repetition,pull)`. Load them with `np.load(path,allow_pickle=False)`.
+by `(repetition,pull)`. Load a pair with `ezmab.load_result(directory)` or inspect
+the arrays directly with `np.load(path,allow_pickle=False)`.
 
 Metadata records parameters, seeds, software versions and an implementation
 hash. All policies receive the same repetition seeds, with separate reward and

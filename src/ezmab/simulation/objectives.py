@@ -1,6 +1,6 @@
 """Objective-specific results, repetitions and portable numeric persistence."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 from pathlib import Path
 
@@ -9,6 +9,7 @@ import numpy as np
 from .._validation import integer
 from .runner import collect
 from .repeated import _software_metadata
+from ._monte_carlo import repetitions as _repetitions
 
 
 @dataclass(frozen=True)
@@ -146,6 +147,15 @@ class ObjectiveRepeatedResult:
     seed: int
     objective: str
     settings: dict
+    execution: dict = field(default_factory=dict)
+
+    @property
+    def repetitions(self):
+        return self.actions.shape[0]
+
+    @property
+    def horizon(self):
+        return self.actions.shape[1]
 
     def mean(self, metric):
         return self.metrics[metric].mean(axis=0)
@@ -168,6 +178,7 @@ class ObjectiveRepeatedResult:
             "trajectory_axes": ["repetition", "pull"],
             "software": _software_metadata(),
             "experiment": metadata or {},
+            "execution": self.execution,
         }
         serialized = json.dumps(payload, indent=2, allow_nan=False) + "\n"
         directory = Path(directory)
@@ -184,25 +195,49 @@ class ObjectiveRepeatedResult:
 
 
 def run_objective_repeated(
-    runner, environment, policy_factory, horizon, repetitions, *, seed=0
+    runner, environment, policy_factory, horizon, repetitions, *, seed=0, n_jobs=1
 ):
+    """Repeat any objective runner with the same isolation and seeds as run_repeated.
+
+    ``n_jobs=1`` is serial; ``-1`` uses all available CPUs. Parallel runs require
+    ``ezmab[parallel]``. An environment instance is copied per trajectory; a
+    zero-argument environment factory can be supplied instead.
+    """
+    horizon = integer(horizon, "horizon")
     repetitions = integer(repetitions, "repetitions", minimum=1)
     seed = integer(seed, "seed")
-    seeds = np.array(
-        [
-            s.generate_state(1, dtype=np.uint64)[0]
-            for s in np.random.SeedSequence(seed).spawn(repetitions)
-        ]
+    seeds, execution, results = _repetitions(
+        runner, environment, policy_factory, horizon, repetitions, seed, n_jobs
     )
-    results = [
-        runner(environment, policy_factory(), horizon, seed=int(s)) for s in seeds
-    ]
+    actions = np.empty((repetitions, horizon), dtype=np.int64)
+    rewards = np.empty((repetitions, horizon))
+    metrics = None
+    for i, result in enumerate(results):
+        if metrics is None:
+            objective, settings = result.objective, result.settings
+            if any(
+                np.asarray(v).shape[:1] != (horizon,) for v in result.metrics.values()
+            ):
+                raise ValueError(
+                    "each metric must have the pull horizon as its first axis"
+                )
+            metrics = {
+                k: np.empty(
+                    (repetitions, *np.asarray(v).shape), dtype=np.asarray(v).dtype
+                )
+                for k, v in result.metrics.items()
+            }
+        if result.objective != objective or result.settings != settings:
+            raise ValueError(
+                "objective and settings must be identical across repetitions"
+            )
+        if result.metrics.keys() != metrics.keys():
+            raise ValueError("metric names must be identical across repetitions")
+        actions[i], rewards[i] = result.actions, result.rewards
+        for key, values in result.metrics.items():
+            if np.asarray(values).shape != metrics[key].shape[1:]:
+                raise ValueError(f"metric {key!r} changed shape across repetitions")
+            metrics[key][i] = values
     return ObjectiveRepeatedResult(
-        np.stack([r.actions for r in results]),
-        np.stack([r.rewards for r in results]),
-        {k: np.stack([r.metrics[k] for r in results]) for k in results[0].metrics},
-        seeds,
-        seed,
-        results[0].objective,
-        results[0].settings,
+        actions, rewards, metrics, seeds, seed, objective, settings, execution
     )

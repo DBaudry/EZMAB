@@ -81,8 +81,9 @@ def mean_runner(env, policy, horizon, *, seed=None):
     )
 
 
-def execute(config, output, *, objectives=None, selected_policies=None):
+def execute(config, output, *, objectives=None, selected_policies=None, n_jobs=1):
     config = copy.deepcopy(config)
+    config["n_jobs"] = n_jobs
     horizon, repetitions, seed = config["horizon"], config["runs"], config["seed"]
     selected = []
     for spec in config["problems"]:
@@ -112,10 +113,11 @@ def execute(config, output, *, objectives=None, selected_policies=None):
         result = run_objective_repeated(
             runner,
             env,
-            lambda: build_policy(recipe, env.n_arms),
+            lambda recipe=recipe, n=env.n_arms: build_policy(recipe, n),
             horizon,
             repetitions,
             seed=seed,
+            n_jobs=n_jobs,
         )
         result.save(
             output / spec["name"] / name, metadata={"problem": spec, "policy": recipe}
@@ -151,6 +153,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--horizon", type=int)
     parser.add_argument("--runs", type=int)
+    parser.add_argument(
+        "--jobs", type=int, default=1, help="Trajectory workers; -1 uses all CPUs"
+    )
     parser.add_argument("--objective", action="append")
     parser.add_argument("--policy", action="append")
     args = parser.parse_args()
@@ -161,8 +166,14 @@ def main():
         config["runs"] = args.runs
     if config["horizon"] < 0 or config["runs"] < 1:
         parser.error("horizon must be nonnegative and runs positive")
+    if args.jobs == 0 or args.jobs < -1:
+        parser.error("jobs must be -1 or a positive integer")
     execute(
-        config, args.output, objectives=args.objective, selected_policies=args.policy
+        config,
+        args.output,
+        objectives=args.objective,
+        selected_policies=args.policy,
+        n_jobs=args.jobs,
     )
 
 

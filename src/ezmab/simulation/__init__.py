@@ -25,3 +25,7 @@ __all__ += [
     "run_revenue",
     "run_objective_repeated",
 ]
+
+from .persistence import load_result
+
+__all__ += ["load_result"]

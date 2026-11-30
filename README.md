@@ -3,7 +3,7 @@
 A Python library for stochastic bandits, CVaR, extreme rewards, changing
 environments, information-directed sampling, shared linear and finite latent
 models, and revenue constraints. Policies combine reusable statistical components
-with reproducible simulation and evaluation.
+with reproducible Monte Carlo experiments, parallel trajectories and plotting.
 
 ## Install
 
@@ -11,21 +11,51 @@ The distribution and Python import are both named **`ezmab`**. Install from this
 checkout with Python 3.10 or later:
 
 ```bash
-python -m pip install -e '.[dev]'
-python -m pytest
+python -m pip install -e '.[parallel,plot]'
 ```
 
-Runtime dependencies are NumPy and SciPy. Add `optimization` for CVXPY moment
-constraints: `pip install -e '.[dev,optimization]'`.
+Core runtime dependencies are NumPy and SciPy. The optional `parallel` extra adds
+joblib; `plot` adds Matplotlib. Add `optimization` for CVXPY moment constraints.
+For development, install `pip install -e '.[dev,optimization]'` and run `pytest`.
+
+## Monte Carlo experiments
+
+Compare policies over **300 independent trajectories of 1,000 pulls**:
 
 ```python
-from ezmab import Bernoulli, BernoulliThompsonSampling, StationaryBandit, run
+from ezmab import Bernoulli, BernoulliThompsonSampling, StationaryBandit, UCB, run_repeated
+from ezmab.plotting import plot_regret
 
 bandit = StationaryBandit([Bernoulli(.2), Bernoulli(.5), Bernoulli(.7)])
-result = run(bandit, BernoulliThompsonSampling(3), horizon=2000, seed=42)
-print(result.final_pseudo_regret)
+factories = {"UCB": lambda: UCB(3), "TS": lambda: BernoulliThompsonSampling(3)}
+results = {
+    name: run_repeated(bandit, factory, horizon=1000, repetitions=300,
+                       seed=42, n_jobs=-1)
+    for name, factory in factories.items()
+}
+ax = plot_regret(results)  # Monte Carlo mean ± one standard error
+ax.figure.savefig("regret.svg", bbox_inches="tight")
 ```
 
+`n_jobs=1` runs serially; `-1` uses available CPUs; a positive integer sets the
+worker count. Trajectory seeds and ordering stay the same across worker counts.
+Each trajectory gets a fresh policy and a copied environment (or an environment
+factory). Results retain all actions, rewards and metrics with axes
+`(repetition, pull)`, and can be saved and loaded without rerunning experiments.
+In standalone scripts, put process-parallel calls inside an
+`if __name__ == "__main__":` guard.
+
+The [Monte Carlo guide](docs/monte_carlo.md) covers objective runners, seed replay,
+parallel configuration and memory. The [plotting guide](docs/plotting.md) covers
+error bands, trajectory distributions, allocations and figure export.
+For a complete comparison with saved results and SVG/PDF/PNG figures:
+
+```bash
+python examples/monte_carlo.py --runs 300 --horizon 1000 --jobs -1 \
+  --output outputs/monte-carlo
+```
+
+Use `run(bandit, policy, horizon, seed=...)` for a single trajectory.
 Policies select one arm and update from its observed reward. Every runner resets
 its policy, counts initialization within the pull budget, and uses separate reward
 and decision random streams. Policy state is separate from returned trajectory logs.
@@ -94,6 +124,7 @@ src/ezmab/
   state/            # Actual observations, optional histories and suffix maxima
   simulation/       # Seeded pull engine, objective runners, repetitions and persistence
   evaluation/       # Mean regret and exact/numerical CVaR references
+  plotting.py       # Curves, uncertainty bands, final distributions and allocations
 experiments/        # Reproducible, editable JSON configurations and drivers
 examples/           # Small demonstrations
 tests/             # Source and installed-wheel checks
@@ -113,9 +144,9 @@ extension. See [architecture](docs/architecture.md), [policy catalog](docs/polic
 ## Experiments and validation
 
 ```bash
-python experiments/subsampling/run.py --output outputs/subsampling
-python experiments/stationary_families/run.py --output outputs/stationary
-python experiments/extensions/run.py --output outputs/extensions
+python experiments/subsampling/run.py --jobs -1 --output outputs/subsampling
+python experiments/stationary_families/run.py --jobs -1 --output outputs/stationary
+python experiments/extensions/run.py --jobs -1 --output outputs/extensions
 ```
 
 The standard comparison budget is **2,000 pulls × 80 independent repetitions**.

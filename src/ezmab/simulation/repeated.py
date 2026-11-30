@@ -1,7 +1,7 @@
 """Independent repetitions, uncertainty estimates, and portable result files."""
 
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import hashlib
 from importlib.metadata import PackageNotFoundError, version
 import json
@@ -16,6 +16,7 @@ from .._validation import integer
 from ..environments import StationaryBandit
 from ..policies import Policy
 from .runner import run
+from ._monte_carlo import repetitions as _repetitions
 
 
 def _software_metadata() -> dict[str, str]:
@@ -46,6 +47,7 @@ class RepeatedResult:
     pseudo_regret: NDArray[np.float64]
     run_seeds: NDArray[np.uint64]
     seed: int
+    execution: dict = field(default_factory=dict)
 
     @property
     def repetitions(self) -> int:
@@ -101,8 +103,11 @@ class RepeatedResult:
             "summary": self.summary(),
             "software": _software_metadata(),
             "experiment": dict(metadata) if metadata is not None else {},
+            "execution": self.execution,
         }
-        serialized = json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n"
+        serialized = (
+            json.dumps(payload, indent=2, sort_keys=True, allow_nan=False) + "\n"
+        )
         directory = Path(directory)
         directory.mkdir(parents=True)
         np.savez_compressed(
@@ -117,37 +122,35 @@ class RepeatedResult:
 
 
 def run_repeated(
-    environment: StationaryBandit,
+    environment: StationaryBandit | Callable[[], StationaryBandit],
     policy_factory: Callable[[], Policy],
     horizon: int,
     repetitions: int,
     *,
     seed: int = 0,
+    n_jobs: int = 1,
 ) -> RepeatedResult:
     """Run fresh policies with reproducible child seeds for each repetition.
 
-    A repetition's seed is stable when the total repetition count changes.
-    All observations are retained; large experiments can invoke this function
-    in smaller groups when full trajectories would exceed available memory.
+    Set ``n_jobs=-1`` for all available CPUs or a positive worker count. Parallel
+    execution requires ``ezmab[parallel]`` and defaults to separate processes.
+    Seeds and result order do not depend on worker count or scheduling. The
+    environment is copied per trajectory; alternatively pass a zero-argument
+    environment factory. The policy factory must return a fresh policy.
+
+    All trajectories are retained, using O(repetitions * horizon) memory.
     """
     horizon = integer(horizon, "horizon")
     repetitions = integer(repetitions, "repetitions", minimum=1)
     seed = integer(seed, "seed")
-    if not callable(policy_factory):
-        raise TypeError("policy_factory must be callable")
-    run_seeds = np.array(
-        [
-            child.generate_state(1, dtype=np.uint64)[0]
-            for child in np.random.SeedSequence(seed).spawn(repetitions)
-        ],
-        dtype=np.uint64,
+    run_seeds, execution, results = _repetitions(
+        run, environment, policy_factory, horizon, repetitions, seed, n_jobs
     )
     actions = np.empty((repetitions, horizon), dtype=np.int64)
     rewards = np.empty((repetitions, horizon), dtype=float)
     regrets = np.empty((repetitions, horizon), dtype=float)
-    for repetition, run_seed in enumerate(run_seeds):
-        result = run(environment, policy_factory(), horizon, seed=int(run_seed))
+    for repetition, result in enumerate(results):
         actions[repetition] = result.actions
         rewards[repetition] = result.rewards
         regrets[repetition] = result.pseudo_regret
-    return RepeatedResult(actions, rewards, regrets, run_seeds, seed)
+    return RepeatedResult(actions, rewards, regrets, run_seeds, seed, execution)

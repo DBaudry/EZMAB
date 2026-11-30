@@ -37,7 +37,7 @@ def paper_aggregate_metrics(summary, horizon):
     }
 
 
-def execute(output, *, horizon=2000, runs=80, seed=42):
+def execute(output, *, horizon=2000, runs=80, seed=42, n_jobs=1):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     problems = [
@@ -50,6 +50,7 @@ def execute(output, *, horizon=2000, runs=80, seed=42):
         "horizon": horizon,
         "runs": runs,
         "seed": seed,
+        "n_jobs": n_jobs,
         "software": _software_metadata(),
         "results": [],
         "paired_changes": [],
@@ -68,7 +69,7 @@ def execute(output, *, horizon=2000, runs=80, seed=42):
         for name, factory in factories.items():
             policy = factory()
             result = run_objective_repeated(
-                run_revenue, env, factory, horizon, runs, seed=seed
+                run_revenue, env, factory, horizon, runs, seed=seed, n_jobs=n_jobs
             )
             metadata = {
                 "means": means,
@@ -131,7 +132,18 @@ if __name__ == "__main__":
     parser.add_argument("--horizon", type=int, default=2000)
     parser.add_argument("--runs", type=int, default=80)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--jobs", type=int, default=1, help="Trajectory workers; -1 uses all CPUs"
+    )
     args = parser.parse_args()
     if args.horizon < 1 or args.runs < 2:
         parser.error("horizon must be positive and runs at least two")
-    execute(args.output, horizon=args.horizon, runs=args.runs, seed=args.seed)
+    if args.jobs == 0 or args.jobs < -1:
+        parser.error("jobs must be -1 or a positive integer")
+    execute(
+        args.output,
+        horizon=args.horizon,
+        runs=args.runs,
+        seed=args.seed,
+        n_jobs=args.jobs,
+    )

@@ -18,10 +18,11 @@ def driver():
     return module
 
 
-def test_all_extension_recipes_and_outputs(tmp_path):
+@pytest.mark.parametrize("n_jobs", [1, 2])
+def test_all_extension_recipes_and_outputs(tmp_path, n_jobs):
     config = json.loads((ROOT / "experiments/extensions/config.json").read_text())
     config.update(horizon=12, runs=2)
-    results = driver().execute(config, tmp_path / "results")
+    results = driver().execute(config, tmp_path / "results", n_jobs=n_jobs)
     assert len(results) == sum(len(p["policies"]) for p in config["problems"])
     for result in results:
         directory = tmp_path / "results" / result["problem"] / result["policy"]
@@ -29,6 +30,7 @@ def test_all_extension_recipes_and_outputs(tmp_path):
             assert stored["actions"].shape == (2, 12)
         metadata = json.loads((directory / "metadata.json").read_text())
         assert metadata["software"]["implementation_sha256"]
+        assert metadata["execution"]["n_jobs"] == n_jobs
         assert metadata["experiment"]["policy"]["policy"] == result["policy"]
     with pytest.raises(FileExistsError):
         driver().execute(config, tmp_path / "results")

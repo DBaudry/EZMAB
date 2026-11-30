@@ -17,6 +17,19 @@ recipe per policy class per problem; use separate problem names for variants.
 The environment's change points are fractions of the effective horizon, so smoke
 runs still include a switch.
 
+Use `--jobs 4` or `--jobs -1` for parallel independent trajectories, after
+installing `ezmab[parallel]`. All objective runners share the same deterministic
+execution backend; worker count does not change the result. See the
+[Monte Carlo guide](../../docs/monte_carlo.md). The [plotting helpers](../../docs/plotting.md)
+read saved results directly, including vector metrics with an explicit arm:
+
+```bash
+python examples/plot_results.py outputs/extensions/lower-tail --metric cvar_pseudo_regret \
+  --output outputs/cvar-regret.svg
+python examples/plot_results.py outputs/extensions/pareto-maxima --metric running_maximum \
+  --statistic median --band quantile --output outputs/extreme-maxima.pdf
+```
+
 Each problem/policy directory contains numeric `trajectories.npz` and
 `metadata.json`: recipes, independent seeds, software versions, source hash, and
 objective settings. The parent records the effective configuration and final
