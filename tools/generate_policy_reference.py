@@ -2,6 +2,8 @@
 
 Source imports/drivers are never executed. Only inspected AST definitions are
 compiled; Generator bridges replace global randomness and removed np.int.
+The inner-product bridge returns constant Dirichlet support exactly, avoiding
+platform-dependent artificial ties from normalization/reduction round-off.
 The optional SGB source path is needed only when regenerating this fixture.
 """
 
@@ -33,6 +35,20 @@ class NumpyBridge:
 
     def __getattr__(self, name):
         return int if name == "int" else getattr(np, name)
+
+    def inner(self, weights, values):
+        """Canonicalize constant probability mixtures without changing RNG use.
+
+        This is an explicit numerical correction to the archived arithmetic,
+        independent of the central implementation. Other inner products retain
+        their original meaning.
+        """
+        weights, values = np.asarray(weights), np.asarray(values)
+        if (weights.ndim == values.ndim == 1 and weights.shape == values.shape
+                and values.size and np.all(values == values[0])
+                and np.all(weights >= 0) and np.isclose(weights.sum(), 1, rtol=0, atol=1e-14)):
+            return float(values[0])
+        return np.inner(weights, values)
 
 
 class TapeArm:
@@ -99,6 +115,7 @@ def generate(sgb_directory):
                 cases.append({"policy": method, "problem": problem_name, "seed": seed,
                     "horizon": 50, "actions": result.arm_sequence.tolist(), "rewards": result.reward.tolist()})
     return {"description": __doc__, "numpy_version": np.__version__,
+        "numerical_conventions": {"constant_dirichlet_support": "Return the exact support value after drawing weights; do not use rounded normalization to break ties."},
         "source_sha256": {str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p, _ in sources},
         "problems": problems, "cases": cases}
 

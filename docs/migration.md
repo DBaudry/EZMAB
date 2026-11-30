@@ -102,8 +102,16 @@ reward distributions are available independently of their specialized objectives
   classes bounded about their own unknown mean.
 - QDS tail compression preserves positive mass, total count and empirical mean.
   Support/concentration ordering can change the association of seeded gamma
-  draws while preserving the sampling law. Raw NPTS/BDS/RDS retain exact source
-  action traces in the checked comparisons.
+  draws while preserving the sampling law. Raw BDS/RDS retain exact source
+  action traces; NPTS uses the constant-law correction below.
+- Constant-valued Dirichlet laws return their exact support value after sampling
+  weights. The old dot product could produce 1 +/- a few ulps for a point mass
+  at 1, changing NPTS tie breaking across NumPy/BLAS versions. The independent
+  historical reference adapter canonicalizes the same constant probability
+  mixtures, and records this convention in the fixture. Only the bounded NPTS
+  seed-42 trace changed when this correction was introduced; its old decisions
+  depended on platform-specific rounding. All 62 generated traces agree under
+  NumPy 1.26.3 and 2.2.6 with the explicit convention.
 - SGB starts uniformly and uses a stable softmax. SAMBA requires transformed
   rewards in [0,1] and alpha in (0,1). Affine transformations affect learning,
   while reported reward statistics remain original observations.
@@ -122,7 +130,8 @@ compiles selected inspected historical definitions without importing their
 drivers or central policy implementations. Its checked-in fixture stores source
 hashes and 62 traces for NPTS, BDS/RDS, generalized NPTS, vanilla bootstrap,
 ReBoot/ReBootG, Gaussian IMED, SGB, scheduled SGB and SAMBA over bounded,
-Gaussian and tied reward tapes. These match exactly. Together with the existing
+Gaussian and tied reward tapes. These match exactly under the documented
+constant-law convention. Together with the existing
 108 SDA cases there are 170 frozen source comparisons. Normal tests require
 neither the external SGB folder nor Context.
 

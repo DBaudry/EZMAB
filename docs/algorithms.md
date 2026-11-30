@@ -146,6 +146,11 @@ observations. `NPTSStar` uses the candidate rule after every arm has been
 observed, and the ordinary NPTS rule beforehand. Reference means use actual
 observations, correcting the historical pseudo-count shrinkage.
 
+A Dirichlet law whose support values are all identical returns that value
+exactly, after drawing its weights. This preserves random-stream consumption
+and prevents tiny normalization/reduction errors from creating artificial
+winners between mathematically tied constant posteriors.
+
 `DirichletDueling` chooses the most-pulled arm as leader, then evaluates all
 lower-count challengers from one round snapshot. An empirically better
 challenger wins directly; otherwise its Dirichlet draw must exceed the leader

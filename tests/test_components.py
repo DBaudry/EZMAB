@@ -10,6 +10,7 @@ from mab_library.components import (
     GaussianPosterior, BetaBernoulliPosterior, GammaExponentialPosterior,
 )
 from mab_library.state import RunningStatistics
+from mab_library.components.empirical import dirichlet_mean
 
 
 def test_divergences_match_closed_forms_and_endpoint_limits():
@@ -61,6 +62,29 @@ def test_empirical_representations_preserve_count_and_mean(representation):
     assert np.all(weights > 0)
     assert weights.sum() == len(x)
     assert weights @ values / weights.sum() == pytest.approx(x.mean())
+
+
+@pytest.mark.parametrize("value", [-7.5, 0.0, 1.0])
+@pytest.mark.parametrize("size", [1, 2, 5, 20])
+def test_constant_dirichlet_law_is_exact_and_preserves_rng_consumption(value, size):
+    rng, reference = np.random.default_rng(42), np.random.default_rng(42)
+    concentration = np.ones(size)
+    for _ in range(30):
+        assert dirichlet_mean(np.full(size, value), concentration, rng) == value
+        reference.dirichlet(concentration)
+    assert rng.bit_generator.state == reference.bit_generator.state
+
+
+def test_nonconstant_dirichlet_mean_has_the_expected_distribution():
+    rng = np.random.default_rng(9)
+    values, concentration = np.array([0.0, .2, 1.0]), np.array([2.0, 3.0, 1.0])
+    draws = np.array([dirichlet_mean(values, concentration, rng) for _ in range(5000)])
+    expected_mean = concentration @ values / concentration.sum()
+    expected_variance = (concentration @ (values-expected_mean)**2
+                         / concentration.sum() / (concentration.sum()+1))
+    assert np.all((0 <= draws) & (draws <= 1))
+    assert draws.mean() == pytest.approx(expected_mean, abs=5*np.sqrt(expected_variance/len(draws)))
+    assert draws.var() == pytest.approx(expected_variance, rel=.1)
 
 
 def test_anchor_rules_are_on_the_observation_scale():

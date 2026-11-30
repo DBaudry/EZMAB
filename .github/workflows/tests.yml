@@ -10,9 +10,17 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    name: Python ${{ matrix.python }} / ${{ matrix.numpy }}
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.10", "3.13"]
+        include:
+          - python: "3.10"
+            numpy: "numpy<2"
+          - python: "3.10"
+            numpy: "numpy>=2"
+          - python: "3.13"
+            numpy: "numpy>=2"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -20,7 +28,7 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
       - name: Install development package
-        run: python -m pip install -e '.[dev,optimization]'
+        run: python -m pip install -e '.[dev,optimization]' '${{ matrix.numpy }}'
       - name: Test source package
         run: python -m pytest
       - name: Run a small comparison experiment
@@ -36,7 +44,7 @@ jobs:
       - name: Install wheel in a separate environment
         run: |
           python -m venv "$RUNNER_TEMP/wheel-env"
-          "$RUNNER_TEMP/wheel-env/bin/python" -m pip install dist/*.whl pytest cvxpy
+          "$RUNNER_TEMP/wheel-env/bin/python" -m pip install dist/*.whl pytest cvxpy '${{ matrix.numpy }}'
       - name: Test installed wheel outside the checkout
         working-directory: ${{ runner.temp }}
         run: |

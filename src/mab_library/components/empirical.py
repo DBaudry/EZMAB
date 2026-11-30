@@ -37,5 +37,14 @@ class QuantileEmpirical:
 
 
 def dirichlet_mean(values, concentration, rng):
-    """A Bayesian bootstrap mean; concentrations represent empirical mass."""
-    return float(rng.dirichlet(np.asarray(concentration, dtype=float)) @ np.asarray(values))
+    """A Bayesian bootstrap mean; concentrations represent empirical mass.
+
+    Constant support is a point mass. Return its exact value so reduction
+    round-off cannot create artificial winners when these draws are tied.
+    Still sample the weights to preserve the policy's random stream.
+    """
+    weights = rng.dirichlet(np.asarray(concentration, dtype=float))
+    values = np.asarray(values)
+    if np.all(values == values[0]):
+        return float(values[0])
+    return float(weights @ values)
