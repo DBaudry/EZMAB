@@ -69,7 +69,7 @@ For Bernoulli likelihoods use an explicit posterior/divergence or a named preset
 ## Policy catalog and papers
 
 The [policy catalog](docs/policies/README.md) links to a README for each setting,
-with an entry for every one of the **101 public policies**. Entries give canonical
+with an entry for every one of the **106 public policies**. Entries give canonical
 imports, originating papers, later analyses, model and prior qualifications, and
 explicit labels for local variants. The [bibliography](docs/references.md) and
 [BibTeX file](docs/references.bib) collect the references in one place.
@@ -78,7 +78,7 @@ explicit labels for local variants. The [bibliography](docs/references.md) and
 
 | Problem | Environment / runner | Implementations |
 | --- | --- | --- |
-| Stationary expected reward | `StationaryBandit` / `run` | UCB/KL-UCB, IMED/MED, TS/NPTS, bootstrap, SDA/BESA/SSMC, SGB/SAMBA |
+| Stationary expected reward | `StationaryBandit` / `run` | UCB/KL-UCB, IMED/MED (empirical, fast, online, grid), TS/NPTS, bootstrap, SDA/BESA/SSMC, SGB/SAMBA |
 | Lower-tail reward CVaR | `CVaRBandit` / `run_cvar` | CVaR-NPTS, bootstrap, finite-support TS, Brown-UCB, MARAB, CVaR-UCB, CVaR-RB-SDA |
 | Maximum observed reward | `ExtremeBandit` / `run_extreme` | ExtremeHunter/ETC, MoMax/QoMax ETC/SDA, SMAX, MaxMedian, ThresholdAscent |
 | Changing expected rewards | `PiecewiseStationaryBandit` / `run_nonstationary` | Sliding-window/discounted TS and UCB/KL-UCB, EXP3.S, restarted EXP3, CUSUM, monitored UCB, SW-SDA |
@@ -111,7 +111,7 @@ src/ezmab/
     mab/             # Stationary independent-arm mean reward
       optimism/      # UCB, KL-UCB, Bayes-UCB, MOSS, robust/tuned indices
       sampling/      # thompson/, dirichlet/, resampling/
-      divergence/    # IMED/MED and empirical/moment variants
+      divergence/    # IMED/MED, fast/online/grid and moment variants
       subsampling/   # SDA, BESA, SSMC and stationary limited-memory SDA
       policy_gradient/ # SGB and SAMBA
       exploration/   # Generic index rules, exploration and commitment
@@ -144,15 +144,15 @@ extension. See [architecture](docs/architecture.md), [policy catalog](docs/polic
 ## Experiments and validation
 
 ```bash
-python experiments/subsampling/run.py --jobs -1 --output outputs/subsampling
-python experiments/stationary_families/run.py --jobs -1 --output outputs/stationary
-python experiments/extensions/run.py --jobs -1 --output outputs/extensions
+python experiments/validation/subsampling/run.py --jobs -1 --output outputs/subsampling
+python experiments/validation/stationary_families/run.py --jobs -1 --output outputs/stationary
+python experiments/validation/extensions/run.py --jobs -1 --output outputs/extensions
 ```
 
 The standard comparison budget is **2,000 pulls × 80 independent repetitions**.
 Use `--horizon 30 --runs 2` for a smoke run. Results include numeric trajectories,
 seeds, sample standard errors, recipes and software/source metadata. Use a new
-output directory each time. The [extension driver](experiments/extensions/README.md)
+output directory each time. The [extension driver](experiments/validation/extensions/README.md)
 supports filtering by objective or policy.
 
 The suite checks every public concrete policy, 170 frozen stationary traces and
@@ -162,3 +162,9 @@ in this repository. [CI](.github/workflows/tests.yml) tests Python 3.10/3.13 and
 NumPy 1/2, including installed-wheel execution. See
 [validation and release work](docs/release.md) for completed checks and remaining
 release tasks. Policy attribution is collected in the [bibliography](docs/references.md).
+
+## Paper reproductions
+
+[Experiments](experiments/README.md) organizes nine paper suites with parallel
+100-run review settings, portable aggregate statistics and explicit reproduction
+limits. The older engineering examples live in `experiments/validation/`.

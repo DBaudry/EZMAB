@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def extension_driver():
     spec = importlib.util.spec_from_file_location(
-        "mc_extensions", ROOT / "experiments/extensions/run.py"
+        "mc_extensions", ROOT / "experiments/validation/extensions/run.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -62,7 +62,7 @@ def test_parallel_really_executes_in_worker_processes():
 
 @pytest.mark.parametrize(
     "problem",
-    json.loads((ROOT / "experiments/extensions/config.json").read_text())["problems"],
+    json.loads((ROOT / "experiments/validation/extensions/config.json").read_text())["problems"],
     ids=lambda p: p["name"],
 )
 def test_all_objective_settings_match_serial_and_round_trip(tmp_path, problem):

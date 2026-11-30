@@ -4,13 +4,13 @@
 
 Start with a setting, then choose a policy family. The code follows the same hierarchy under `ezmab.policies.<setting>.<family>`. `optimism` contains confidence and posterior-quantile methods; shared statistical tools live in `ezmab.components`.
 
-This index covers **101 public policies** and **56 references**. Sources were checked against papers, proceedings or author manuscripts on 2026-11-30. The abstract `Policy` interface is shared infrastructure.
+This index covers **106 public policies** and **58 references**. Sources were checked against papers, proceedings or author manuscripts on 2026-11-30. The abstract `Policy` interface is shared infrastructure.
 
 [Full bibliography](../references.md) · [BibTeX](../references.bib) · [Machine-readable catalog](../policy_references.json) · [Defaults and assumptions](../algorithms.md)
 
 | Setting | Policies | Families |
 | --- | ---: | --- |
-| [Stationary mean-reward MAB](mab/README.md) | 52 | `divergence`, `exploration`, `optimism`, `policy_gradient`, `sampling.dirichlet`, `sampling.resampling`, `sampling.thompson`, `subsampling` |
+| [Stationary mean-reward MAB](mab/README.md) | 57 | `divergence`, `exploration`, `optimism`, `policy_gradient`, `sampling.dirichlet`, `sampling.resampling`, `sampling.thompson`, `subsampling` |
 | [Risk-aware MAB: lower-tail CVaR](risk/README.md) | 7 | `optimism`, `sampling`, `subsampling` |
 | [Extreme bandits](extreme/README.md) | 12 | `exploration`, `optimism`, `order_statistics`, `subsampling` |
 | [Nonstationary MAB](nonstationary/README.md) | 12 | `adversarial`, `exploration`, `optimism`, `sampling`, `subsampling` |

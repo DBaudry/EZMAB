@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def driver():
     spec = importlib.util.spec_from_file_location(
-        "revenue_audit", ROOT / "experiments/revenue_audit/run.py"
+        "revenue_audit", ROOT / "experiments/validation/revenue_audit/run.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

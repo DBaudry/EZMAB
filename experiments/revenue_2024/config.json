@@ -1,0 +1,463 @@
+{
+  "id": "revenue_2024",
+  "title": "Multi-armed bandits with guaranteed revenue per arm",
+  "citation": "revenue2024",
+  "runs": 100,
+  "review_horizon_cap": 2000,
+  "cases": [
+    {
+      "id": "sinha-instance",
+      "locator": "Section 4.1 Figures 1/3; Appendix C Figure 4",
+      "paper_horizon": 100000,
+      "paper_runs": 200,
+      "problem": {
+        "objective": "revenue",
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.335
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.203
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.241
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.781
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.617
+            }
+          }
+        ],
+        "minimum_revenues": [
+          0.167,
+          0.067,
+          0,
+          0,
+          0
+        ]
+      },
+      "policies": [
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SGOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "greedy",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "DOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_ucb",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SPOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_lcb",
+          "normalize": false
+        },
+        {
+          "policy": "RevenueETC",
+          "label": "P-SGOC",
+          "parameters": {},
+          "tuning": "revenue"
+        },
+        {
+          "policy": "BanditQ",
+          "label": "BanditQ",
+          "parameters": {},
+          "tuning": "revenue"
+        },
+        {
+          "policy": "LagrangeBwK",
+          "label": "LagrangeBwK corrected",
+          "parameters": {},
+          "tuning": "revenue"
+        },
+        {
+          "policy": "LagrangeBwK",
+          "label": "LagrangeBwK paper experiment",
+          "parameters": {
+            "variant": "archived"
+          },
+          "tuning": "revenue"
+        }
+      ],
+      "horizons": [
+        100,
+        215,
+        464,
+        1000,
+        2154,
+        4642,
+        10000,
+        21544,
+        46416,
+        100000
+      ],
+      "notes": "Non-anytime policies are rerun for every horizon. Corrected and published-experiment LagrangeBwK conventions are distinguished."
+    },
+    {
+      "id": "feasibility-0",
+      "locator": "Appendix C Figure 2",
+      "paper_horizon": 100000,
+      "paper_runs": 200,
+      "problem": {
+        "objective": "revenue",
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.8
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.9
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.7
+            }
+          }
+        ],
+        "minimum_revenues": [
+          0.26666666666666666,
+          0.3,
+          0.2333333333333333
+        ]
+      },
+      "policies": [
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SGOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "greedy",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "DOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_ucb",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SPOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_lcb",
+          "normalize": false
+        },
+        {
+          "policy": "RevenueETC",
+          "label": "P-SGOC",
+          "parameters": {},
+          "tuning": "revenue"
+        },
+        {
+          "policy": "BanditQ",
+          "label": "BanditQ",
+          "parameters": {},
+          "tuning": "revenue"
+        }
+      ],
+      "horizons": [
+        100,
+        215,
+        464,
+        1000,
+        2154,
+        4642,
+        10000,
+        21544,
+        46416,
+        100000
+      ],
+      "notes": "Nonlinear long-term positive parts are taken AFTER averaging allocations across seeds; uncertainty uses a whole-trajectory bootstrap."
+    },
+    {
+      "id": "feasibility-0.1",
+      "locator": "Appendix C Figure 2",
+      "paper_horizon": 100000,
+      "paper_runs": 200,
+      "problem": {
+        "objective": "revenue",
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.8
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.9
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.7
+            }
+          }
+        ],
+        "minimum_revenues": [
+          0.24000000000000002,
+          0.27,
+          0.21
+        ]
+      },
+      "policies": [
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SGOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "greedy",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "DOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_ucb",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SPOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_lcb",
+          "normalize": false
+        },
+        {
+          "policy": "RevenueETC",
+          "label": "P-SGOC",
+          "parameters": {},
+          "tuning": "revenue"
+        },
+        {
+          "policy": "BanditQ",
+          "label": "BanditQ",
+          "parameters": {},
+          "tuning": "revenue"
+        }
+      ],
+      "horizons": [
+        100,
+        215,
+        464,
+        1000,
+        2154,
+        4642,
+        10000,
+        21544,
+        46416,
+        100000
+      ],
+      "notes": "Nonlinear long-term positive parts are taken AFTER averaging allocations across seeds; uncertainty uses a whole-trajectory bootstrap."
+    },
+    {
+      "id": "feasibility-0.5",
+      "locator": "Appendix C Figure 2",
+      "paper_horizon": 100000,
+      "paper_runs": 200,
+      "problem": {
+        "objective": "revenue",
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.8
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.9
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.7
+            }
+          }
+        ],
+        "minimum_revenues": [
+          0.13333333333333333,
+          0.15,
+          0.11666666666666665
+        ]
+      },
+      "policies": [
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SGOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "greedy",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "DOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_ucb",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SPOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_lcb",
+          "normalize": false
+        },
+        {
+          "policy": "RevenueETC",
+          "label": "P-SGOC",
+          "parameters": {},
+          "tuning": "revenue"
+        },
+        {
+          "policy": "BanditQ",
+          "label": "BanditQ",
+          "parameters": {},
+          "tuning": "revenue"
+        }
+      ],
+      "horizons": [
+        100,
+        215,
+        464,
+        1000,
+        2154,
+        4642,
+        10000,
+        21544,
+        46416,
+        100000
+      ],
+      "notes": "Nonlinear long-term positive parts are taken AFTER averaging allocations across seeds; uncertainty uses a whole-trajectory bootstrap."
+    },
+    {
+      "id": "feasibility-0.9",
+      "locator": "Appendix C Figure 2",
+      "paper_horizon": 100000,
+      "paper_runs": 200,
+      "problem": {
+        "objective": "revenue",
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.8
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.9
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.7
+            }
+          }
+        ],
+        "minimum_revenues": [
+          0.02666666666666666,
+          0.029999999999999995,
+          0.023333333333333327
+        ]
+      },
+      "policies": [
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SGOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "greedy",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "DOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_ucb",
+          "normalize": false
+        },
+        {
+          "policy": "FairRevenuePolicy",
+          "label": "SPOC",
+          "parameters": {},
+          "tuning": "revenue",
+          "allocation": "kl_lcb",
+          "normalize": false
+        },
+        {
+          "policy": "RevenueETC",
+          "label": "P-SGOC",
+          "parameters": {},
+          "tuning": "revenue"
+        },
+        {
+          "policy": "BanditQ",
+          "label": "BanditQ",
+          "parameters": {},
+          "tuning": "revenue"
+        }
+      ],
+      "horizons": [
+        100,
+        215,
+        464,
+        1000,
+        2154,
+        4642,
+        10000,
+        21544,
+        46416,
+        100000
+      ],
+      "notes": "Nonlinear long-term positive parts are taken AFTER averaging allocations across seeds; uncertainty uses a whole-trajectory bootstrap."
+    }
+  ],
+  "illustrations": []
+}

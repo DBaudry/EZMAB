@@ -1,4 +1,6 @@
 # Local workspace settings and repository-cleanup reports.
+/Context/
+/context/
 /.agents/
 /.codex/
 /.aws/

@@ -5,9 +5,9 @@ independent Bayesian policies, linear and finite latent models, and minimum-reve
 allocations. Every run counts actual reward samples, including partial SDA batches.
 
 ```bash
-python experiments/extensions/run.py --output outputs/extensions
-python experiments/extensions/run.py --horizon 30 --runs 2 --output outputs/extensions-smoke
-python experiments/extensions/run.py --policy CVaRNPTS --policy QoMaxSDA --output outputs/selected-extensions
+python experiments/validation/extensions/run.py --output outputs/extensions
+python experiments/validation/extensions/run.py --horizon 30 --runs 2 --output outputs/extensions-smoke
+python experiments/validation/extensions/run.py --policy CVaRNPTS --policy QoMaxSDA --output outputs/selected-extensions
 ```
 
 Defaults are **2,000 pulls × 80 independent repetitions**. Use `--objective cvar`
@@ -20,7 +20,7 @@ runs still include a switch.
 Use `--jobs 4` or `--jobs -1` for parallel independent trajectories, after
 installing `ezmab[parallel]`. All objective runners share the same deterministic
 execution backend; worker count does not change the result. See the
-[Monte Carlo guide](../../docs/monte_carlo.md). The [plotting helpers](../../docs/plotting.md)
+[Monte Carlo guide](../../../docs/monte_carlo.md). The [plotting helpers](../../../docs/plotting.md)
 read saved results directly, including vector metrics with an explicit arm:
 
 ```bash

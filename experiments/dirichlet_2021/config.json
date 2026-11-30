@@ -1,0 +1,604 @@
+{
+  "id": "dirichlet_2021",
+  "title": "From Optimality to Robustness: Adaptive Re-Sampling Strategies in Stochastic Bandits",
+  "citation": "dirichlet2021",
+  "runs": 100,
+  "review_horizon_cap": 2000,
+  "cases": [
+    {
+      "id": "dssat-support-bounds",
+      "locator": "Section 4 Figures 1–2; Appendix F.2 Figure 5–6 / Table 3",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "dataset": "dssat"
+      },
+      "policies": [
+        {
+          "policy": "UCB",
+          "label": "UCB",
+          "parameters": {
+            "exploration": 4650.0
+          }
+        },
+        {
+          "policy": "BinarizedThompsonSampling",
+          "label": "Binarized TS",
+          "parameters": {
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 9300.0
+              }
+            }
+          }
+        },
+        {
+          "policy": "EmpiricalIMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "BoundedKinf",
+              "parameters": {
+                "support": {
+                  "component": "BoundedSupport",
+                  "parameters": {
+                    "lower": 0,
+                    "upper": 9300.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {
+            "anchor": 9300.0,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 9300.0
+              }
+            }
+          }
+        },
+        {
+          "policy": "UCB",
+          "label": "UCB conservative",
+          "parameters": {
+            "exploration": 6975.0
+          }
+        },
+        {
+          "policy": "BinarizedThompsonSampling",
+          "label": "Binarized TS conservative",
+          "parameters": {
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 13950.0
+              }
+            }
+          }
+        },
+        {
+          "policy": "EmpiricalIMED",
+          "label": "IMED conservative",
+          "parameters": {
+            "divergence": {
+              "component": "BoundedKinf",
+              "parameters": {
+                "support": {
+                  "component": "BoundedSupport",
+                  "parameters": {
+                    "lower": 0,
+                    "upper": 13950.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "policy": "NPTS",
+          "label": "NPTS conservative",
+          "parameters": {
+            "anchor": 13950.0,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 13950.0
+              }
+            }
+          }
+        },
+        {
+          "policy": "BDS",
+          "label": "BDS",
+          "parameters": {
+            "rho": 4,
+            "gamma": 3500
+          }
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS",
+          "parameters": {
+            "rho": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "QDS",
+          "label": "QDS",
+          "parameters": {
+            "rho": 4,
+            "q_left": 0,
+            "q_right": 0.95
+          }
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RBSDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "Lossless empirical law from the available DSSAT samples; bound is ceil(max/100)*100 = 9300, as in the supplied script."
+    },
+    {
+      "id": "gaussian-mixture",
+      "locator": "Appendix F.3 Figure 7",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -0.3,
+                1.3
+              ],
+              "stds": [
+                0.5,
+                0.5
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -1.5,
+                0.6,
+                2.5
+              ],
+              "stds": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "weights": [
+                0.1,
+                0.8,
+                0.1
+              ]
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "RDS",
+          "label": "RDS",
+          "parameters": {
+            "rho": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "QDS",
+          "label": "QDS",
+          "parameters": {
+            "rho": 4,
+            "q_left": 0,
+            "q_right": 0.95
+          }
+        },
+        {
+          "policy": "KLUCB",
+          "label": "KLUCB",
+          "parameters": {
+            "divergence": {
+              "component": "GaussianKL",
+              "parameters": {
+                "variance": 0.25
+              }
+            }
+          }
+        },
+        {
+          "policy": "IMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "GaussianKL",
+              "parameters": {
+                "variance": 0.25
+              }
+            }
+          }
+        },
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "GaussianThompsonSampling",
+          "parameters": {
+            "observation_variance": 0.25
+          }
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RBSDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "The supplied text says both total variances equal .5², but the specified mixture variances are 0.89 and 1.0584. Retain the specified modes and explicitly misspecified Gaussian proxy .25."
+    },
+    {
+      "id": "bds-sensitivity",
+      "locator": "Appendix F.4 Figure 8",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Uniform",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          },
+          {
+            "distribution": "Uniform",
+            "parameters": {
+              "lower": 0.2,
+              "upper": 0.9
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BDS",
+          "label": "rho=0.1",
+          "parameters": {
+            "rho": 0.1,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "BDS",
+          "label": "rho=1",
+          "parameters": {
+            "rho": 1.0,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "BDS",
+          "label": "rho=2",
+          "parameters": {
+            "rho": 2.0,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "BDS",
+          "label": "rho=4",
+          "parameters": {
+            "rho": 4.0,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "BDS",
+          "label": "rho=9.49122",
+          "parameters": {
+            "rho": 9.491221581029905,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "BDS",
+          "label": "rho=50",
+          "parameters": {
+            "rho": 50.0,
+            "gamma": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "light-tail-robustness",
+      "locator": "Appendix F.5 Figure 9",
+      "paper_horizon": 50000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 1.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 2.0,
+              "std": 3.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "UCB",
+          "label": "Misspecified UCB",
+          "parameters": {
+            "exploration": 1
+          }
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS log^0.5",
+          "parameters": {
+            "rho": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "RobustUCB",
+          "label": "R-UCB log^0.5",
+          "parameters": {
+            "growth": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS log^1",
+          "parameters": {
+            "rho": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 1
+              }
+            }
+          }
+        },
+        {
+          "policy": "RobustUCB",
+          "label": "R-UCB log^1",
+          "parameters": {
+            "growth": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 1
+              }
+            }
+          }
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS log^2",
+          "parameters": {
+            "rho": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 2
+              }
+            }
+          }
+        },
+        {
+          "policy": "RobustUCB",
+          "label": "R-UCB log^2",
+          "parameters": {
+            "growth": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 2
+              }
+            }
+          }
+        }
+      ],
+      "notes": "Follow the published Figure 9 horizon 50,000 and Gaussian standard deviations 1 and 3. A companion script instead uses standard deviation 2 for the first arm."
+    },
+    {
+      "id": "empirical-kinf-gaussian",
+      "locator": "Appendix F.6 Figures 10–12",
+      "paper_horizon": 1000000,
+      "paper_runs": 1000,
+      "problem": {
+        "kind": "empirical_kinf",
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 2,
+              "std": 1
+            }
+          }
+        ],
+        "target": 3.0,
+        "model": "gaussian",
+        "n_arms": 1
+      },
+      "policies": [
+        {
+          "policy": "RandomPolicy",
+          "label": "K-inf diagnostic",
+          "parameters": {}
+        }
+      ],
+      "notes": "Independent prefix samples; compare empirical support bound to model K-inf. Inf values, if any, are retained, never silently dropped. Figures 10–11 use 1,000 replications at n=100,1000,10000; Figure 12 extends the sample-size trend. The exponential model KL is parameterized by means; a companion plotting helper reverses that convention.",
+      "checkpoints": [
+        100,
+        1000,
+        10000
+      ]
+    },
+    {
+      "id": "empirical-kinf-exponential",
+      "locator": "Appendix F.6 Figures 10–12",
+      "paper_horizon": 1000000,
+      "paper_runs": 1000,
+      "problem": {
+        "kind": "empirical_kinf",
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 2
+            }
+          }
+        ],
+        "target": 3.0,
+        "model": "exponential",
+        "n_arms": 1
+      },
+      "policies": [
+        {
+          "policy": "RandomPolicy",
+          "label": "K-inf diagnostic",
+          "parameters": {}
+        }
+      ],
+      "notes": "Independent prefix samples; compare empirical support bound to model K-inf. Inf values, if any, are retained, never silently dropped. Figures 10–11 use 1,000 replications at n=100,1000,10000; Figure 12 extends the sample-size trend. The exponential model KL is parameterized by means; a companion plotting helper reverses that convention.",
+      "checkpoints": [
+        100,
+        1000,
+        10000
+      ]
+    },
+    {
+      "id": "empirical-kinf-bernoulli",
+      "locator": "Appendix F.6 Figures 10–12",
+      "paper_horizon": 1000000,
+      "paper_runs": 1000,
+      "problem": {
+        "kind": "empirical_kinf",
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          }
+        ],
+        "target": 0.7,
+        "model": "bernoulli",
+        "n_arms": 1
+      },
+      "policies": [
+        {
+          "policy": "RandomPolicy",
+          "label": "K-inf diagnostic",
+          "parameters": {}
+        }
+      ],
+      "notes": "Independent prefix samples; compare empirical support bound to model K-inf. Inf values, if any, are retained, never silently dropped. Figures 10–11 use 1,000 replications at n=100,1000,10000; Figure 12 extends the sample-size trend. The exponential model KL is parameterized by means; a companion plotting helper reverses that convention.",
+      "checkpoints": [
+        100,
+        1000,
+        10000
+      ]
+    },
+    {
+      "id": "quantile-condition-gaussian",
+      "locator": "Appendix E Figures 3–4",
+      "paper_horizon": 2000,
+      "paper_runs": 100,
+      "problem": {
+        "kind": "quantile_condition",
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0,
+              "std": 1
+            }
+          }
+        ],
+        "model": "gaussian",
+        "target": 1.0,
+        "n_arms": 1
+      },
+      "policies": [
+        {
+          "policy": "RandomPolicy",
+          "label": "Quantile condition",
+          "parameters": {}
+        }
+      ],
+      "notes": "Deterministic probability quadrature (512 Gauss-Legendre nodes); paper_horizon=2000 is only a driver grid budget, not a published time horizon. Identical repetitions carry no Monte Carlo uncertainty."
+    },
+    {
+      "id": "quantile-condition-exponential",
+      "locator": "Appendix E Figures 3–4",
+      "paper_horizon": 2000,
+      "paper_runs": 100,
+      "problem": {
+        "kind": "quantile_condition",
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 2
+            }
+          }
+        ],
+        "model": "exponential",
+        "target": 3.0,
+        "n_arms": 1
+      },
+      "policies": [
+        {
+          "policy": "RandomPolicy",
+          "label": "Quantile condition",
+          "parameters": {}
+        }
+      ],
+      "notes": "Deterministic probability quadrature (512 Gauss-Legendre nodes); paper_horizon=2000 is only a driver grid budget, not a published time horizon. Identical repetitions carry no Monte Carlo uncertainty."
+    }
+  ],
+  "illustrations": []
+}

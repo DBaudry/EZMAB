@@ -140,3 +140,7 @@ __all__ += (
 from ezmab.policies.mab.sampling.thompson.thompson import BinarizedPolicy
 
 __all__ += ["BinarizedPolicy"]
+
+from ezmab.policies.mab.divergence.fast import FIMED, FMED, OIMED, OMED, DiscretizedIMED
+
+__all__ += ["FIMED", "FMED", "OIMED", "OMED", "DiscretizedIMED"]

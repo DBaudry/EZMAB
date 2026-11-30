@@ -25,6 +25,24 @@ class BoundedSupport:
 
 
 @dataclass(frozen=True)
+class UpperBoundedSupport:
+    """Known finite upper bound with no finite lower bound."""
+
+    upper: float = 1.0
+
+    def __post_init__(self):
+        finite_float(self.upper, "upper")
+
+    @property
+    def lower(self):
+        return -np.inf
+
+    def validate(self, reward):
+        if not np.isfinite(reward) or reward > self.upper:
+            raise ValueError(f"reward must be finite and at most {self.upper}")
+
+
+@dataclass(frozen=True)
 class PowerMoment:
     """Assume E|X|**power <= bound (or the centered counterpart).
 

@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import pytest
 
-DRIVER = Path(__file__).resolve().parents[1] / "experiments/subsampling/run.py"
+DRIVER = Path(__file__).resolve().parents[1] / "experiments/validation/subsampling/run.py"
 
 
 def test_driver_saves_overrides_all_policies_and_consistent_summaries(

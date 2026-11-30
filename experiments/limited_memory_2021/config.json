@@ -1,0 +1,583 @@
+{
+  "id": "limited_memory_2021",
+  "title": "On Limited-Memory Subsampling Strategies for Bandits",
+  "citation": "limited2021",
+  "runs": 100,
+  "review_horizon_cap": 2000,
+  "cases": [
+    {
+      "id": "stationary-memory",
+      "locator": "Section 5 Figure 3; Table 1 storage discussion",
+      "paper_horizon": 10000,
+      "paper_runs": 2000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.15
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LimitedMemorySDA",
+          "label": "LB-SDA-LM",
+          "parameters": {
+            "memory": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 2,
+                "offset": 50
+              }
+            }
+          },
+          "tuning": "limited_memory"
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "KLUCB",
+          "label": "kl-UCB",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-changes",
+      "locator": "Section 5 Figures 2/4",
+      "paper_horizon": 10000,
+      "paper_runs": 2000,
+      "problem": {
+        "kind": "piecewise",
+        "segments": [
+          {
+            "start": 0,
+            "arms": [
+              {
+                "distribution": "Bernoulli",
+                "parameters": {
+                  "p": 0.5
+                }
+              },
+              {
+                "distribution": "Bernoulli",
+                "parameters": {
+                  "p": 0.3
+                }
+              },
+              {
+                "distribution": "Bernoulli",
+                "parameters": {
+                  "p": 0.4
+                }
+              }
+            ]
+          },
+          {
+            "start": 0.3,
+            "arms": [
+              {
+                "distribution": "Bernoulli",
+                "parameters": {
+                  "p": 0.3
+                }
+              },
+              {
+                "distribution": "Bernoulli",
+                "parameters": {
+                  "p": 0.7
+                }
+              },
+              {
+                "distribution": "Bernoulli",
+                "parameters": {
+                  "p": 0.2
+                }
+              }
+            ]
+          },
+          {
+            "start": 0.5,
+            "arms": [
+              {
+                "distribution": "Bernoulli",
+                "parameters": {
+                  "p": 0.5
+                }
+              },
+              {
+                "distribution": "Bernoulli",
+                "parameters": {
+                  "p": 0.3
+                }
+              },
+              {
+                "distribution": "Bernoulli",
+                "parameters": {
+                  "p": 0.6
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SlidingWindowSDA",
+          "label": "SW-LB-SDA",
+          "parameters": {},
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "SlidingWindowThompsonSampling",
+          "label": "SlidingWindowThompsonSampling",
+          "parameters": {
+            "posterior": {
+              "component": "BetaBernoulliPosterior",
+              "parameters": {}
+            }
+          },
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "DiscountedThompsonSampling",
+          "label": "DiscountedThompsonSampling",
+          "parameters": {
+            "posterior": {
+              "component": "BetaBernoulliPosterior",
+              "parameters": {}
+            }
+          },
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "SlidingWindowKLUCB",
+          "label": "SlidingWindowKLUCB",
+          "parameters": {},
+          "tuning": "nonstationary",
+          "scale": 1
+        },
+        {
+          "policy": "DiscountedKLUCB",
+          "label": "DiscountedKLUCB",
+          "parameters": {},
+          "tuning": "nonstationary",
+          "scale": 1
+        },
+        {
+          "policy": "CUSUMUCB",
+          "label": "CUSUMUCB",
+          "parameters": {},
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "MonitoredUCB",
+          "label": "MonitoredUCB",
+          "parameters": {},
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "EXP3S",
+          "label": "EXP3S",
+          "parameters": {},
+          "tuning": "nonstationary"
+        }
+      ],
+      "notes": "Change-point fractions rescale only in review mode. Paper text gives last sigma=.25; one notebook uses .5. This manifest follows the paper."
+    },
+    {
+      "id": "gaussian-changing-means",
+      "locator": "Section 5 Figures 2/5",
+      "paper_horizon": 10000,
+      "paper_runs": 2000,
+      "problem": {
+        "kind": "piecewise",
+        "segments": [
+          {
+            "start": 0,
+            "arms": [
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.9,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.5,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.4,
+                  "std": 0.5
+                }
+              }
+            ]
+          },
+          {
+            "start": 0.25,
+            "arms": [
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.4,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.8,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.5,
+                  "std": 0.5
+                }
+              }
+            ]
+          },
+          {
+            "start": 0.45,
+            "arms": [
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.3,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.2,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.7,
+                  "std": 0.5
+                }
+              }
+            ]
+          },
+          {
+            "start": 0.7,
+            "arms": [
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.9,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.8,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.4,
+                  "std": 0.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SlidingWindowSDA",
+          "label": "SW-LB-SDA",
+          "parameters": {},
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "SlidingWindowThompsonSampling",
+          "label": "SlidingWindowThompsonSampling",
+          "parameters": {
+            "posterior": {
+              "component": "GaussianPosterior",
+              "parameters": {
+                "observation_variance": 0.25
+              }
+            }
+          },
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "DiscountedThompsonSampling",
+          "label": "DiscountedThompsonSampling",
+          "parameters": {
+            "posterior": {
+              "component": "GaussianPosterior",
+              "parameters": {
+                "observation_variance": 0.25
+              }
+            }
+          },
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "SlidingWindowUCB",
+          "label": "SlidingWindowUCB",
+          "parameters": {
+            "confidence": {
+              "component": "GaussianConfidence",
+              "parameters": {
+                "variance": 0.25
+              }
+            }
+          },
+          "tuning": "nonstationary",
+          "scale": 2
+        },
+        {
+          "policy": "DiscountedUCB",
+          "label": "DiscountedUCB",
+          "parameters": {
+            "confidence": {
+              "component": "GaussianConfidence",
+              "parameters": {
+                "variance": 0.25
+              }
+            }
+          },
+          "tuning": "nonstationary",
+          "scale": 2
+        },
+        {
+          "policy": "UCB",
+          "label": "UCB",
+          "parameters": {
+            "exploration": 0.5
+          }
+        }
+      ],
+      "notes": "Change-point fractions rescale only in review mode. Paper text gives last sigma=.25; one notebook uses .5. This manifest follows the paper."
+    },
+    {
+      "id": "gaussian-changing-variance",
+      "locator": "Section 5 Figures 2/6",
+      "paper_horizon": 10000,
+      "paper_runs": 2000,
+      "problem": {
+        "kind": "piecewise",
+        "segments": [
+          {
+            "start": 0,
+            "arms": [
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.9,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.5,
+                  "std": 0.5
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.4,
+                  "std": 0.5
+                }
+              }
+            ]
+          },
+          {
+            "start": 0.25,
+            "arms": [
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.4,
+                  "std": 0.25
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.8,
+                  "std": 0.25
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.5,
+                  "std": 0.25
+                }
+              }
+            ]
+          },
+          {
+            "start": 0.45,
+            "arms": [
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.3,
+                  "std": 1.0
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.2,
+                  "std": 1.0
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.7,
+                  "std": 1.0
+                }
+              }
+            ]
+          },
+          {
+            "start": 0.7,
+            "arms": [
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.9,
+                  "std": 0.25
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.8,
+                  "std": 0.25
+                }
+              },
+              {
+                "distribution": "Gaussian",
+                "parameters": {
+                  "mean": 0.4,
+                  "std": 0.25
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SlidingWindowSDA",
+          "label": "SW-LB-SDA",
+          "parameters": {},
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "SlidingWindowThompsonSampling",
+          "label": "SlidingWindowThompsonSampling",
+          "parameters": {
+            "posterior": {
+              "component": "GaussianPosterior",
+              "parameters": {
+                "observation_variance": 1
+              }
+            }
+          },
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "DiscountedThompsonSampling",
+          "label": "DiscountedThompsonSampling",
+          "parameters": {
+            "posterior": {
+              "component": "GaussianPosterior",
+              "parameters": {
+                "observation_variance": 1
+              }
+            }
+          },
+          "tuning": "nonstationary"
+        },
+        {
+          "policy": "SlidingWindowUCB",
+          "label": "SlidingWindowUCB",
+          "parameters": {
+            "confidence": {
+              "component": "GaussianConfidence",
+              "parameters": {
+                "variance": 1
+              }
+            }
+          },
+          "tuning": "nonstationary",
+          "scale": 3
+        },
+        {
+          "policy": "DiscountedUCB",
+          "label": "DiscountedUCB",
+          "parameters": {
+            "confidence": {
+              "component": "GaussianConfidence",
+              "parameters": {
+                "variance": 1
+              }
+            }
+          },
+          "tuning": "nonstationary",
+          "scale": 3
+        },
+        {
+          "policy": "UCB",
+          "label": "UCB",
+          "parameters": {
+            "exploration": 1
+          }
+        }
+      ],
+      "notes": "Change-point fractions rescale only in review mode. Paper text gives last sigma=.25; one notebook uses .5. This manifest follows the paper."
+    }
+  ],
+  "illustrations": []
+}

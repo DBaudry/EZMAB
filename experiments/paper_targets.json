@@ -1,0 +1,3545 @@
+{
+  "schema_version": 1,
+  "description": "Manually transcribed published table means and (where supplied) trajectory standard deviations. References are indexed in docs/references.md. Runtime targets are excluded because hardware and concurrency differ.",
+  "targets": [
+    {
+      "paper": "cvar_2021",
+      "case": "small-alpha-mixture",
+      "policy": "U-UCB",
+      "horizon": 1000,
+      "mean": 49.1,
+      "std": 0.3,
+      "runs": 5000,
+      "locator": "Table 13",
+      "rounding": 0.1
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "small-alpha-mixture",
+      "policy": "U-UCB",
+      "horizon": 5000,
+      "mean": 245,
+      "std": 1.1,
+      "runs": 5000,
+      "locator": "Table 13",
+      "rounding": 0.1
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "small-alpha-mixture",
+      "policy": "U-UCB",
+      "horizon": 10000,
+      "mean": 489.1,
+      "std": 2.2,
+      "runs": 5000,
+      "locator": "Table 13",
+      "rounding": 0.1
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "small-alpha-mixture",
+      "policy": "CVaR-UCB",
+      "horizon": 1000,
+      "mean": 53.2,
+      "std": 5.6,
+      "runs": 5000,
+      "locator": "Table 13",
+      "rounding": 0.1
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "small-alpha-mixture",
+      "policy": "CVaR-UCB",
+      "horizon": 5000,
+      "mean": 263.2,
+      "std": 24.7,
+      "runs": 5000,
+      "locator": "Table 13",
+      "rounding": 0.1
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "small-alpha-mixture",
+      "policy": "CVaR-UCB",
+      "horizon": 10000,
+      "mean": 518.4,
+      "std": 45,
+      "runs": 5000,
+      "locator": "Table 13",
+      "rounding": 0.1
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "small-alpha-mixture",
+      "policy": "B-CVTS",
+      "horizon": 1000,
+      "mean": 18,
+      "std": 37,
+      "runs": 5000,
+      "locator": "Table 13",
+      "rounding": 0.1
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "small-alpha-mixture",
+      "policy": "B-CVTS",
+      "horizon": 5000,
+      "mean": 35.5,
+      "std": 51,
+      "runs": 5000,
+      "locator": "Table 13",
+      "rounding": 0.1
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "small-alpha-mixture",
+      "policy": "B-CVTS",
+      "horizon": 10000,
+      "mean": 41,
+      "std": 66,
+      "runs": 5000,
+      "locator": "Table 13",
+      "rounding": 0.1
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat",
+      "policy": "UCB",
+      "horizon": 10000,
+      "mean": 252,
+      "runs": 50,
+      "locator": "Table 5"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat",
+      "policy": "NPTS",
+      "horizon": 10000,
+      "mean": 49,
+      "runs": 50,
+      "locator": "Table 5"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat",
+      "policy": "IMED",
+      "horizon": 10000,
+      "mean": 41,
+      "runs": 50,
+      "locator": "Table 5"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat",
+      "policy": "IMED-kl",
+      "horizon": 10000,
+      "mean": 148,
+      "runs": 50,
+      "locator": "Table 5"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat",
+      "policy": "OIMED",
+      "horizon": 10000,
+      "mean": 100,
+      "runs": 50,
+      "locator": "Table 5"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat",
+      "policy": "FIMED",
+      "horizon": 10000,
+      "mean": 40,
+      "runs": 50,
+      "locator": "Table 5"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat",
+      "policy": "kl-UCB",
+      "horizon": 10000,
+      "mean": 74,
+      "runs": 50,
+      "locator": "Table 5"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat",
+      "policy": "KL-UCB",
+      "horizon": 10000,
+      "mean": 60,
+      "runs": 50,
+      "locator": "Table 5"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "TS",
+      "horizon": 100,
+      "mean": 13.8,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "TS",
+      "horizon": 1000,
+      "mean": 27.8,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "TS",
+      "horizon": 10000,
+      "mean": 45.8,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "TS",
+      "horizon": 20000,
+      "mean": 52.2,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "IMED",
+      "horizon": 100,
+      "mean": 15.1,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "IMED",
+      "horizon": 1000,
+      "mean": 31.9,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "IMED",
+      "horizon": 10000,
+      "mean": 51.2,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "IMED",
+      "horizon": 20000,
+      "mean": 57.6,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "RB-SDA",
+      "horizon": 100,
+      "mean": 14.8,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "RB-SDA",
+      "horizon": 1000,
+      "mean": 31.8,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "RB-SDA",
+      "horizon": 10000,
+      "mean": 51.1,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "RB-SDA",
+      "horizon": 20000,
+      "mean": 57.7,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "WR-SDA",
+      "horizon": 100,
+      "mean": 14.3,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "WR-SDA",
+      "horizon": 1000,
+      "mean": 30.9,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "WR-SDA",
+      "horizon": 10000,
+      "mean": 50.6,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-bernoulli",
+      "policy": "WR-SDA",
+      "horizon": 20000,
+      "mean": 57.3,
+      "locator": "Table 4",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "TS",
+      "horizon": 100,
+      "mean": 41.2,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "TS",
+      "horizon": 1000,
+      "mean": 76.4,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "TS",
+      "horizon": 10000,
+      "mean": 118.5,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "TS",
+      "horizon": 20000,
+      "mean": 132.6,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "IMED",
+      "horizon": 100,
+      "mean": 45.1,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "IMED",
+      "horizon": 1000,
+      "mean": 82.1,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "IMED",
+      "horizon": 10000,
+      "mean": 124,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "IMED",
+      "horizon": 20000,
+      "mean": 138.1,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "RB-SDA",
+      "horizon": 100,
+      "mean": 38.1,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "RB-SDA",
+      "horizon": 1000,
+      "mean": 70.4,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "RB-SDA",
+      "horizon": 10000,
+      "mean": 111.8,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "RB-SDA",
+      "horizon": 20000,
+      "mean": 125.7,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "WR-SDA",
+      "horizon": 100,
+      "mean": 38.3,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "WR-SDA",
+      "horizon": 1000,
+      "mean": 72.7,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "WR-SDA",
+      "horizon": 10000,
+      "mean": 115.8,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bayesian-gaussian",
+      "policy": "WR-SDA",
+      "horizon": 20000,
+      "mean": 130.2,
+      "locator": "Table 5",
+      "runs": 10000
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-1",
+      "policy": "TS",
+      "horizon": 20000,
+      "mean": 48.2,
+      "std": 191.8,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-1",
+      "policy": "IMED",
+      "horizon": 20000,
+      "mean": 40,
+      "std": 78.4,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-1",
+      "policy": "BESA",
+      "horizon": 20000,
+      "mean": 45.7,
+      "std": 114.1,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-1",
+      "policy": "SSMC",
+      "horizon": 20000,
+      "mean": 41.9,
+      "std": 84.2,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-1",
+      "policy": "RB-SDA",
+      "horizon": 20000,
+      "mean": 44.8,
+      "std": 121.4,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-1",
+      "policy": "WR-SDA",
+      "horizon": 20000,
+      "mean": 45.4,
+      "std": 134.4,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-1",
+      "policy": "LB-SDA",
+      "horizon": 20000,
+      "mean": 46.6,
+      "std": 176.8,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-1",
+      "policy": "LDS-SDA",
+      "horizon": 20000,
+      "mean": 45.5,
+      "std": 109.7,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-2",
+      "policy": "TS",
+      "horizon": 20000,
+      "mean": 3.8,
+      "std": 9.9,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-2",
+      "policy": "IMED",
+      "horizon": 20000,
+      "mean": 3.4,
+      "std": 3.6,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-2",
+      "policy": "BESA",
+      "horizon": 20000,
+      "mean": 4.2,
+      "std": 25.1,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-2",
+      "policy": "SSMC",
+      "horizon": 20000,
+      "mean": 3.6,
+      "std": 41.9,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-2",
+      "policy": "RB-SDA",
+      "horizon": 20000,
+      "mean": 4.1,
+      "std": 14.3,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-2",
+      "policy": "WR-SDA",
+      "horizon": 20000,
+      "mean": 3.9,
+      "std": 13.4,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-2",
+      "policy": "LB-SDA",
+      "horizon": 20000,
+      "mean": 3.9,
+      "std": 8.7,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-2",
+      "policy": "LDS-SDA",
+      "horizon": 20000,
+      "mean": 5.4,
+      "std": 49.5,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-3",
+      "policy": "TS",
+      "horizon": 20000,
+      "mean": 832.8,
+      "std": 1065.1,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-3",
+      "policy": "IMED",
+      "horizon": 20000,
+      "mean": 779.9,
+      "std": 896.9,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-3",
+      "policy": "BESA",
+      "horizon": 20000,
+      "mean": 820.5,
+      "std": 1304.6,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-3",
+      "policy": "SSMC",
+      "horizon": 20000,
+      "mean": 856.9,
+      "std": 1111,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-3",
+      "policy": "RB-SDA",
+      "horizon": 20000,
+      "mean": 848.4,
+      "std": 1533.3,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-3",
+      "policy": "WR-SDA",
+      "horizon": 20000,
+      "mean": 778.4,
+      "std": 1118.7,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-3",
+      "policy": "LB-SDA",
+      "horizon": 20000,
+      "mean": 846.7,
+      "std": 1150.1,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-3",
+      "policy": "LDS-SDA",
+      "horizon": 20000,
+      "mean": 877.7,
+      "std": 1708.7,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-4",
+      "policy": "TS",
+      "horizon": 20000,
+      "mean": 258.3,
+      "std": 519.6,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-4",
+      "policy": "IMED",
+      "horizon": 20000,
+      "mean": 234.6,
+      "std": 126.6,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-4",
+      "policy": "BESA",
+      "horizon": 20000,
+      "mean": 525.4,
+      "std": 2115.1,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-4",
+      "policy": "SSMC",
+      "horizon": 20000,
+      "mean": 251.3,
+      "std": 328.3,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-4",
+      "policy": "RB-SDA",
+      "horizon": 20000,
+      "mean": 272.6,
+      "std": 692.2,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-4",
+      "policy": "WR-SDA",
+      "horizon": 20000,
+      "mean": 262.1,
+      "std": 524.4,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-4",
+      "policy": "LB-SDA",
+      "horizon": 20000,
+      "mean": 263.8,
+      "std": 477.9,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-4",
+      "policy": "LDS-SDA",
+      "horizon": 20000,
+      "mean": 258.4,
+      "std": 599,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-5",
+      "policy": "TS",
+      "horizon": 20000,
+      "mean": 25.6,
+      "std": 51.2,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-5",
+      "policy": "IMED",
+      "horizon": 20000,
+      "mean": 24,
+      "std": 33.6,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-5",
+      "policy": "BESA",
+      "horizon": 20000,
+      "mean": 55.7,
+      "std": 219.9,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-5",
+      "policy": "SSMC",
+      "horizon": 20000,
+      "mean": 25.6,
+      "std": 23.4,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-5",
+      "policy": "RB-SDA",
+      "horizon": 20000,
+      "mean": 25.5,
+      "std": 46.7,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-5",
+      "policy": "WR-SDA",
+      "horizon": 20000,
+      "mean": 25,
+      "std": 24,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-5",
+      "policy": "LB-SDA",
+      "horizon": 20000,
+      "mean": 26.5,
+      "std": 36.8,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-5",
+      "policy": "LDS-SDA",
+      "horizon": 20000,
+      "mean": 24.7,
+      "std": 37.6,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-6",
+      "policy": "TS",
+      "horizon": 20000,
+      "mean": 618.7,
+      "std": 672.3,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-6",
+      "policy": "IMED",
+      "horizon": 20000,
+      "mean": 603.6,
+      "std": 576.8,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-6",
+      "policy": "BESA",
+      "horizon": 20000,
+      "mean": 1184.2,
+      "std": 3096.4,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-6",
+      "policy": "SSMC",
+      "horizon": 20000,
+      "mean": 627.9,
+      "std": 755.6,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-6",
+      "policy": "RB-SDA",
+      "horizon": 20000,
+      "mean": 595.7,
+      "std": 790.7,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-6",
+      "policy": "WR-SDA",
+      "horizon": 20000,
+      "mean": 616,
+      "std": 780.2,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-6",
+      "policy": "LB-SDA",
+      "horizon": 20000,
+      "mean": 652.6,
+      "std": 685.3,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "exponential-6",
+      "policy": "LDS-SDA",
+      "horizon": 20000,
+      "mean": 605.9,
+      "std": 871.4,
+      "runs": 5000,
+      "locator": "Table 9"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-1",
+      "policy": "TS",
+      "mean": 11.2,
+      "std": 10,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-1",
+      "policy": "PHE",
+      "mean": 25.9,
+      "std": 87.9,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-1",
+      "policy": "BESA",
+      "mean": 11.7,
+      "std": 12.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-1",
+      "policy": "SSMC",
+      "mean": 12.3,
+      "std": 7.3,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-1",
+      "policy": "RB-SDA",
+      "mean": 11.5,
+      "std": 10.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-1",
+      "policy": "WR-SDA",
+      "mean": 11.6,
+      "std": 10.2,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-1",
+      "policy": "LB-SDA",
+      "mean": 12.2,
+      "std": 7.4,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-1",
+      "policy": "LDS-SDA",
+      "mean": 11.4,
+      "std": 9,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-2",
+      "policy": "TS",
+      "mean": 22.9,
+      "std": 29.2,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-2",
+      "policy": "PHE",
+      "mean": 24,
+      "std": 22,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-2",
+      "policy": "BESA",
+      "mean": 22.1,
+      "std": 25.2,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-2",
+      "policy": "SSMC",
+      "mean": 24.3,
+      "std": 38.2,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-2",
+      "policy": "RB-SDA",
+      "mean": 22,
+      "std": 34.5,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-2",
+      "policy": "WR-SDA",
+      "mean": 21.5,
+      "std": 17.3,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-2",
+      "policy": "LB-SDA",
+      "mean": 24,
+      "std": 24.6,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-2",
+      "policy": "LDS-SDA",
+      "mean": 21.8,
+      "std": 24.5,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-3",
+      "policy": "TS",
+      "mean": 94.2,
+      "std": 15.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-3",
+      "policy": "PHE",
+      "mean": 248.1,
+      "std": 25.5,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-3",
+      "policy": "BESA",
+      "mean": 88.1,
+      "std": 89.2,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-3",
+      "policy": "SSMC",
+      "mean": 100.1,
+      "std": 20,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-3",
+      "policy": "RB-SDA",
+      "mean": 89,
+      "std": 19.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-3",
+      "policy": "WR-SDA",
+      "mean": 86.9,
+      "std": 21.7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-3",
+      "policy": "LB-SDA",
+      "mean": 100.7,
+      "std": 21.3,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-3",
+      "policy": "LDS-SDA",
+      "mean": 89.2,
+      "std": 21.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-4",
+      "policy": "TS",
+      "mean": 108.1,
+      "std": 45.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-4",
+      "policy": "PHE",
+      "mean": 216.5,
+      "std": 89.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-4",
+      "policy": "BESA",
+      "mean": 147.5,
+      "std": 209.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-4",
+      "policy": "SSMC",
+      "mean": 119.9,
+      "std": 40.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-4",
+      "policy": "RB-SDA",
+      "mean": 105.1,
+      "std": 41.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-4",
+      "policy": "WR-SDA",
+      "mean": 106.9,
+      "std": 42.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-4",
+      "policy": "LB-SDA",
+      "mean": 119.6,
+      "std": 42.7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "bernoulli-4",
+      "policy": "LDS-SDA",
+      "mean": 106.8,
+      "std": 47.7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-1",
+      "policy": "TS",
+      "mean": 24.4,
+      "std": 17.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-1",
+      "policy": "ReBoot",
+      "mean": 92.2,
+      "std": 23.4,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-1",
+      "policy": "BESA",
+      "mean": 25.3,
+      "std": 27.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-1",
+      "policy": "SSMC",
+      "mean": 26.9,
+      "std": 52.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-1",
+      "policy": "RB-SDA",
+      "mean": 25.6,
+      "std": 62.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-1",
+      "policy": "WR-SDA",
+      "mean": 24.7,
+      "std": 20.6,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-1",
+      "policy": "LB-SDA",
+      "mean": 25.1,
+      "std": 17.9,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-1",
+      "policy": "LDS-SDA",
+      "mean": 26.5,
+      "std": 140.2,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-2",
+      "policy": "TS",
+      "mean": 73.5,
+      "std": 107.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-2",
+      "policy": "ReBoot",
+      "mean": 277.1,
+      "std": 41.3,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-2",
+      "policy": "BESA",
+      "mean": 122.5,
+      "std": 585.5,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-2",
+      "policy": "SSMC",
+      "mean": 74.8,
+      "std": 34.7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-2",
+      "policy": "RB-SDA",
+      "mean": 71,
+      "std": 152.2,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-2",
+      "policy": "WR-SDA",
+      "mean": 71.1,
+      "std": 50.2,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-2",
+      "policy": "LB-SDA",
+      "mean": 74.6,
+      "std": 35.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-2",
+      "policy": "LDS-SDA",
+      "mean": 69,
+      "std": 50.4,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-3",
+      "policy": "TS",
+      "mean": 49.7,
+      "std": 26.9,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-3",
+      "policy": "ReBoot",
+      "mean": 190.9,
+      "std": 29.6,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-3",
+      "policy": "BESA",
+      "mean": 72.1,
+      "std": 410.3,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-3",
+      "policy": "SSMC",
+      "mean": 51.3,
+      "std": 23.7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-3",
+      "policy": "RB-SDA",
+      "mean": 50.4,
+      "std": 156.5,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-3",
+      "policy": "WR-SDA",
+      "mean": 50,
+      "std": 33.3,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-3",
+      "policy": "LB-SDA",
+      "mean": 51.2,
+      "std": 22.4,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "gaussian-3",
+      "policy": "LDS-SDA",
+      "mean": 48.6,
+      "std": 41.6,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-1",
+      "policy": "Binarized TS",
+      "mean": 21.9,
+      "std": 20.4,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-1",
+      "policy": "NPTS",
+      "mean": 4.2,
+      "std": 0.6,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-1",
+      "policy": "PHE",
+      "mean": 22.3,
+      "std": 2.6,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-1",
+      "policy": "BESA",
+      "mean": 1.4,
+      "std": 1.7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-1",
+      "policy": "SSMC",
+      "mean": 1.5,
+      "std": 0.7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-1",
+      "policy": "RB-SDA",
+      "mean": 1.4,
+      "std": 1.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-1",
+      "policy": "WR-SDA",
+      "mean": 1.4,
+      "std": 0.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-1",
+      "policy": "LB-SDA",
+      "mean": 1.5,
+      "std": 0.7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-1",
+      "policy": "LDS-SDA",
+      "mean": 1.4,
+      "std": 0.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-2",
+      "policy": "Binarized TS",
+      "mean": 13.3,
+      "std": 7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-2",
+      "policy": "NPTS",
+      "mean": 8,
+      "std": 1.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-2",
+      "policy": "PHE",
+      "mean": 19.5,
+      "std": 3.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-2",
+      "policy": "BESA",
+      "mean": 4.6,
+      "std": 3.3,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-2",
+      "policy": "SSMC",
+      "mean": 4.7,
+      "std": 2.3,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-2",
+      "policy": "RB-SDA",
+      "mean": 4.4,
+      "std": 4.6,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-2",
+      "policy": "WR-SDA",
+      "mean": 4.5,
+      "std": 3.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-2",
+      "policy": "LB-SDA",
+      "mean": 4.6,
+      "std": 2.4,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-2",
+      "policy": "LDS-SDA",
+      "mean": 4.3,
+      "std": 2.9,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-3",
+      "policy": "Binarized TS",
+      "mean": 9.7,
+      "std": 10.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-3",
+      "policy": "NPTS",
+      "mean": 7.8,
+      "std": 4.5,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-3",
+      "policy": "PHE",
+      "mean": 48.5,
+      "std": 217.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-3",
+      "policy": "BESA",
+      "mean": 7.8,
+      "std": 9.4,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-3",
+      "policy": "SSMC",
+      "mean": 7.6,
+      "std": 5,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-3",
+      "policy": "RB-SDA",
+      "mean": 7.1,
+      "std": 10,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-3",
+      "policy": "WR-SDA",
+      "mean": 7.7,
+      "std": 13.4,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-3",
+      "policy": "LB-SDA",
+      "mean": 8.2,
+      "std": 27.5,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-3",
+      "policy": "LDS-SDA",
+      "mean": 7.1,
+      "std": 5.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-4",
+      "policy": "Binarized TS",
+      "mean": 86.6,
+      "std": 57.8,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-4",
+      "policy": "NPTS",
+      "mean": 70,
+      "std": 39.4,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-4",
+      "policy": "PHE",
+      "mean": 86,
+      "std": 53.7,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-4",
+      "policy": "BESA",
+      "mean": 76.5,
+      "std": 113.9,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-4",
+      "policy": "SSMC",
+      "mean": 69.5,
+      "std": 40.9,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-4",
+      "policy": "RB-SDA",
+      "mean": 64.9,
+      "std": 60.5,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-4",
+      "policy": "WR-SDA",
+      "mean": 64.8,
+      "std": 43.9,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-4",
+      "policy": "LB-SDA",
+      "mean": 68.7,
+      "std": 39.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "sda_2020",
+      "case": "clipped-gaussian-4",
+      "policy": "LDS-SDA",
+      "mean": 63.2,
+      "std": 51.1,
+      "horizon": 20000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-1-alpha-0.1",
+      "policy": "U-UCB",
+      "mean": 549.4,
+      "std": 3.3,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 5"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-1-alpha-0.1",
+      "policy": "CVaR-UCB",
+      "mean": 235.9,
+      "std": 19.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 5"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-1-alpha-0.1",
+      "policy": "M-CVTS",
+      "mean": 35.1,
+      "std": 14.7,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 5"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-1-alpha-0.5",
+      "policy": "U-UCB",
+      "mean": 283.6,
+      "std": 16.3,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 5"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-1-alpha-0.5",
+      "policy": "CVaR-UCB",
+      "mean": 181.5,
+      "std": 17.9,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 5"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-1-alpha-0.5",
+      "policy": "M-CVTS",
+      "mean": 65.4,
+      "std": 30.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 5"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-1-alpha-0.9",
+      "policy": "U-UCB",
+      "mean": 221.1,
+      "std": 23.7,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 5"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-1-alpha-0.9",
+      "policy": "CVaR-UCB",
+      "mean": 220.5,
+      "std": 23.7,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 5"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-1-alpha-0.9",
+      "policy": "M-CVTS",
+      "mean": 43.7,
+      "std": 36.3,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 5"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-2-alpha-0.1",
+      "policy": "U-UCB",
+      "mean": 44.5,
+      "std": 0.4,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-2-alpha-0.1",
+      "policy": "CVaR-UCB",
+      "mean": 26.7,
+      "std": 5,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-2-alpha-0.1",
+      "policy": "M-CVTS",
+      "mean": 11.9,
+      "std": 7.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-2-alpha-0.5",
+      "policy": "U-UCB",
+      "mean": 137.5,
+      "std": 18.9,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-2-alpha-0.5",
+      "policy": "CVaR-UCB",
+      "mean": 55.4,
+      "std": 13.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-2-alpha-0.5",
+      "policy": "M-CVTS",
+      "mean": 17.7,
+      "std": 23.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-2-alpha-0.9",
+      "policy": "U-UCB",
+      "mean": 53.3,
+      "std": 11,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-2-alpha-0.9",
+      "policy": "CVaR-UCB",
+      "mean": 54.3,
+      "std": 11.4,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-2-alpha-0.9",
+      "policy": "M-CVTS",
+      "mean": 8,
+      "std": 5.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-3-alpha-0.1",
+      "policy": "U-UCB",
+      "mean": 360.1,
+      "std": 3.9,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-3-alpha-0.1",
+      "policy": "CVaR-UCB",
+      "mean": 149,
+      "std": 16.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-3-alpha-0.1",
+      "policy": "M-CVTS",
+      "mean": 23,
+      "std": 13.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-3-alpha-0.5",
+      "policy": "U-UCB",
+      "mean": 217.2,
+      "std": 17,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-3-alpha-0.5",
+      "policy": "CVaR-UCB",
+      "mean": 117.6,
+      "std": 18.7,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-3-alpha-0.5",
+      "policy": "M-CVTS",
+      "mean": 29,
+      "std": 25.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-3-alpha-0.9",
+      "policy": "U-UCB",
+      "mean": 124.2,
+      "std": 16.5,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-3-alpha-0.9",
+      "policy": "CVaR-UCB",
+      "mean": 116.6,
+      "std": 16,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-3-alpha-0.9",
+      "policy": "M-CVTS",
+      "mean": 17.3,
+      "std": 10.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-4-alpha-0.1",
+      "policy": "U-UCB",
+      "mean": 17.7,
+      "std": 0.2,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-4-alpha-0.1",
+      "policy": "CVaR-UCB",
+      "mean": 16.4,
+      "std": 2.2,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-4-alpha-0.1",
+      "policy": "M-CVTS",
+      "mean": 13.6,
+      "std": 8.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-4-alpha-0.5",
+      "policy": "U-UCB",
+      "mean": 79,
+      "std": 7.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-4-alpha-0.5",
+      "policy": "CVaR-UCB",
+      "mean": 68.3,
+      "std": 14.4,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-4-alpha-0.5",
+      "policy": "M-CVTS",
+      "mean": 27.8,
+      "std": 26.4,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-4-alpha-0.9",
+      "policy": "U-UCB",
+      "mean": 27.1,
+      "std": 4.4,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-4-alpha-0.9",
+      "policy": "CVaR-UCB",
+      "mean": 26,
+      "std": 4.3,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "multinomial-4-alpha-0.9",
+      "policy": "M-CVTS",
+      "mean": 21.3,
+      "std": 15.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-1-alpha-0.1",
+      "policy": "U-UCB",
+      "mean": 274.9,
+      "std": 1.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-1-alpha-0.1",
+      "policy": "CVaR-UCB",
+      "mean": 5.3,
+      "std": 1.5,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-1-alpha-0.1",
+      "policy": "B-CVTS",
+      "mean": 1.1,
+      "std": 0.5,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-1-alpha-0.5",
+      "policy": "U-UCB",
+      "mean": 127,
+      "std": 19.3,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-1-alpha-0.5",
+      "policy": "CVaR-UCB",
+      "mean": 135.3,
+      "std": 41.1,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-1-alpha-0.5",
+      "policy": "B-CVTS",
+      "mean": 29.8,
+      "std": 17.2,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-1-alpha-0.9",
+      "policy": "U-UCB",
+      "mean": 80.5,
+      "std": 10.4,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-1-alpha-0.9",
+      "policy": "CVaR-UCB",
+      "mean": 53.5,
+      "std": 6.7,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-1-alpha-0.9",
+      "policy": "B-CVTS",
+      "mean": 10.2,
+      "std": 17.9,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-2-alpha-0.1",
+      "policy": "U-UCB",
+      "mean": 373.7,
+      "std": 4.1,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-2-alpha-0.1",
+      "policy": "CVaR-UCB",
+      "mean": 72.8,
+      "std": 9.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-2-alpha-0.1",
+      "policy": "B-CVTS",
+      "mean": 4.1,
+      "std": 2.3,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-2-alpha-0.5",
+      "policy": "U-UCB",
+      "mean": 135.8,
+      "std": 8.9,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-2-alpha-0.5",
+      "policy": "CVaR-UCB",
+      "mean": 37.9,
+      "std": 7.5,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-2-alpha-0.5",
+      "policy": "B-CVTS",
+      "mean": 5.5,
+      "std": 2.7,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-2-alpha-0.9",
+      "policy": "U-UCB",
+      "mean": 62.6,
+      "std": 7.1,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-2-alpha-0.9",
+      "policy": "CVaR-UCB",
+      "mean": 43.9,
+      "std": 5.1,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-2-alpha-0.9",
+      "policy": "B-CVTS",
+      "mean": 5,
+      "std": 1.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-3-alpha-0.1",
+      "policy": "U-UCB",
+      "mean": 269.4,
+      "std": 1.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-3-alpha-0.1",
+      "policy": "CVaR-UCB",
+      "mean": 23.2,
+      "std": 4.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-3-alpha-0.1",
+      "policy": "B-CVTS",
+      "mean": 2.8,
+      "std": 1.5,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-3-alpha-0.5",
+      "policy": "U-UCB",
+      "mean": 138.5,
+      "std": 12.4,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-3-alpha-0.5",
+      "policy": "CVaR-UCB",
+      "mean": 71.8,
+      "std": 19,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-3-alpha-0.5",
+      "policy": "B-CVTS",
+      "mean": 14.7,
+      "std": 8.3,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-3-alpha-0.9",
+      "policy": "U-UCB",
+      "mean": 53.1,
+      "std": 6.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-3-alpha-0.9",
+      "policy": "CVaR-UCB",
+      "mean": 34.5,
+      "std": 6.6,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-3-alpha-0.9",
+      "policy": "B-CVTS",
+      "mean": 20.2,
+      "std": 22.4,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-4-alpha-0.1",
+      "policy": "U-UCB",
+      "mean": 958.9,
+      "std": 4.8,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-4-alpha-0.1",
+      "policy": "CVaR-UCB",
+      "mean": 230.5,
+      "std": 25.3,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-4-alpha-0.1",
+      "policy": "B-CVTS",
+      "mean": 10.4,
+      "std": 3.2,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-4-alpha-0.5",
+      "policy": "U-UCB",
+      "mean": 318.4,
+      "std": 12.2,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-4-alpha-0.5",
+      "policy": "CVaR-UCB",
+      "mean": 147.7,
+      "std": 17.9,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-4-alpha-0.5",
+      "policy": "B-CVTS",
+      "mean": 21.2,
+      "std": 6.4,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-4-alpha-0.9",
+      "policy": "U-UCB",
+      "mean": 154.3,
+      "std": 11.9,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-4-alpha-0.9",
+      "policy": "CVaR-UCB",
+      "mean": 119.5,
+      "std": 11.7,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "clipped-mixture-4-alpha-0.9",
+      "policy": "B-CVTS",
+      "mean": 25.1,
+      "std": 14.1,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-multinomial-alpha-0.1",
+      "policy": "U-UCB",
+      "mean": 633.1,
+      "horizon": 10000,
+      "runs": 1000,
+      "locator": "Main Table 1"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-multinomial-alpha-0.1",
+      "policy": "CVaR-UCB",
+      "mean": 219.7,
+      "horizon": 10000,
+      "runs": 1000,
+      "locator": "Main Table 1"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-multinomial-alpha-0.1",
+      "policy": "M-CVTS",
+      "mean": 38.8,
+      "horizon": 10000,
+      "runs": 1000,
+      "locator": "Main Table 1"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-multinomial-alpha-0.5",
+      "policy": "U-UCB",
+      "mean": 368.8,
+      "horizon": 10000,
+      "runs": 1000,
+      "locator": "Main Table 1"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-multinomial-alpha-0.5",
+      "policy": "CVaR-UCB",
+      "mean": 187.9,
+      "horizon": 10000,
+      "runs": 1000,
+      "locator": "Main Table 1"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-multinomial-alpha-0.5",
+      "policy": "M-CVTS",
+      "mean": 48.9,
+      "horizon": 10000,
+      "runs": 1000,
+      "locator": "Main Table 1"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-multinomial-alpha-0.9",
+      "policy": "U-UCB",
+      "mean": 188.5,
+      "horizon": 10000,
+      "runs": 1000,
+      "locator": "Main Table 1"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-multinomial-alpha-0.9",
+      "policy": "CVaR-UCB",
+      "mean": 186.2,
+      "horizon": 10000,
+      "runs": 1000,
+      "locator": "Main Table 1"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-multinomial-alpha-0.9",
+      "policy": "M-CVTS",
+      "mean": 42.7,
+      "horizon": 10000,
+      "runs": 1000,
+      "locator": "Main Table 1"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-ten-mode-mixtures",
+      "policy": "U-UCB",
+      "mean": 2149.9,
+      "std": 263,
+      "horizon": 10000,
+      "runs": 400,
+      "locator": "Main Table 2 / Appendix Table 14"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-ten-mode-mixtures",
+      "policy": "CVaR-UCB",
+      "mean": 2016,
+      "std": 265,
+      "horizon": 10000,
+      "runs": 400,
+      "locator": "Main Table 2 / Appendix Table 14"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-ten-mode-mixtures",
+      "policy": "B-CVTS",
+      "mean": 210.9,
+      "std": 6.4,
+      "horizon": 10000,
+      "runs": 400,
+      "locator": "Main Table 2 / Appendix Table 14"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-ten-mode-mixtures",
+      "policy": "U-UCB",
+      "mean": 4276.4,
+      "std": 538,
+      "horizon": 20000,
+      "runs": 400,
+      "locator": "Main Table 2 / Appendix Table 14"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-ten-mode-mixtures",
+      "policy": "CVaR-UCB",
+      "mean": 3781.3,
+      "std": 521,
+      "horizon": 20000,
+      "runs": 400,
+      "locator": "Main Table 2 / Appendix Table 14"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-ten-mode-mixtures",
+      "policy": "B-CVTS",
+      "mean": 237.1,
+      "std": 15.4,
+      "horizon": 20000,
+      "runs": 400,
+      "locator": "Main Table 2 / Appendix Table 14"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-ten-mode-mixtures",
+      "policy": "U-UCB",
+      "mean": 8493.4,
+      "std": 1085,
+      "horizon": 40000,
+      "runs": 400,
+      "locator": "Main Table 2 / Appendix Table 14"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-ten-mode-mixtures",
+      "policy": "CVaR-UCB",
+      "mean": 6894.1,
+      "std": 985,
+      "horizon": 40000,
+      "runs": 400,
+      "locator": "Main Table 2 / Appendix Table 14"
+    },
+    {
+      "paper": "cvar_2021",
+      "case": "random-ten-mode-mixtures",
+      "policy": "B-CVTS",
+      "mean": 263.5,
+      "std": 17.9,
+      "horizon": 40000,
+      "runs": 400,
+      "locator": "Main Table 2 / Appendix Table 14"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "UCB",
+      "mean": 1740000.0,
+      "std": 110000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "UCB conservative",
+      "mean": 2130000.0,
+      "std": 80000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "Binarized TS",
+      "mean": 1360000.0,
+      "std": 460000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "Binarized TS conservative",
+      "mean": 1700000.0,
+      "std": 500000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "IMED",
+      "mean": 380000.0,
+      "std": 130000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "IMED conservative",
+      "mean": 420000.0,
+      "std": 100000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "NPTS",
+      "mean": 460000.0,
+      "std": 140000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "NPTS conservative",
+      "mean": 550000.0,
+      "std": 130000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "RBSDA",
+      "mean": 420000.0,
+      "std": 260000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "BDS",
+      "mean": 470000.0,
+      "std": 130000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "RDS",
+      "mean": 380000.0,
+      "std": 160000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "dirichlet_2021",
+      "case": "dssat-support-bounds",
+      "policy": "QDS",
+      "mean": 410000.0,
+      "std": 140000.0,
+      "rounding": 5000.0,
+      "horizon": 10000,
+      "runs": 5000,
+      "locator": "Appendix Table 3, units converted from millions"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-high",
+      "policy": "UCB",
+      "mean": 289,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-high",
+      "policy": "NPTS",
+      "mean": 33,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-high",
+      "policy": "IMED",
+      "mean": 30,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-high",
+      "policy": "IMED-kl",
+      "mean": 30,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-high",
+      "policy": "OIMED",
+      "mean": 43,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-high",
+      "policy": "FIMED",
+      "mean": 30,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-high",
+      "policy": "kl-UCB",
+      "mean": 95,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-high",
+      "policy": "KL-UCB",
+      "mean": 95,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 6"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-low",
+      "policy": "UCB",
+      "mean": 328,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-low",
+      "policy": "NPTS",
+      "mean": 87,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-low",
+      "policy": "IMED",
+      "mean": 82,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-low",
+      "policy": "IMED-kl",
+      "mean": 82,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-low",
+      "policy": "OIMED",
+      "mean": 116,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-low",
+      "policy": "FIMED",
+      "mean": 81,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-low",
+      "policy": "kl-UCB",
+      "mean": 98,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-low",
+      "policy": "KL-UCB",
+      "mean": 98,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 7"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5",
+      "policy": "UCB",
+      "mean": 322,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5",
+      "policy": "NPTS",
+      "mean": 35,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5",
+      "policy": "IMED",
+      "mean": 29,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5",
+      "policy": "IMED-kl",
+      "mean": 103,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5",
+      "policy": "OIMED",
+      "mean": 63,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5",
+      "policy": "FIMED",
+      "mean": 30,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5",
+      "policy": "kl-UCB",
+      "mean": 100,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5",
+      "policy": "KL-UCB",
+      "mean": 49,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 8"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-50",
+      "policy": "UCB",
+      "mean": 323,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-50",
+      "policy": "NPTS",
+      "mean": 20,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-50",
+      "policy": "IMED",
+      "mean": 15.9,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-50",
+      "policy": "IMED-kl",
+      "mean": 103.9,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-50",
+      "policy": "OIMED",
+      "mean": 55.8,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-50",
+      "policy": "FIMED",
+      "mean": 15.8,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-50",
+      "policy": "kl-UCB",
+      "mean": 95,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-50",
+      "policy": "KL-UCB",
+      "mean": 19.2,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 9"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-med-comparison",
+      "policy": "IMED",
+      "mean": 41.7,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-med-comparison",
+      "policy": "FIMED",
+      "mean": 40.4,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-med-comparison",
+      "policy": "OIMED",
+      "mean": 100.5,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-med-comparison",
+      "policy": "MED",
+      "mean": 55.1,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-med-comparison",
+      "policy": "FMED",
+      "mean": 55.6,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-med-comparison",
+      "policy": "OMED",
+      "mean": 87,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 10"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-center-med-comparison",
+      "policy": "IMED",
+      "mean": 105.8,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-center-med-comparison",
+      "policy": "FIMED",
+      "mean": 106.6,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-center-med-comparison",
+      "policy": "OIMED",
+      "mean": 123.3,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-center-med-comparison",
+      "policy": "MED",
+      "mean": 141.5,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-center-med-comparison",
+      "policy": "FMED",
+      "mean": 145.2,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "bernoulli-center-med-comparison",
+      "policy": "OMED",
+      "mean": 140.1,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 11"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5-med-comparison",
+      "policy": "IMED",
+      "mean": 30,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5-med-comparison",
+      "policy": "FIMED",
+      "mean": 29.7,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5-med-comparison",
+      "policy": "OIMED",
+      "mean": 63.7,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5-med-comparison",
+      "policy": "MED",
+      "mean": 40,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5-med-comparison",
+      "policy": "FMED",
+      "mean": 41.4,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-5-med-comparison",
+      "policy": "OMED",
+      "mean": 64.7,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 12"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-discretization",
+      "policy": "IMED 2 ticks",
+      "mean": 151.5,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 13"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-discretization",
+      "policy": "IMED 3 ticks",
+      "mean": 75.7,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 13"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-discretization",
+      "policy": "IMED 5 ticks",
+      "mean": 50.9,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 13"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-discretization",
+      "policy": "IMED 7 ticks",
+      "mean": 45.2,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 13"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-discretization",
+      "policy": "IMED 10 ticks",
+      "mean": 44.1,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 13"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-discretization",
+      "policy": "IMED 20 ticks",
+      "mean": 40.25,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 13"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "dssat-discretization",
+      "policy": "IMED",
+      "mean": 40.25,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 13"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-discretization",
+      "policy": "IMED 2 ticks",
+      "mean": 81.8,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 14"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-discretization",
+      "policy": "IMED 3 ticks",
+      "mean": 43.8,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 14"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-discretization",
+      "policy": "IMED 5 ticks",
+      "mean": 32.9,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 14"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-discretization",
+      "policy": "IMED 7 ticks",
+      "mean": 30.8,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 14"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-discretization",
+      "policy": "IMED 10 ticks",
+      "mean": 29.6,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 14"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-discretization",
+      "policy": "IMED 20 ticks",
+      "mean": 29.2,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 14"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "beta-discretization",
+      "policy": "IMED",
+      "mean": 29.2,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Table 14"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "negative-exponential",
+      "policy": "IMED",
+      "mean": 24.4,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Figure 7, printed mean labels"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "negative-exponential",
+      "policy": "FIMED",
+      "mean": 24.5,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Figure 7, printed mean labels"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "negative-exponential",
+      "policy": "OIMED",
+      "mean": 43.91,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Figure 7, printed mean labels"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "truncated-gaussian-bounded",
+      "policy": "IMED",
+      "mean": 31.05,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Figure 8, printed mean labels"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "truncated-gaussian-bounded",
+      "policy": "FIMED",
+      "mean": 30.06,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Figure 8, printed mean labels"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "truncated-gaussian-bounded",
+      "policy": "OIMED",
+      "mean": 46.6,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Figure 8, printed mean labels"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "truncated-gaussian-semi",
+      "policy": "IMED",
+      "mean": 43.92,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Figure 9, printed mean labels"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "truncated-gaussian-semi",
+      "policy": "FIMED",
+      "mean": 43.5,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Figure 9, printed mean labels"
+    },
+    {
+      "paper": "fast_nonparametric_2023",
+      "case": "truncated-gaussian-semi",
+      "policy": "OIMED",
+      "mean": 56.61,
+      "horizon": 10000,
+      "runs": 50,
+      "locator": "Appendix Figure 9, printed mean labels"
+    }
+  ]
+}

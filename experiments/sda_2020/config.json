@@ -1,0 +1,2587 @@
+{
+  "id": "sda_2020",
+  "title": "Sub-sampling for Efficient Non-Parametric Bandit Exploration",
+  "citation": "sda2020",
+  "runs": 100,
+  "review_horizon_cap": 2000,
+  "cases": [
+    {
+      "id": "bernoulli-1",
+      "locator": "Section 5; Tables 1/6; Figure 1 for instance 3",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.8
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.9
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "PHE",
+          "label": "PHE",
+          "parameters": {
+            "a": 1.1
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-2",
+      "locator": "Section 5; Tables 1/6; Figure 1 for instance 3",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.6
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "PHE",
+          "label": "PHE",
+          "parameters": {
+            "a": 1.1
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-3",
+      "locator": "Section 5; Tables 1/6; Figure 1 for instance 3",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.1
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.01
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.01
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.01
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "PHE",
+          "label": "PHE",
+          "parameters": {
+            "a": 1.1
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-4",
+      "locator": "Section 5; Tables 1/6; Figure 1 for instance 3",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.9
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.85
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.85
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.85
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.85
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.85
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.85
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.85
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "PHE",
+          "label": "PHE",
+          "parameters": {
+            "a": 1.1
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "gaussian-1",
+      "locator": "Section 5; Tables 2/7; Figure 2 for instance 2",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.5,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "ReBoot",
+          "label": "ReBoot",
+          "parameters": {
+            "sigma": 1.5
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "gaussian-2",
+      "locator": "Section 5; Tables 2/7; Figure 2 for instance 2",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.5,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "ReBoot",
+          "label": "ReBoot",
+          "parameters": {
+            "sigma": 1.5
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "gaussian-3",
+      "locator": "Section 5; Tables 2/7; Figure 2 for instance 2",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 1.5,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 1.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.5,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "ReBoot",
+          "label": "ReBoot",
+          "parameters": {
+            "sigma": 1.5
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "clipped-gaussian-1",
+      "locator": "Section 5; Tables 3/8; Appendix A.1 Figures 3–4",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 0.5,
+              "scale": 0.1
+            }
+          },
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 0.6,
+              "scale": 0.1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BinarizedThompsonSampling",
+          "label": "Binarized TS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "PHE",
+          "label": "PHE",
+          "parameters": {
+            "a": 1.1
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "Paper calls these truncated Gaussians, but defines clipping; no rejection sampling."
+    },
+    {
+      "id": "clipped-gaussian-2",
+      "locator": "Section 5; Tables 3/8; Appendix A.1 Figures 3–4",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 0,
+              "scale": 0.3
+            }
+          },
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 0.2,
+              "scale": 0.3
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BinarizedThompsonSampling",
+          "label": "Binarized TS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "PHE",
+          "label": "PHE",
+          "parameters": {
+            "a": 1.1
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "Paper calls these truncated Gaussians, but defines clipping; no rejection sampling."
+    },
+    {
+      "id": "clipped-gaussian-3",
+      "locator": "Section 5; Tables 3/8; Appendix A.1 Figures 3–4",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 1.5,
+              "scale": 1
+            }
+          },
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 2,
+              "scale": 1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BinarizedThompsonSampling",
+          "label": "Binarized TS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "PHE",
+          "label": "PHE",
+          "parameters": {
+            "a": 1.1
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "Paper calls these truncated Gaussians, but defines clipping; no rejection sampling."
+    },
+    {
+      "id": "clipped-gaussian-4",
+      "locator": "Section 5; Tables 3/8; Appendix A.1 Figures 3–4",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 0.4,
+              "scale": 1
+            }
+          },
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 0.5,
+              "scale": 1
+            }
+          },
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 0.6,
+              "scale": 1
+            }
+          },
+          {
+            "distribution": "ClippedGaussian",
+            "parameters": {
+              "loc": 0.7,
+              "scale": 1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BinarizedThompsonSampling",
+          "label": "Binarized TS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "PHE",
+          "label": "PHE",
+          "parameters": {
+            "a": 1.1
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "Paper calls these truncated Gaussians, but defines clipping; no rejection sampling."
+    },
+    {
+      "id": "bayesian-bernoulli",
+      "locator": "Section 5; Table 4",
+      "paper_horizon": 20000,
+      "paper_runs": 10000,
+      "problem": {
+        "kind": "bayesian_bernoulli",
+        "n_arms": 10
+      },
+      "policies": [
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "IMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "PHE",
+          "label": "PHE",
+          "parameters": {
+            "a": 1.1
+          }
+        }
+      ],
+      "checkpoints": [
+        100,
+        1000,
+        10000,
+        20000
+      ],
+      "references": [
+        {
+          "policy": "TS",
+          "horizon": 100,
+          "mean": 13.8,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "TS",
+          "horizon": 1000,
+          "mean": 27.8,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "TS",
+          "horizon": 10000,
+          "mean": 45.8,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "TS",
+          "horizon": 20000,
+          "mean": 52.2,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "IMED",
+          "horizon": 100,
+          "mean": 15.1,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "IMED",
+          "horizon": 1000,
+          "mean": 31.9,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "IMED",
+          "horizon": 10000,
+          "mean": 51.2,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "IMED",
+          "horizon": 20000,
+          "mean": 57.6,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 100,
+          "mean": 14.8,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 1000,
+          "mean": 31.8,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 10000,
+          "mean": 51.1,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 20000,
+          "mean": 57.7,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 100,
+          "mean": 14.3,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 1000,
+          "mean": 30.9,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 10000,
+          "mean": 50.6,
+          "locator": "Table 4",
+          "runs": 10000
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 20000,
+          "mean": 57.3,
+          "locator": "Table 4",
+          "runs": 10000
+        }
+      ]
+    },
+    {
+      "id": "bayesian-gaussian",
+      "locator": "Section 5; Table 5",
+      "paper_horizon": 20000,
+      "paper_runs": 10000,
+      "problem": {
+        "kind": "bayesian_gaussian",
+        "n_arms": 10
+      },
+      "policies": [
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "IMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "GaussianKL",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        }
+      ],
+      "checkpoints": [
+        100,
+        1000,
+        10000,
+        20000
+      ],
+      "references": [
+        {
+          "policy": "TS",
+          "horizon": 100,
+          "mean": 41.2,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "TS",
+          "horizon": 1000,
+          "mean": 76.4,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "TS",
+          "horizon": 10000,
+          "mean": 118.5,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "TS",
+          "horizon": 20000,
+          "mean": 132.6,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "IMED",
+          "horizon": 100,
+          "mean": 45.1,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "IMED",
+          "horizon": 1000,
+          "mean": 82.1,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "IMED",
+          "horizon": 10000,
+          "mean": 124,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "IMED",
+          "horizon": 20000,
+          "mean": 138.1,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 100,
+          "mean": 38.1,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 1000,
+          "mean": 70.4,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 10000,
+          "mean": 111.8,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 20000,
+          "mean": 125.7,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 100,
+          "mean": 38.3,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 1000,
+          "mean": 72.7,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 10000,
+          "mean": 115.8,
+          "locator": "Table 5",
+          "runs": 10000
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 20000,
+          "mean": 130.2,
+          "locator": "Table 5",
+          "runs": 10000
+        }
+      ]
+    },
+    {
+      "id": "exponential-1",
+      "locator": "Appendix A.2; Tables 9–10",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 1.5
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "ExponentialThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "IMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "ExponentialKL",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.",
+      "references": [
+        {
+          "policy": "TS",
+          "horizon": 20000,
+          "mean": 48.2,
+          "std": 191.8,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "IMED",
+          "horizon": 20000,
+          "mean": 40,
+          "std": 78.4,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "BESA",
+          "horizon": 20000,
+          "mean": 45.7,
+          "std": 114.1,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "SSMC",
+          "horizon": 20000,
+          "mean": 41.9,
+          "std": 84.2,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 20000,
+          "mean": 44.8,
+          "std": 121.4,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 20000,
+          "mean": 45.4,
+          "std": 134.4,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LB-SDA",
+          "horizon": 20000,
+          "mean": 46.6,
+          "std": 176.8,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LDS-SDA",
+          "horizon": 20000,
+          "mean": 45.5,
+          "std": 109.7,
+          "runs": 5000,
+          "locator": "Table 9"
+        }
+      ]
+    },
+    {
+      "id": "exponential-1-forced",
+      "locator": "Appendix A.2; Tables 11",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 1.5
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit."
+    },
+    {
+      "id": "exponential-2",
+      "locator": "Appendix A.2; Tables 9–10",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.2
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "ExponentialThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "IMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "ExponentialKL",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.",
+      "references": [
+        {
+          "policy": "TS",
+          "horizon": 20000,
+          "mean": 3.8,
+          "std": 9.9,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "IMED",
+          "horizon": 20000,
+          "mean": 3.4,
+          "std": 3.6,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "BESA",
+          "horizon": 20000,
+          "mean": 4.2,
+          "std": 25.1,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "SSMC",
+          "horizon": 20000,
+          "mean": 3.6,
+          "std": 41.9,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 20000,
+          "mean": 4.1,
+          "std": 14.3,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 20000,
+          "mean": 3.9,
+          "std": 13.4,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LB-SDA",
+          "horizon": 20000,
+          "mean": 3.9,
+          "std": 8.7,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LDS-SDA",
+          "horizon": 20000,
+          "mean": 5.4,
+          "std": 49.5,
+          "runs": 5000,
+          "locator": "Table 9"
+        }
+      ]
+    },
+    {
+      "id": "exponential-2-forced",
+      "locator": "Appendix A.2; Tables 11",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.2
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit."
+    },
+    {
+      "id": "exponential-3",
+      "locator": "Appendix A.2; Tables 9–10",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 11
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 10
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "ExponentialThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "IMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "ExponentialKL",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.",
+      "references": [
+        {
+          "policy": "TS",
+          "horizon": 20000,
+          "mean": 832.8,
+          "std": 1065.1,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "IMED",
+          "horizon": 20000,
+          "mean": 779.9,
+          "std": 896.9,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "BESA",
+          "horizon": 20000,
+          "mean": 820.5,
+          "std": 1304.6,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "SSMC",
+          "horizon": 20000,
+          "mean": 856.9,
+          "std": 1111,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 20000,
+          "mean": 848.4,
+          "std": 1533.3,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 20000,
+          "mean": 778.4,
+          "std": 1118.7,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LB-SDA",
+          "horizon": 20000,
+          "mean": 846.7,
+          "std": 1150.1,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LDS-SDA",
+          "horizon": 20000,
+          "mean": 877.7,
+          "std": 1708.7,
+          "runs": 5000,
+          "locator": "Table 9"
+        }
+      ]
+    },
+    {
+      "id": "exponential-3-forced",
+      "locator": "Appendix A.2; Tables 11",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 11
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 10
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit."
+    },
+    {
+      "id": "exponential-4",
+      "locator": "Appendix A.2; Tables 9–10",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 4
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 3
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 2
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "ExponentialThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "IMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "ExponentialKL",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.",
+      "references": [
+        {
+          "policy": "TS",
+          "horizon": 20000,
+          "mean": 258.3,
+          "std": 519.6,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "IMED",
+          "horizon": 20000,
+          "mean": 234.6,
+          "std": 126.6,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "BESA",
+          "horizon": 20000,
+          "mean": 525.4,
+          "std": 2115.1,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "SSMC",
+          "horizon": 20000,
+          "mean": 251.3,
+          "std": 328.3,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 20000,
+          "mean": 272.6,
+          "std": 692.2,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 20000,
+          "mean": 262.1,
+          "std": 524.4,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LB-SDA",
+          "horizon": 20000,
+          "mean": 263.8,
+          "std": 477.9,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LDS-SDA",
+          "horizon": 20000,
+          "mean": 258.4,
+          "std": 599,
+          "runs": 5000,
+          "locator": "Table 9"
+        }
+      ]
+    },
+    {
+      "id": "exponential-4-forced",
+      "locator": "Appendix A.2; Tables 11",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 4
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 3
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 2
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit."
+    },
+    {
+      "id": "exponential-5",
+      "locator": "Appendix A.2; Tables 9–10",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.4
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.3
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.2
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "ExponentialThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "IMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "ExponentialKL",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.",
+      "references": [
+        {
+          "policy": "TS",
+          "horizon": 20000,
+          "mean": 25.6,
+          "std": 51.2,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "IMED",
+          "horizon": 20000,
+          "mean": 24,
+          "std": 33.6,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "BESA",
+          "horizon": 20000,
+          "mean": 55.7,
+          "std": 219.9,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "SSMC",
+          "horizon": 20000,
+          "mean": 25.6,
+          "std": 23.4,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 20000,
+          "mean": 25.5,
+          "std": 46.7,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 20000,
+          "mean": 25,
+          "std": 24,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LB-SDA",
+          "horizon": 20000,
+          "mean": 26.5,
+          "std": 36.8,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LDS-SDA",
+          "horizon": 20000,
+          "mean": 24.7,
+          "std": 37.6,
+          "runs": 5000,
+          "locator": "Table 9"
+        }
+      ]
+    },
+    {
+      "id": "exponential-5-forced",
+      "locator": "Appendix A.2; Tables 11",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.4
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.3
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.2
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 0.1
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit."
+    },
+    {
+      "id": "exponential-6",
+      "locator": "Appendix A.2; Tables 9–10",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 5
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 4
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 4
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 4
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "ExponentialThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "IMED",
+          "label": "IMED",
+          "parameters": {
+            "divergence": {
+              "component": "ExponentialKL",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "BESA",
+          "label": "BESA",
+          "parameters": {}
+        },
+        {
+          "policy": "SSMC",
+          "label": "SSMC",
+          "parameters": {}
+        },
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {}
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {}
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.",
+      "references": [
+        {
+          "policy": "TS",
+          "horizon": 20000,
+          "mean": 618.7,
+          "std": 672.3,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "IMED",
+          "horizon": 20000,
+          "mean": 603.6,
+          "std": 576.8,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "BESA",
+          "horizon": 20000,
+          "mean": 1184.2,
+          "std": 3096.4,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "SSMC",
+          "horizon": 20000,
+          "mean": 627.9,
+          "std": 755.6,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "RB-SDA",
+          "horizon": 20000,
+          "mean": 595.7,
+          "std": 790.7,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "WR-SDA",
+          "horizon": 20000,
+          "mean": 616,
+          "std": 780.2,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LB-SDA",
+          "horizon": 20000,
+          "mean": 652.6,
+          "std": 685.3,
+          "runs": 5000,
+          "locator": "Table 9"
+        },
+        {
+          "policy": "LDS-SDA",
+          "horizon": 20000,
+          "mean": 605.9,
+          "std": 871.4,
+          "runs": 5000,
+          "locator": "Table 9"
+        }
+      ]
+    },
+    {
+      "id": "exponential-6-forced",
+      "locator": "Appendix A.2; Tables 11",
+      "paper_horizon": 20000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 5
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 4
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 4
+            }
+          },
+          {
+            "distribution": "Exponential",
+            "parameters": {
+              "scale": 4
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "RBSDA",
+          "label": "RB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "WRSDA",
+          "label": "WR-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LBSDA",
+          "label": "LB-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        },
+        {
+          "policy": "LDSSDA",
+          "label": "LDS-SDA",
+          "parameters": {
+            "forced_exploration": {
+              "component": "LogPower",
+              "parameters": {
+                "power": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit."
+    }
+  ],
+  "illustrations": []
+}

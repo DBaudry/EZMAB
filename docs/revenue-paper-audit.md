@@ -85,7 +85,7 @@ repository. The independent Newton/FTRL reference retains its MIT license notice
 ## Run the comparison
 
 ```bash
-python experiments/revenue_audit/run.py --horizon 2000 --runs 80 --seed 42 \
+python experiments/validation/revenue_audit/run.py --horizon 2000 --runs 80 --seed 42 \
   --output outputs/revenue-comparison
 ```
 

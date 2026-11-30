@@ -95,25 +95,53 @@ class BoundedKinf:
         return self.support.upper
 
     def __call__(self, observations, target):
+        return self.value_and_gradient(observations, target)[0]
+
+    def value_and_gradient(self, observations, target, weights=None):
+        """Return K-inf and its target derivative (the optimal dual variable).
+
+        The derivative supports the lower tangent used by FMED and FIMED.
+        At the support boundary a nontrivial comparison has infinite divergence.
+        """
         x = np.asarray(observations, dtype=float)
         if x.ndim != 1 or not x.size or not np.all(np.isfinite(x)):
             raise ValueError("observations must be a nonempty finite vector")
         if np.any(x < self.support.lower) or np.any(x > self.support.upper):
             raise ValueError("observations lie outside the configured support")
-        if target <= x.mean():
-            return 0.0
+        if weights is None:
+            average = np.mean
+        else:
+            w = np.asarray(weights, dtype=float)
+            if (
+                w.shape != x.shape
+                or not np.all(np.isfinite(w))
+                or np.any(w < 0)
+                or w.sum() <= 0
+            ):
+                raise ValueError(
+                    "weights must match observations and have positive finite mass"
+                )
+            x, w = x[w > 0], w[w > 0]
+            w = w / w.sum()
+            average = lambda values: np.dot(w, values)
+        if target <= average(x):
+            return 0.0, 0.0
         if target >= self.upper:
-            return np.inf
+            return np.inf, np.inf
         delta = target - x
         hi = 1 / (self.upper - target)
 
         def derivative(lam):
             with np.errstate(divide="ignore", invalid="ignore"):
-                return float(np.mean(delta / (1 + lam * delta)))
+                return float(average(delta / (1 + lam * delta)))
 
+        # A target obtained via running sums may differ from np.mean(x) by
+        # one rounding unit. Respect the sign of the actual dual derivative.
+        if derivative(0) <= 0:
+            return 0.0, 0.0
         edge = np.nextafter(hi, 0.0)
         lam = hi if derivative(edge) >= 0 else brentq(derivative, 0, edge, xtol=1e-12)
-        return max(0.0, float(np.log1p(lam * delta).mean()))
+        return max(0.0, float(average(np.log1p(lam * delta)))), float(lam)
 
 
 @dataclass(frozen=True)

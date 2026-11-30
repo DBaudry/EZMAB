@@ -128,6 +128,8 @@ Sources:
 
 - [Tamkin et al. (2019)](../../references.md#tamkin2019) — origin; Algorithm 1: CVaR-UCB.
 
+**Variant `CVaR paper experiment index (clip_cdf=False)`** (Experimental convention): Uses the un-clipped lower confidence band in the original numerical experiment. Indices may exceed the reward upper support; the library default clips the CDF band. The horizon must match the confidence budget being reproduced. Sources: [Baudry et al. (2021)](../../references.md#cvar2021).
+
 ## CVaRRBSDA
 
 Random-block subsampling duels comparing empirical CVaR.

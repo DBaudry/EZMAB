@@ -1,6 +1,6 @@
 # Validation and release work
 
-EZ MAB 0.2.0 provides 101 public concrete policy classes across seven settings.
+EZ MAB 0.2.0 provides 106 public concrete policy classes across seven settings.
 The [policy catalog](policies/README.md) records assumptions, variants and links
 to the [bibliography](references.md). Optional behavior is expressed through
 explicit components and parameters.
@@ -14,9 +14,9 @@ checks require the `optimization` extra.
 
 | Check | Result |
 | --- | --- |
-| Python 3.10, NumPy 1.26.3, source | 1,212 tests passed |
-| Python 3.10, NumPy 2.2.6, source | 1,212 tests passed |
-| Installed wheel tested outside the checkout using the source distribution's tests | 1,212 tests passed on each of NumPy 1 and 2 |
+| Python 3.10, NumPy 1.26.3, source | 1,401 tests passed |
+| Python 3.10, NumPy 2.2.6, source | 1,401 tests passed |
+| Installed wheel tested outside the checkout using the source distribution's tests | 1,401 tests passed on each of NumPy 1 and 2 |
 | Frozen regression cases | 170 stationary action/reward cases and two allocation cases retained |
 | Independent revenue checks | 600 BanditQ updates and 800 covering-game updates |
 | Policy catalog | Every public policy has a reference record and import checks |
@@ -76,3 +76,11 @@ rewards also need suitable uncertainty reporting when their variance is infinite
 5. Profile intended workloads. Stored histories, covariance solves, posterior
    sampling and convex optimization have different memory and runtime costs;
    the validation budget is not a scaling benchmark.
+
+## Paper experiment work
+
+The [paper experiment index](../experiments/README.md) organizes nine suites with
+100-run parallel review settings and a separate table-target assessment. New
+FMED/FIMED and OMED/OIMED policies share modular divergence / portfolio components;
+DiscretizedIMED stores grid counts. Tests check dual derivatives, tangent updates,
+portfolio arithmetic, fixed storage, queued pull budgets and parallel replay.

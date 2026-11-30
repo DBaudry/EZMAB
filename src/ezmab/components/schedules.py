@@ -31,3 +31,20 @@ class PowerDecay:
 
     def __call__(self, time: int) -> float:
         return self.initial / max(1, time) ** self.power
+
+
+@dataclass(frozen=True)
+class LogPower:
+    """offset + multiplier * log(1+t)**power (bonuses or memory budgets)."""
+
+    power: float = .5
+    multiplier: float = 1.
+    offset: float = 0.
+
+    def __post_init__(self):
+        for name in ("power", "multiplier", "offset"):
+            if finite_float(getattr(self, name), name) < 0:
+                raise ValueError(f"{name} must be nonnegative")
+
+    def __call__(self, time):
+        return float(self.offset + self.multiplier * np.log1p(max(0, time)) ** self.power)

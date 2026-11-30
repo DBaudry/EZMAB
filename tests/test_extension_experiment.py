@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def driver():
     spec = importlib.util.spec_from_file_location(
-        "extensions_driver", ROOT / "experiments/extensions/run.py"
+        "extensions_driver", ROOT / "experiments/validation/extensions/run.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -20,7 +20,7 @@ def driver():
 
 @pytest.mark.parametrize("n_jobs", [1, 2])
 def test_all_extension_recipes_and_outputs(tmp_path, n_jobs):
-    config = json.loads((ROOT / "experiments/extensions/config.json").read_text())
+    config = json.loads((ROOT / "experiments/validation/extensions/config.json").read_text())
     config.update(horizon=12, runs=2)
     results = driver().execute(config, tmp_path / "results", n_jobs=n_jobs)
     assert len(results) == sum(len(p["policies"]) for p in config["problems"])

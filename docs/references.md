@@ -341,3 +341,15 @@ Sudeep Raja Putta, Shipra Agrawal (2022). [Scale-Free Adversarial Multi Armed Ba
 ## revenue2024
 
 Dorian Baudry, Nadav Merlis, Mathieu Benjamin Molina, Hugo Richard, Vianney Perchet (2024). [Multi-armed bandits with guaranteed revenue per arm](https://proceedings.mlr.press/v238/baudry24a.html). AISTATS, PMLR 238:379–387.
+
+<a id="fast2023"></a>
+
+## fast2023
+
+Dorian Baudry, Fabien Pesquerel, Rémy Degenne, Odalric-Ambrym Maillard (2023). [Fast Asymptotically Optimal Algorithms for Non-Parametric Stochastic Bandits](https://proceedings.neurips.cc/paper_files/paper/2023/hash/26300457961c3e056ea61c9d3ebec2a4-Abstract-Conference.html). NeurIPS 36:11469–11514.
+
+<a id="softbayes2017"></a>
+
+## softbayes2017
+
+Laurent Orseau, Tor Lattimore, Shane Legg (2017). [Soft-Bayes: Prod for Mixtures of Experts with Log-Loss](https://proceedings.mlr.press/v76/orseau17a.html). ALT, PMLR 76:372–399.

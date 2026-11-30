@@ -63,3 +63,9 @@ __all__ += ["LinearGaussianPosterior", "RevenueEstimator", "MinimumRevenueAlloca
 from .divergences import AffineDivergence
 
 __all__ += ["AffineDivergence"]
+
+from .constraints import UpperBoundedSupport
+from .portfolio import SoftBayes
+from .schedules import LogPower
+
+__all__ += ["UpperBoundedSupport", "SoftBayes", "LogPower"]

@@ -64,7 +64,7 @@ def test_configured_family_driver_runs_all_recipes_and_records_effective_default
     result = subprocess.run(
         [
             sys.executable,
-            str(root / "experiments/stationary_families/run.py"),
+            str(root / "experiments/validation/stationary_families/run.py"),
             "--horizon",
             "10",
             "--runs",

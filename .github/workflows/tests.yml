@@ -37,17 +37,17 @@ jobs:
         run: python -m pytest
       - name: Run a small comparison experiment
         run: >-
-          python experiments/subsampling/run.py --horizon 60 --runs 2 --jobs 2
+          python experiments/validation/subsampling/run.py --horizon 60 --runs 2 --jobs 2
           --output "$RUNNER_TEMP/subsampling"
       - name: Build wheel
         run: python -m pip wheel . --no-deps --wheel-dir dist
       - name: Run a small family comparison
         run: >-
-          python experiments/stationary_families/run.py --horizon 30 --runs 2 --jobs 2
+          python experiments/validation/stationary_families/run.py --horizon 30 --runs 2 --jobs 2
           --output "$RUNNER_TEMP/stationary-families"
       - name: Run extension comparisons
         run: >-
-          python experiments/extensions/run.py --horizon 30 --runs 2 --jobs 2
+          python experiments/validation/extensions/run.py --horizon 30 --runs 2 --jobs 2
           --output "$RUNNER_TEMP/extensions"
       - name: Export Monte Carlo figures
         run: >-

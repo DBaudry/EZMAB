@@ -24,6 +24,11 @@ Every entry names its canonical import, paper relationship and model qualificati
 | [EmpiricalMED](#empiricalmed) | `divergence` | algorithm |
 | [HMED](#hmed) | `divergence` | adaptation |
 | [BinarizedIMED](#binarizedimed) | `divergence` | adaptation |
+| [FIMED](#fimed) | `divergence` | algorithm |
+| [FMED](#fmed) | `divergence` | algorithm |
+| [OIMED](#oimed) | `divergence` | algorithm |
+| [OMED](#omed) | `divergence` | algorithm |
+| [DiscretizedIMED](#discretizedimed) | `divergence` | algorithm |
 | [ThompsonSampling](#thompsonsampling) | `sampling.thompson` | algorithm |
 | [BernoulliThompsonSampling](#bernoullithompsonsampling) | `sampling.thompson` | algorithm |
 | [GaussianThompsonSampling](#gaussianthompsonsampling) | `sampling.thompson` | algorithm |
@@ -328,6 +333,108 @@ Sources:
 - [Honda and Takemura (2015)](../../references.md#imed2015) — building block.
 
 - [Agrawal and Goyal (2012)](../../references.md#agrawal2012) — building block; Bernoulli resampling.
+
+## FIMED
+
+Indexed MED using on-access exact K-inf solves and lower tangent updates for untouched arms. Untouched arms retain lower tangents when leadership changes; the numerical supplement additionally refreshes every arm when the empirical best identity changes.
+
+**Family:** `divergence`. **Attribution:** Published algorithm or model-specific specialization
+
+```python
+from ezmab.policies.mab.divergence import FIMED
+```
+
+[Implementation](../../../src/ezmab/policies/mab/divergence/fast.py)
+
+Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.
+
+Sources:
+
+- [Baudry et al. (2023)](../../references.md#fast2023) — origin; Section 2.1, Eq. (6), Algorithm 4.
+
+## FMED
+
+Randomized MED with the same on-access K-inf linearization as FIMED. Untouched arms retain lower tangents when leadership changes; the numerical supplement additionally refreshes every arm when the empirical best identity changes.
+
+**Family:** `divergence`. **Attribution:** Published algorithm or model-specific specialization
+
+```python
+from ezmab.policies.mab.divergence import FMED
+```
+
+[Implementation](../../../src/ezmab/policies/mab/divergence/fast.py)
+
+Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.
+
+Sources:
+
+- [Baudry et al. (2023)](../../references.md#fast2023) — origin; Section 2.1, Eq. (6), Algorithm 5.
+
+## OIMED
+
+Online indexed MED with pairwise Soft-Bayes states and O(K²) policy memory. Reference mode reproduces numerical update conventions, while leader ties follow the paper highest-mean rule. It is not a bitwise port of the supplement.
+
+**Family:** `divergence`. **Attribution:** Published algorithm or model-specific specialization
+
+```python
+from ezmab.policies.mab.divergence import OIMED
+```
+
+[Implementation](../../../src/ezmab/policies/mab/divergence/fast.py)
+
+Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.
+
+Sources:
+
+- [Baudry et al. (2023)](../../references.md#fast2023) — origin; Section 2.2, Algorithm 1; Appendix E.2.
+
+- [Orseau et al. (2017)](../../references.md#softbayes2017) — building block; Anytime Soft-Bayes.
+
+**Variant `reference`** (implementation variant): Explicit numerical-supplement convention: normalized learning rates, support regularization and clipping. Paper mode uses the stated mean upper bound. Soft-Bayes does not establish the absolute regret condition of the paper Theorem 2. Sources: [Baudry et al. (2023)](../../references.md#fast2023), [Orseau et al. (2017)](../../references.md#softbayes2017).
+
+**Variant `duels=False`** (ablation): No-duels online approximation; deliberately lacks the paper guarantee. Sources: [Baudry et al. (2023)](../../references.md#fast2023).
+
+## OMED
+
+Online randomized MED with Bernoulli challenger duels and pairwise portfolio states. Reference mode reproduces numerical update conventions, while leader ties follow the paper highest-mean rule. It is not a bitwise port of the supplement.
+
+**Family:** `divergence`. **Attribution:** Published algorithm or model-specific specialization
+
+```python
+from ezmab.policies.mab.divergence import OMED
+```
+
+[Implementation](../../../src/ezmab/policies/mab/divergence/fast.py)
+
+Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.
+
+Sources:
+
+- [Baudry et al. (2023)](../../references.md#fast2023) — origin; Section 2.2, Eq. (11), Algorithm 6.
+
+- [Orseau et al. (2017)](../../references.md#softbayes2017) — building block; Anytime Soft-Bayes.
+
+**Variant `reference`** (implementation variant): Explicit numerical-supplement convention: normalized learning rates, support regularization and clipping. Paper mode uses the stated mean upper bound. Soft-Bayes does not establish the absolute regret condition of the paper Theorem 2. Sources: [Baudry et al. (2023)](../../references.md#fast2023), [Orseau et al. (2017)](../../references.md#softbayes2017).
+
+## DiscretizedIMED
+
+IMED after mean-preserving stochastic rounding to a fixed reward grid; stores only grid counts.
+
+**Family:** `divergence`. **Attribution:** Published algorithm or model-specific specialization
+
+```python
+from ezmab.policies.mab.divergence import DiscretizedIMED
+```
+
+[Implementation](../../../src/ezmab/policies/mab/divergence/fast.py)
+
+Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.
+
+Sources:
+
+- [Baudry et al. (2023)](../../references.md#fast2023) — origin; Appendix D, Algorithm 7; Appendix F.6.
+
+- [Riou and Honda (2020)](../../references.md#riou2020) — building block; Mean-preserving discretization.
 
 ## ThompsonSampling
 

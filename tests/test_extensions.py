@@ -147,7 +147,7 @@ def test_all_public_policy_classes_have_an_execution_case():
         if inspect.isclass(getattr(policies, name))
         and issubclass(getattr(policies, name), mab.Policy)
     }
-    assert public == old | set(NEW_NAMES)
+    assert public == old | set(NEW_NAMES) | {"FIMED", "FMED", "OIMED", "OMED", "DiscretizedIMED"}
 
 
 @pytest.mark.parametrize(

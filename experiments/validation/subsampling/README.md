@@ -12,14 +12,14 @@ Compare UCB, Thompson sampling, RB-SDA and LB-SDA on two fully specified problem
 After installing the package, run from the repository root:
 
 ```bash
-python experiments/subsampling/run.py --output outputs/subsampling-comparison
+python experiments/validation/subsampling/run.py --output outputs/subsampling-comparison
 ```
 
 The [configuration](config.json) specifies 2,000 pulls, 80 independent repetitions,
 seed 42 and no forced exploration. For a smoke check:
 
 ```bash
-python experiments/subsampling/run.py --horizon 60 --runs 2 --seed 42 \
+python experiments/validation/subsampling/run.py --horizon 60 --runs 2 --seed 42 \
   --output outputs/subsampling-small
 ```
 
@@ -29,8 +29,8 @@ directory for each invocation.
 
 Add `--jobs 4` or `--jobs -1` to parallelize independent trajectories after
 installing `ezmab[parallel]`. Seeds and results are identical to serial execution.
-See the [Monte Carlo guide](../../docs/monte_carlo.md) and
-[plotting helpers](../../docs/plotting.md). To plot a saved problem:
+See the [Monte Carlo guide](../../../docs/monte_carlo.md) and
+[plotting helpers](../../../docs/plotting.md). To plot a saved problem:
 
 ```bash
 python examples/plot_results.py outputs/subsampling-comparison/bernoulli_two_arms \
@@ -60,7 +60,7 @@ Recorded seeds and parameters allow individual repetitions to be replayed.
 
 ## Regression cases
 
-The [checked-in fixture](../../tests/fixtures/subsampling_reference.json) contains
+The [checked-in fixture](../../../tests/fixtures/subsampling_reference.json) contains
 108 frozen action/reward cases for Bernoulli, Gaussian and tied rewards, three
 exploration settings, and complete or partial rounds. Each case includes its
 inputs and expected outputs and executes directly against the installed package.

@@ -760,6 +760,31 @@
       "url": "https://proceedings.mlr.press/v238/baudry24a.html",
       "type": "inproceedings",
       "verified": "2026-11-30"
+    },
+    "fast2023": {
+      "authors": [
+        "Dorian Baudry",
+        "Fabien Pesquerel",
+        "Rémy Degenne",
+        "Odalric-Ambrym Maillard"
+      ],
+      "year": 2023,
+      "title": "Fast Asymptotically Optimal Algorithms for Non-Parametric Stochastic Bandits",
+      "venue": "NeurIPS 36:11469–11514",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/26300457961c3e056ea61c9d3ebec2a4-Abstract-Conference.html",
+      "type": "inproceedings"
+    },
+    "softbayes2017": {
+      "authors": [
+        "Laurent Orseau",
+        "Tor Lattimore",
+        "Shane Legg"
+      ],
+      "year": 2017,
+      "title": "Soft-Bayes: Prod for Mixtures of Experts with Log-Loss",
+      "venue": "ALT, PMLR 76:372–399",
+      "url": "https://proceedings.mlr.press/v76/orseau17a.html",
+      "type": "inproceedings"
     }
   },
   "policies": [
@@ -1943,7 +1968,16 @@
           "locator": "Algorithm 1: CVaR-UCB"
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "name": "CVaR paper experiment index (clip_cdf=False)",
+          "relationship": "Experimental convention",
+          "notes": "Uses the un-clipped lower confidence band in the original numerical experiment. Indices may exceed the reward upper support; the library default clips the CDF band. The horizon must match the confidence budget being reproduced.",
+          "references": [
+            "cvar2021"
+          ]
+        }
+      ],
       "compatibility_module": "ezmab.policies.risk.cvar"
     },
     {
@@ -2846,6 +2880,139 @@
       ],
       "variants": [],
       "compatibility_module": "ezmab.policies.revenue.allocation"
+    },
+    {
+      "name": "FIMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "ezmab.policies.mab.divergence.fast",
+      "relationship": "algorithm",
+      "description": "Indexed MED using on-access exact K-inf solves and lower tangent updates for untouched arms. Untouched arms retain lower tangents when leadership changes; the numerical supplement additionally refreshes every arm when the empirical best identity changes.",
+      "notes": "Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.",
+      "references": [
+        {
+          "key": "fast2023",
+          "role": "origin",
+          "locator": "Section 2.1, Eq. (6), Algorithm 4"
+        }
+      ],
+      "variants": [],
+      "compatibility_module": "ezmab.policies.mab.divergence.fast"
+    },
+    {
+      "name": "FMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "ezmab.policies.mab.divergence.fast",
+      "relationship": "algorithm",
+      "description": "Randomized MED with the same on-access K-inf linearization as FIMED. Untouched arms retain lower tangents when leadership changes; the numerical supplement additionally refreshes every arm when the empirical best identity changes.",
+      "notes": "Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.",
+      "references": [
+        {
+          "key": "fast2023",
+          "role": "origin",
+          "locator": "Section 2.1, Eq. (6), Algorithm 5"
+        }
+      ],
+      "variants": [],
+      "compatibility_module": "ezmab.policies.mab.divergence.fast"
+    },
+    {
+      "name": "OIMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "ezmab.policies.mab.divergence.fast",
+      "relationship": "algorithm",
+      "description": "Online indexed MED with pairwise Soft-Bayes states and O(K²) policy memory. Reference mode reproduces numerical update conventions, while leader ties follow the paper highest-mean rule. It is not a bitwise port of the supplement.",
+      "notes": "Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.",
+      "references": [
+        {
+          "key": "fast2023",
+          "role": "origin",
+          "locator": "Section 2.2, Algorithm 1; Appendix E.2"
+        },
+        {
+          "key": "softbayes2017",
+          "role": "building block",
+          "locator": "Anytime Soft-Bayes"
+        }
+      ],
+      "variants": [
+        {
+          "name": "reference",
+          "relationship": "implementation variant",
+          "notes": "Explicit numerical-supplement convention: normalized learning rates, support regularization and clipping. Paper mode uses the stated mean upper bound. Soft-Bayes does not establish the absolute regret condition of the paper Theorem 2.",
+          "references": [
+            "fast2023",
+            "softbayes2017"
+          ]
+        },
+        {
+          "name": "duels=False",
+          "relationship": "ablation",
+          "notes": "No-duels online approximation; deliberately lacks the paper guarantee.",
+          "references": [
+            "fast2023"
+          ]
+        }
+      ],
+      "compatibility_module": "ezmab.policies.mab.divergence.fast"
+    },
+    {
+      "name": "OMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "ezmab.policies.mab.divergence.fast",
+      "relationship": "algorithm",
+      "description": "Online randomized MED with Bernoulli challenger duels and pairwise portfolio states. Reference mode reproduces numerical update conventions, while leader ties follow the paper highest-mean rule. It is not a bitwise port of the supplement.",
+      "notes": "Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.",
+      "references": [
+        {
+          "key": "fast2023",
+          "role": "origin",
+          "locator": "Section 2.2, Eq. (11), Algorithm 6"
+        },
+        {
+          "key": "softbayes2017",
+          "role": "building block",
+          "locator": "Anytime Soft-Bayes"
+        }
+      ],
+      "variants": [
+        {
+          "name": "reference",
+          "relationship": "implementation variant",
+          "notes": "Explicit numerical-supplement convention: normalized learning rates, support regularization and clipping. Paper mode uses the stated mean upper bound. Soft-Bayes does not establish the absolute regret condition of the paper Theorem 2.",
+          "references": [
+            "fast2023",
+            "softbayes2017"
+          ]
+        }
+      ],
+      "compatibility_module": "ezmab.policies.mab.divergence.fast"
+    },
+    {
+      "name": "DiscretizedIMED",
+      "setting": "mab",
+      "family": "divergence",
+      "module": "ezmab.policies.mab.divergence.fast",
+      "relationship": "algorithm",
+      "description": "IMED after mean-preserving stochastic rounding to a fixed reward grid; stores only grid counts.",
+      "notes": "Default known support is [0,1]. Fast variants retain observations; online variants retain no reward history. For semi-bounded laws supply UpperBoundedSupport. No finite-horizon performance guarantee is inferred from a paper citation.",
+      "references": [
+        {
+          "key": "fast2023",
+          "role": "origin",
+          "locator": "Appendix D, Algorithm 7; Appendix F.6"
+        },
+        {
+          "key": "riou2020",
+          "role": "building block",
+          "locator": "Mean-preserving discretization"
+        }
+      ],
+      "variants": [],
+      "compatibility_module": "ezmab.policies.mab.divergence.fast"
     }
   ],
   "related_work": [

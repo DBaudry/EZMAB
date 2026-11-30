@@ -63,7 +63,7 @@ def distribution_cdf(law, x):
     if hasattr(law, "_distribution"):
         return float(law._distribution.cdf(x))
     if isinstance(law, NegativeExponential):
-        return float(np.exp(x / law.scale) if x < 0 else 1)
+        return float(np.exp((x - law.loc) / law.scale) if x < law.loc else 1)
     if isinstance(law, ClippedGaussian):
         return float(
             0
@@ -99,7 +99,7 @@ def distribution_cvar(law, alpha):
     if isinstance(law, Gaussian):
         return float(law.mean - law.std * norm.pdf(norm.ppf(alpha)) / alpha)
     if isinstance(law, NegativeExponential):
-        return float(law.scale * (np.log(alpha) - 1))
+        return float(law.loc + law.scale * (np.log(alpha) - 1))
     lower, upper = law.support
     lo = lower if np.isfinite(lower) else -1.0
     hi = upper if np.isfinite(upper) else 1.0

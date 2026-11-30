@@ -6,12 +6,12 @@ sets **2,000 pulls and 80 independent repetitions**, with separate bounded and
 Gaussian problems and explicit policy assumptions.
 
 ```bash
-python3 experiments/stationary_families/run.py --output outputs/stationary-families
+python3 experiments/validation/stationary_families/run.py --output outputs/stationary-families
 ```
 
 Add `--jobs 4` or `--jobs -1` for parallel trajectories (`ezmab[parallel]`).
 Worker count does not change trajectories or seeds. See the
-[Monte Carlo guide](../../docs/monte_carlo.md) and [plotting guide](../../docs/plotting.md).
+[Monte Carlo guide](../../../docs/monte_carlo.md) and [plotting guide](../../../docs/plotting.md).
 For example, plot saved bounded results without rerunning policies:
 
 ```bash
@@ -27,14 +27,14 @@ inferred from the environment.
 
 Recipes select public constructors, nested components and reward laws; there is
 no expression evaluation or dynamic module loading. See [config.json](config.json)
-and [the component architecture](../../docs/architecture.md).
+and [the component architecture](../../../docs/architecture.md).
 
 For a small smoke run or a selected comparison:
 
 ```bash
-python3 experiments/stationary_families/run.py --horizon 30 --runs 2 \
+python3 experiments/validation/stationary_families/run.py --horizon 30 --runs 2 \
   --output outputs/stationary-families-smoke
-python3 experiments/stationary_families/run.py --policy NPTS --policy IMED \
+python3 experiments/validation/stationary_families/run.py --policy NPTS --policy IMED \
   --policy GaussianThompsonSampling --policy RDS --policy SGB \
   --output outputs/stationary-families-validation
 ```

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "citation": "fast2023",
+  "representation": "Exact empirical distributions: sorted unique values and integer multiplicities; no subsampling or smoothing.",
+  "source_file_sha256": "1029dbdb214bc5205d6b744ac2992715742d56d3d46ae935667261d206a37ced",
+  "n_arms": 7,
+  "samples_per_arm": 1000000,
+  "means": [
+    3012.892963,
+    3271.186219,
+    3630.294109,
+    3396.535848,
+    3179.019149,
+    3316.85371,
+    3503.738059
+  ],
+  "minima": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "maxima": [
+    9259.0,
+    8791.0,
+    8095.0,
+    8119.0,
+    8281.0,
+    8656.0,
+    7922.0
+  ],
+  "data_sha256": "4b56706d4e59b8a4ad41b6a9db8e85eb7c57376c2c7188732dceb3b00a26e146"
+}

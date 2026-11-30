@@ -125,10 +125,10 @@ yet provide disk-backed arrays or summary-only execution.
 All four drivers accept `--jobs`, with the same trajectory-level execution:
 
 ```bash
-python experiments/subsampling/run.py --runs 300 --horizon 1000 --jobs 4 --output outputs/subsampling
-python experiments/stationary_families/run.py --runs 300 --horizon 1000 --jobs 4 --output outputs/stationary
-python experiments/extensions/run.py --runs 300 --horizon 1000 --jobs 4 --objective cvar --output outputs/cvar
-python experiments/revenue_audit/run.py --runs 300 --horizon 1000 --jobs 4 --output outputs/revenue
+python experiments/validation/subsampling/run.py --runs 300 --horizon 1000 --jobs 4 --output outputs/subsampling
+python experiments/validation/stationary_families/run.py --runs 300 --horizon 1000 --jobs 4 --output outputs/stationary
+python experiments/validation/extensions/run.py --runs 300 --horizon 1000 --jobs 4 --objective cvar --output outputs/cvar
+python experiments/validation/revenue_audit/run.py --runs 300 --horizon 1000 --jobs 4 --output outputs/revenue
 ```
 
 Workers return numeric trajectories; the parent writes result files and summaries.

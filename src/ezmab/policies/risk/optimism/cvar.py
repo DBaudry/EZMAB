@@ -55,9 +55,20 @@ class CVaRUCB(_CVaRPolicy):
     CDF probabilities are clipped to their valid range.
     """
 
-    def __init__(self, n_arms, alpha=0.1, *, horizon=2000, support=BoundedSupport()):
+    def __init__(
+        self,
+        n_arms,
+        alpha=0.1,
+        *,
+        horizon=2000,
+        support=BoundedSupport(),
+        clip_cdf=True
+    ):
         super().__init__(n_arms, alpha, support=support)
         self.horizon = integer(horizon, "horizon", minimum=1)
+        # False reproduces the CVaR paper's experimental confidence index,
+        # whose negative lower-band values can produce indices above support.
+        self.clip_cdf = bool(clip_cdf)
 
     def select(self, rng):
         arm = self._unpulled_arm()
@@ -68,7 +79,12 @@ class CVaRUCB(_CVaRPolicy):
             x = np.sort(self.stats.history.values(a))
             n = len(x)
             epsilon = np.sqrt(np.log(2 * self.horizon**2) / (2 * n))
-            cdf = np.clip(np.arange(1, n + 1) / n - epsilon, 0, self.risk_level)
+            lower_band = np.arange(1, n + 1) / n - epsilon
+            cdf = (
+                np.clip(lower_band, 0, self.risk_level)
+                if self.clip_cdf
+                else np.minimum(lower_band, self.risk_level)
+            )
             scores.append(
                 self.support.upper
                 - np.diff(np.append(x, self.support.upper)) @ cdf / self.risk_level

@@ -58,12 +58,13 @@ class Exponential(_ScipyReward):
 
 
 class NegativeExponential:
-    def __init__(self, scale=1.0):
+    def __init__(self, scale=1.0, loc=0.0):
         self.scale = _positive(scale, "scale")
+        self.loc = finite_float(loc, "loc")
 
     @property
     def mean(self):
-        return -self.scale
+        return self.loc - self.scale
 
     @property
     def variance(self):
@@ -71,10 +72,10 @@ class NegativeExponential:
 
     @property
     def support(self):
-        return (-np.inf, 0.0)
+        return (-np.inf, self.loc)
 
     def sample(self, rng, size=None):
-        return -rng.exponential(self.scale, size=size)
+        return self.loc - rng.exponential(self.scale, size=size)
 
 
 class Poisson(_ScipyReward):

@@ -117,3 +117,7 @@ __all__ = [
     "BinarizedPolicy",
     "sqrt_log_exploration",
 ]
+
+from ezmab.policies.mab.divergence.fast import FIMED, FMED, OIMED, OMED, DiscretizedIMED
+
+__all__ += ["FIMED", "FMED", "OIMED", "OMED", "DiscretizedIMED"]

@@ -5,7 +5,7 @@ recursive-include src *.py *.typed
 recursive-include tests *.py *.json
 recursive-include docs *.md *.json *.bib
 recursive-include examples *.py
-recursive-include experiments *.py *.json *.md
+recursive-include experiments *.py *.json *.md *.npz *.svg *.csv
 recursive-include tools *.py
 prune outputs
 global-exclude __pycache__ *.py[cod]
