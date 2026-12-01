@@ -52,18 +52,4 @@ they solve an optimization problem at many policy decisions. This experiment
 checks execution and comparative behavior; it does not reproduce a particular
 paper's full figure or establish performance guarantees.
 
-The local `outputs/stationary-families-validation/` run completed with seed 42,
-2,000 pulls and 80 repetitions per pair:
-
-| Problem | Policy | Mean final pseudo-regret | Standard error |
-| --- | --- | ---: | ---: |
-| Bounded | NPTS | 9.023 | 0.338 |
-| Bounded | RDS | 26.123 | 0.277 |
-| Bounded | SGB | 50.205 | 1.658 |
-| Gaussian | GaussianThompsonSampling | 40.361 | 3.321 |
-| Gaussian | IMED | 39.191 | 1.945 |
-| Gaussian | RDS | 48.547 | 1.558 |
-| Gaussian | SGB | 56.232 | 2.178 |
-
-That is 560 independent policy runs and 1,120,000 executed pulls. The full
-18-pair default configuration is covered by a shorter automated smoke test.
+The default configuration is covered by an automated smoke test.

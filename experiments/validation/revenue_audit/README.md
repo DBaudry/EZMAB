@@ -25,6 +25,6 @@ Expected revenue uses reference means only for evaluation. Pathwise shortfalls,
 per-round metrics and the paper's long-term metrics are reported separately;
 the latter apply positive parts after averaging across seeds.
 
-See [the audit](../../../docs/revenue-paper-audit.md) for the equations,
-metric definitions and limitations, and
-[the saved comparison](../../../docs/validation/revenue-paper-audit.json) for results.
+Read `outputs/revenue-comparison/summary.json` for the comparison.
+See the [revenue guide](../../../docs/revenue-paper-audit.md) for the equations
+and metric definitions.

@@ -9,16 +9,24 @@ Helpers restore global Matplotlib settings after use.
 ## Regret and named metrics
 
 ```python
+from pathlib import Path
+
 from ezmab.plotting import plot_regret
 
 ax = plot_regret({"UCB": ucb_result, "TS": ts_result}, title="Bernoulli bandit")
-ax.figure.savefig("regret.svg", bbox_inches="tight")
+output = Path("outputs")
+output.mkdir(exist_ok=True)
+ax.figure.savefig(output / "regret.svg", bbox_inches="tight")
 ```
 
-The mapping values can also be saved result directories:
+The mapping values can also be saved result directories from the
+[Monte Carlo example](../examples/monte_carlo.py).
 
 ```python
-ax = plot_regret({"UCB": "outputs/example/UCB", "TS": "outputs/example/TS"})
+ax = plot_regret({
+    "UCB": "outputs/monte-carlo/UCB",
+    "TS": "outputs/monte-carlo/BernoulliThompsonSampling",
+})
 ```
 
 Use `plot_metric(results, "cvar_pseudo_regret")` for CVaR,
@@ -77,15 +85,19 @@ plot those with `plot_metric(results, "allocations", arm=...)`.
 ## Layout and export
 
 ```python
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 from ezmab.plotting import paper_style, plot_regret, plot_final
 
+output = Path("outputs")
+output.mkdir(exist_ok=True)
 with paper_style():
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
     plot_regret(results, ax=axes[0], band="ci", title="Mean regret")
     plot_final(results, ax=axes[1], title="Final regret distribution")
-    fig.savefig("comparison.pdf")
-    fig.savefig("comparison.png", dpi=200)
+    fig.savefig(output / "comparison.pdf")
+    fig.savefig(output / "comparison.png", dpi=200)
 plt.close(fig)
 ```
 
@@ -96,7 +108,7 @@ point the example CLI at **one problem directory**, containing its policy folder
 ```bash
 python examples/plot_results.py outputs/stationary/bounded --output outputs/regret.svg
 python examples/plot_results.py outputs/cvar/lower-tail --metric cvar_pseudo_regret --output outputs/cvar.svg
-python examples/plot_results.py outputs/extreme/pareto-maxima --metric running_maximum \
+python examples/plot_results.py outputs/extensions/pareto-maxima --metric running_maximum \
   --statistic median --band quantile --output outputs/maxima.pdf
 ```
 

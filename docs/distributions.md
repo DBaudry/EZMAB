@@ -16,7 +16,7 @@ draws use the supplied `Generator`.
 | `Empirical(observations)` | Uniform over supplied observations, retaining multiplicities | Observed values |
 | `Dirac(value=0)` | Constant reward | {value} |
 | `Exponential(scale=1)` | scale is the mean, reciprocal of rate | [0,infinity) |
-| `NegativeExponential(scale=1)` | Negative exponential, mean=-scale | (-infinity,0] |
+| `NegativeExponential(scale=1,loc=0)` | Location minus an exponential draw, with mean loc − scale | (-infinity,loc] |
 | `Poisson(rate=1)` | Nonnegative event rate | Nonnegative integers |
 | `Pareto(shape,scale=1)` | Type I: scale*(1+NumPy pareto(shape)) | [scale,infinity) |
 | `Lomax(shape,scale=1)` | scale*NumPy pareto(shape) | [0,infinity) |

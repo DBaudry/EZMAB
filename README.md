@@ -15,7 +15,9 @@ Here are a few of the settings you can experiment with:
 - **Fair bandits** that maximize total reward subject to minimum expected
   revenue targets for each arm.
 
-In the future, I'd like to extend some of these. For instance, by extending the CVaR setting to more general risk and performance measure, or by turning the Fair bandits part into a general constraints framework (BwK, bandits with linear constraints,...). I'd also like to add FTRL policies and a testbed for adversarial bandits in the future.
+I'd like to extend CVaR to other risk and performance measures and turn the fair
+bandit setting into a more general framework for knapsacks and linear constraints.
+I'd also like to add FTRL policies and a testbed for adversarial bandits.
 
 Within each setting, policies are grouped by general families of exploration/exploitation approaches. For instance, you'll find
 UCB-style methods under `optimism`, and Thompson sampling and related methods
@@ -49,9 +51,11 @@ For development, install `pip install -e '.[dev,optimization]'` and run `pytest`
 
 ## Monte Carlo experiments
 
-Compare policies over **300 independent trajectories of 1,000 pulls**:
+In a notebook, compare policies over **300 independent trajectories of 1,000 pulls**:
 
 ```python
+from pathlib import Path
+
 from ezmab import Bernoulli, BernoulliThompsonSampling, StationaryBandit, UCB, run_repeated
 from ezmab.plotting import plot_regret
 
@@ -63,7 +67,9 @@ results = {
     for name, factory in factories.items()
 }
 ax = plot_regret(results)  # Monte Carlo mean ± one standard error
-ax.figure.savefig("regret.svg", bbox_inches="tight")
+output = Path("outputs")
+output.mkdir(exist_ok=True)
+ax.figure.savefig(output / "regret.svg", bbox_inches="tight")
 ```
 
 `n_jobs=1` runs serially; `-1` uses available CPUs; a positive integer sets the
@@ -168,7 +174,7 @@ src/ezmab/
   simulation/       # Seeded pull engine, objective runners, repetitions and persistence
   evaluation/       # Mean regret and exact/numerical CVaR references
   plotting.py       # Curves, uncertainty bands, final distributions and allocations
-experiments/        # Reproducible, editable JSON configurations and drivers
+experiments/        # Configured examples, including setups from papers
 examples/           # Small demonstrations
 tests/             # Source and installed-wheel checks
 docs/              # Architecture, assumptions, coverage and release work
@@ -182,32 +188,14 @@ directly from `ezmab`. Shared statistical components avoid copying the library
 into each extension. See [architecture](docs/architecture.md), [policy catalog](docs/policies/README.md),
 [stationary assumptions](docs/algorithms.md), and [distributions](docs/distributions.md).
 
-## Experiments and validation
+## More examples
 
-```bash
-python experiments/validation/subsampling/run.py --jobs -1 --output outputs/subsampling
-python experiments/validation/stationary_families/run.py --jobs -1 --output outputs/stationary
-python experiments/validation/extensions/run.py --jobs -1 --output outputs/extensions
-```
+The [experiment scripts](experiments/README.md) show how to run setups from
+the papers with EZMAB. The [validation examples](experiments/validation/README.md)
+show how to configure and compare policies across different objectives. Keep
+generated runs under `outputs/`, which Git ignores.
 
-The standard comparison budget is **2,000 pulls × 80 independent repetitions**.
-Use `--horizon 30 --runs 2` for a smoke run. Results include numeric trajectories,
-seeds, sample standard errors, recipes and software/source metadata. Use a new
-output directory each time. The [extension driver](experiments/validation/extensions/README.md)
-supports filtering by objective or policy.
-
-The suite checks every public concrete policy, 170 frozen stationary traces and
-two allocation traces, analytic objective cases, numerical solvers, configuration
-recipes and saved result replay. All test inputs and expected traces are included
-in this repository. [CI](.github/workflows/tests.yml) tests Python 3.10/3.13 and
-NumPy 1/2, including installed-wheel execution. See
-[validation and release work](docs/release.md) for completed checks and remaining
-release tasks. Policy attribution is collected in the [bibliography](docs/references.md).
-
-## Paper reproductions
-
-[Experiments](experiments/README.md) organizes nine paper suites with parallel
-100-run review settings, portable aggregate statistics and explicit reproduction
-limits. The older engineering examples live in `experiments/validation/`.
-
-The [saved paper review](experiments/results/README.md) contains 100-run comparisons, figures and aggregated statistics. Read the [findings](experiments/results/FINDINGS.md) for confirmed checks, source inconsistencies and results that remain unverified.
+The tests cover public policy imports, reference traces, numerical methods
+and saved-result replay. [CI](.github/workflows/tests.yml) checks Python 3.10
+and 3.13 with NumPy 1 and 2, including installed-wheel execution.
+[Validation and release notes](docs/release.md)

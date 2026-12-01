@@ -122,7 +122,7 @@ ridge regularization. Linear TS, Bayes-UCB, GP-UCB (including tuned), and sample
 VIDS use the same posterior component. The movie-feature input is an ordinary
 feature matrix supplied explicitly by the experiment.
 
-`FiniteModelIDS(n_arms, likelihoods, outcomes, prior=None)` maintains a posterior
+`FiniteModelIDS(n_arms, likelihoods, outcomes, *, prior=None)` maintains a posterior
 over a finite model set. The likelihood shape is models × arms × outcomes. Reward
 outcomes must be finite and distinct because scalar rewards identify observations.
 Information gain is computed exactly, impossible observations raise an error,
@@ -148,8 +148,8 @@ LagrangeCBwLC framework, with EXP3.P, Hedge, and a time resource. `eta` sets the
 Lagrangian radius; `delta` sets EXP3.P's confidence level (default `1/max(2,T)`).
 `variant="archived"` selects an unscaled comparison game without the time
 resource, with a different update order and payoff normalization. `BanditQ` uses
-bandit-feedback updates with `V=sqrt(T)`. See the [paper comparison](revenue-paper-audit.md) for formulas,
-independent checks and finite-budget results. RevenueETC
+bandit-feedback updates with `V=sqrt(T)`. See the [revenue guide](revenue-paper-audit.md)
+for formulas, independent checks and a comparison script. RevenueETC
 keeps separate phase counts and estimates. AnytimeRevenueETC handles zero
 constraints and zero-probability phases explicitly.
 

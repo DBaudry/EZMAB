@@ -1,5 +1,0 @@
-{
-  "coefficient": 9.510267517814867,
-  "alpha": 0.1,
-  "method": "Finite support quantile enumeration and scalar reverse-KL moment dual. Asymptotic comparator, not a finite-time regret bound."
-}

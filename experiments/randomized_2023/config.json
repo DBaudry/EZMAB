@@ -7,7 +7,7 @@
   "cases": [
     {
       "id": "gaussian-1",
-      "locator": "Section 6 Figure 1",
+      "locator": "Section 6 Figure 2",
       "paper_horizon": 5000,
       "paper_runs": 500,
       "problem": {
@@ -57,7 +57,7 @@
     },
     {
       "id": "gaussian-2",
-      "locator": "Section 6 Figure 1",
+      "locator": "Section 6 Figure 2",
       "paper_horizon": 5000,
       "paper_runs": 500,
       "problem": {
@@ -135,7 +135,7 @@
     },
     {
       "id": "gaussian-3",
-      "locator": "Section 6 Figure 1",
+      "locator": "Section 6 Figure 2",
       "paper_horizon": 5000,
       "paper_runs": 500,
       "problem": {
@@ -241,7 +241,7 @@
     },
     {
       "id": "gaussian-4",
-      "locator": "Section 6 Figure 1",
+      "locator": "Section 6 Figure 2",
       "paper_horizon": 5000,
       "paper_runs": 500,
       "problem": {
@@ -417,7 +417,7 @@
     },
     {
       "id": "bernoulli-1",
-      "locator": "Section 6 Figure 2",
+      "locator": "Section 6 Figure 1",
       "paper_horizon": 5000,
       "paper_runs": 500,
       "problem": {
@@ -465,7 +465,7 @@
     },
     {
       "id": "bernoulli-2",
-      "locator": "Section 6 Figure 2",
+      "locator": "Section 6 Figure 1",
       "paper_horizon": 5000,
       "paper_runs": 500,
       "problem": {
@@ -561,7 +561,7 @@
     },
     {
       "id": "bernoulli-3",
-      "locator": "Section 6 Figure 2",
+      "locator": "Section 6 Figure 1",
       "paper_horizon": 5000,
       "paper_runs": 500,
       "problem": {
@@ -633,7 +633,7 @@
     },
     {
       "id": "bernoulli-4",
-      "locator": "Section 6 Figure 2",
+      "locator": "Section 6 Figure 1",
       "paper_horizon": 5000,
       "paper_runs": 500,
       "problem": {

@@ -5,7 +5,11 @@ recursive-include src *.py *.typed
 recursive-include tests *.py *.json
 recursive-include docs *.md *.json *.bib
 recursive-include examples *.py
-recursive-include experiments *.py *.json *.md *.npz *.svg *.csv
+recursive-include experiments *.py *.json *.md
+recursive-include experiments/data *.npz
 recursive-include tools *.py
 prune outputs
+prune experiments/results
+prune docs/validation
+global-exclude statistics.npz statistics.npz.tmp trajectories.npz failure-table.npz
 global-exclude __pycache__ *.py[cod]

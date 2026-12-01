@@ -1,6 +1,0 @@
-policy,metric,coordinate,mean,std,se
-Quantile condition,rho,0,15.0,0.0,0.0
-Quantile condition,alpha,0,0.5,0.0,0.0
-Quantile condition,kinf_vary_rho,0,0.04095735824531009,4.8816955386488704e-17,4.88169553864887e-18
-Quantile condition,kinf_vary_alpha,0,0.0765764423849316,9.763391077297741e-17,9.76339107729774e-18
-Quantile condition,model_kinf,0,0.07213177477483092,1.534247169289645e-16,1.534247169289645e-17

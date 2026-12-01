@@ -1,7 +1,7 @@
 # Small validation experiments
 
-These drivers check execution, metrics and plots with modest budgets. Paper
-reproductions have their own [index](../README.md).
+These drivers show how to configure policies, compare metrics and save
+trajectories. See the [experiment index](../README.md) for setups from papers.
 
 - [Subsampling](subsampling/README.md): stationary subsampling comparisons.
 - [Stationary families](stationary_families/README.md): modular distribution and policy examples.

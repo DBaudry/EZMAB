@@ -109,9 +109,10 @@ independent mathematical references, and property checks. Package installation,
 documentation generation and tests use only repository files and declared
 dependencies.
 
-`examples/` contains small demonstrations. `experiments/` holds thin configured
-drivers; 2,000 pulls and 80 independent repetitions are the standard reproduction
-budget. Solver checks and automated smoke tests use smaller horizons.
+`examples/` contains small demonstrations. The [experiment scripts](../experiments/README.md)
+show how to run configured comparisons. The validation drivers typically use
+2,000 pulls and 80 repetitions. The paper examples default to a 2,000-pull cap
+and 100 repetitions per policy. Automated smoke tests use smaller budgets.
 
 Structured observations, allocation vectors, changing environments, CVaR and
 extreme objectives use dedicated environments, policy state and comparators.

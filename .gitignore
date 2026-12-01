@@ -29,8 +29,18 @@ htmlcov/
 .venv/
 venv/
 
-# Generated experiments and notebook state; keep configurations and fixtures.
+# Generated experiment runs, figures and local reviews.
 outputs/
+/experiments/results/
+/docs/validation/
+
+# Numeric saves from custom output paths. Input datasets keep their own names.
+statistics.npz
+statistics.npz.tmp
+trajectories.npz
+failure-table.npz
+
+# Notebook state.
 .ipynb_checkpoints/
 
 # Operating-system metadata.

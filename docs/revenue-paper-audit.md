@@ -91,18 +91,5 @@ python experiments/validation/revenue_audit/run.py --horizon 2000 --runs 80 --se
 
 Three Bernoulli problems compare both LagrangeBwK update variants and BanditQ.
 Each run writes numeric trajectories, software versions, implementation hash,
-parameters and standard errors. The [saved summary](validation/revenue-paper-audit.json)
-is a standalone record of a 2,000-pull, 80-seed comparison.
-
-| Problem | Unscaled LagrangeBwK | Default LagrangeBwK | BanditQ |
-| --- | ---: | ---: | ---: |
-| Targets (0.05, 0.1) | 0.00 | 0.00 | 84.73 |
-| Targets (0.12, 0.1), uniform allocation infeasible | 41.06 | 28.19 | 176.17 |
-| Three arms, feasibility gap 0.1 | 0.00 | 0.03 | 14.55 |
-
-Values are mean pathwise expected total shortfalls. On the second problem the
-default LagrangeBwK allocates about 52.95% to the first arm, below the required
-60%, despite reducing shortfall relative to the unscaled game. BanditQ's first
-problem has realized shortfall about 84.98 and expected shortfall about 84.73.
-Agreement with independent update equations does not eliminate finite-budget
-shortfalls or establish uniform performance across problems.
+parameters and standard errors. Read `outputs/revenue-comparison/summary.json`
+for mean shortfalls and allocations.

@@ -1,3 +1,0 @@
-policy,metric,coordinate,mean,std,se
-K-inf diagnostic,empirical_kinf,0,0.2959111727070425,0.03145407948373234,0.0031454079483732343
-K-inf diagnostic,model_kinf,0,0.5,0.0,0.0
