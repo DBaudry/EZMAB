@@ -296,6 +296,96 @@ def test_partial_checkpoint_retries_only_failed_policy(tmp_path, monkeypatch):
         )
 
 
+@pytest.fixture
+def tiny_case():
+    return {
+        "id": "tiny",
+        "locator": "test fixture",
+        "paper_horizon": 4,
+        "problem": {"kind": "bayesian_bernoulli", "n_arms": 2},
+        "policies": [
+            {"policy": "UCB", "label": "UCB"},
+            {"policy": "BernoulliThompsonSampling", "label": "TS"},
+        ],
+    }
+
+
+@pytest.mark.parametrize("metadata_committed", [False, True])
+def test_resume_recovers_interrupted_checkpoint(
+    tiny_case, tmp_path, monkeypatch, metadata_committed
+):
+    output = tmp_path / "case"
+    settings = dict(horizon=4, runs=2, n_jobs=1, plots=False)
+    write_json = RUNNER.write_json
+
+    def interrupt(path, metadata):
+        if len(metadata["policies"]) == 2:
+            if metadata_committed:
+                write_json(path, metadata)
+            raise KeyboardInterrupt
+        write_json(path, metadata)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(RUNNER, "write_json", interrupt)
+        with pytest.raises(KeyboardInterrupt):
+            RUNNER.run_case(tiny_case, output, **settings)
+
+    original = RUNNER.make_policy
+    labels = []
+
+    def record_policy(recipe, problem, horizon):
+        labels.append(recipe["label"])
+        return original(recipe, problem, horizon)
+
+    monkeypatch.setattr(RUNNER, "make_policy", record_policy)
+    assert RUNNER.run_case(tiny_case, output, resume=True, **settings)["complete"]
+    assert labels == ([] if metadata_committed else ["TS", "TS"])
+    assert not (output / "statistics.npz.tmp").exists()
+
+
+def test_resume_restores_exports_for_completed_case(tiny_case, tmp_path, monkeypatch):
+    output = tmp_path / "case"
+    settings = dict(horizon=4, runs=1, n_jobs=1)
+    RUNNER.run_case(tiny_case, output, plots=False, **settings)
+    final = output / "final.csv"
+    expected = final.read_bytes()
+    final.unlink()
+
+    def unexpected_policy(*args):
+        pytest.fail("A completed case should not rerun policies")
+
+    def plot(directory):
+        (directory / "curves.svg").write_text("<svg/>")
+
+    monkeypatch.setattr(RUNNER, "make_policy", unexpected_policy)
+    monkeypatch.setattr(RUNNER, "plot_case", plot)
+    assert RUNNER.run_case(tiny_case, output, resume=True, **settings)["complete"]
+    assert final.read_bytes() == expected
+    assert (output / "curves.svg").is_file()
+
+
+@pytest.mark.parametrize("changed", ["problem", "policies"])
+def test_assess_rejects_mismatched_recipe(tiny_case, tmp_path, monkeypatch, changed):
+    from experiments import assess
+
+    manifests = tmp_path / "manifests"
+    manifest = manifests / "toy" / "config.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(json.dumps({"title": "Toy experiment", "cases": [tiny_case]}))
+    (manifests / "paper_targets.json").write_text('{"targets": []}')
+    monkeypatch.setattr(assess, "ROOT", manifests)
+    results = tmp_path / "results"
+    if changed == "problem":
+        tiny_case["problem"]["n_arms"] = 3
+    else:
+        tiny_case["policies"][0]["parameters"] = {"exploration": 1.0}
+    RUNNER.run_case(
+        tiny_case, results / "toy/tiny/T4", horizon=4, runs=2, n_jobs=1, plots=False
+    )
+    with pytest.raises(ValueError, match="saved recipe does not match the manifest"):
+        assess.assess(results)
+
+
 def test_simulation_hash_excludes_reporting_but_detects_numerical_changes(monkeypatch):
     from experiments import checkpoint
 

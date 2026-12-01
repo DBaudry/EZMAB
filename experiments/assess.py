@@ -13,7 +13,7 @@ if __package__ in (None, ""):
 import numpy as np
 from scipy.stats import t as student_t
 from scipy.stats import binomtest
-from experiments._runner import _reference_checks, write_json
+from experiments._runner import _checkpoint_archive, _reference_checks, write_json
 
 ROOT = Path(__file__).parent
 
@@ -162,13 +162,18 @@ def assess(directory):
                 record["evaluation"] = "deterministic_quadrature"
             cases.append(record)
             for path, run in zip(files, runs):
+                if any(run["case"][key] != case[key] for key in ("problem", "policies")):
+                    raise ValueError(f"{path}: saved recipe does not match the manifest")
                 all_runs.append((paper, case, path, run))
-                if not path.with_name("statistics.npz").exists():
+                if not run["policies"]:
+                    continue  # First policy is still running; metadata precedes results.
+                archive = _checkpoint_archive(path.parent, run)
+                if archive is None:
                     if any(p["status"] == "completed" for p in run["policies"]):
                         raise ValueError(
                             f"{path}: completed policy has no statistics archive"
                         )
-                    continue  # First policy is still running; metadata precedes results.
+                    continue
                 # Evaluate only targets actually represented by a stored checkpoint.
                 target_case = case.get("diagnostic_for", case["id"])
                 applicable = [
@@ -176,9 +181,7 @@ def assess(directory):
                     for r in targets
                     if r["paper"] == paper and r["case"] == target_case
                 ]
-                with np.load(
-                    path.with_name("statistics.npz"), allow_pickle=False
-                ) as arrays:
+                with np.load(archive, allow_pickle=False) as arrays:
                     if (
                         case["problem"].get("kind") == "suffix_storage"
                         and run["complete"]

@@ -57,8 +57,7 @@ def render_setting(setting: dict, data: dict) -> str:
         setting["description"],
         "Every entry names its canonical import, paper relationship and model "
         "qualifications. A paper citation does not imply a guarantee for every "
-        "parameter choice. Earlier family paths and top-level imports remain "
-        "supported within the `ezmab` namespace.",
+        "parameter choice. Policy classes are also available directly from `ezmab`.",
         "| Policy | Family | Paper relationship |",
         "| --- | --- | --- |",
     ]
@@ -149,16 +148,15 @@ def render_index(data: dict) -> str:
             "```python\nfrom ezmab.policies.mab.optimism import UCB, KLUCB\n"
             "from ezmab.policies.nonstationary.optimism import SlidingWindowUCB\n"
             "from ezmab.policies.risk.sampling import CVaRNPTS\n```",
-            "Top-level and previous family imports within `ezmab` resolve to the same "
-            "class objects through compatibility reexports. New code should use "
-            "the setting hierarchy. Limited-memory stationary SDA lives in "
+            "Policy classes are also available directly from `ezmab`. "
+            "Limited-memory stationary SDA lives in "
             "`mab.subsampling`; sliding-window SDA lives in "
             "`nonstationary.subsampling`.",
             "Edit `docs/policy_references.json` to add or correct an entry, then "
             "run `python tools/generate_policy_docs.py`. "
             "`python tools/generate_policy_docs.py --check` detects stale "
             "documentation. Tests require every public policy to have an entry "
-            "and verify canonical and compatibility imports. Generation and "
+            "and verify setting, family and top-level imports. Generation and "
             "validation use only files included in this repository.",
         ]
     )

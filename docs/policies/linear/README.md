@@ -6,7 +6,7 @@
 
 Known fixed action features and a shared unknown linear Gaussian parameter. The library does not expose a changing-context protocol or a general kernel GP model.
 
-Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Policy classes are also available directly from `ezmab`.
 
 | Policy | Family | Paper relationship |
 | --- | --- | --- |

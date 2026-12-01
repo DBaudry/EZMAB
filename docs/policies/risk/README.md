@@ -6,7 +6,7 @@
 
 Maximize the CVaR of each selected arm’s reward law. alpha is the worst-tail probability mass; it is not a loss-tail confidence level. Bounded methods default to support [0,1].
 
-Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Policy classes are also available directly from `ezmab`.
 
 | Policy | Family | Paper relationship |
 | --- | --- | --- |

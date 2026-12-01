@@ -144,10 +144,9 @@ selection family as appropriate: `optimism`, `sampling`, `subsampling`,
 posterior-quantile methods share `optimism`. Limited-memory stationary SDA lives
 in `mab/subsampling`; forgetting methods live in `nonstationary`.
 
-Previous module paths are thin compatibility reexports of the canonical class
-objects within the `ezmab` namespace. They contain no second implementations. Top-level imports, class names,
-constructor signatures, JSON recipe names and algorithm behavior are preserved.
+Top-level imports and JSON recipes use the policy classes defined in the setting
+and family packages.
 The setting READMEs and bibliography are generated offline from
-`docs/policy_references.json`; tests require a reference record for every public
-policy and verify both import paths. Research attribution distinguishes origins,
-analyses, building blocks and local adaptations.
+`docs/policy_references.json`. Tests require a reference record for every public
+policy and verify the setting, family and top-level imports. Research attribution
+distinguishes origins, analyses, building blocks and local adaptations.

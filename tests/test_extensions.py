@@ -20,9 +20,9 @@ from ezmab.components.information import (
 )
 from ezmab.components.revenue import maxlog, MinimumRevenueAllocation
 from ezmab.components.linear import LinearGaussianPosterior
-from ezmab.policies.extreme.maxima import block_max_quantile
-from ezmab.policies.nonstationary.memory import ForgettingStatistics
+from ezmab.policies.extreme._statistics import block_max_quantile
 from ezmab.state import RunningStatistics
+from ezmab.state.forgetting import ForgettingStatistics
 
 NEW_NAMES = (
     policies._risk_exports
@@ -36,6 +36,7 @@ NEW_NAMES = (
         "UpperBonusRBSDA",
         "IndexPolicy",
         "BinarizedPolicy",
+        "LimitedMemorySDA",
     ]
 )
 

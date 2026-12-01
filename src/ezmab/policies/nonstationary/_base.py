@@ -1,7 +1,7 @@
 """Windowed and discounted posterior/index rules; windows count global pulls."""
 
 from ezmab.policies.base import Policy
-from ezmab.policies.nonstationary.memory import ForgettingStatistics
+from ezmab.state.forgetting import ForgettingStatistics
 
 
 class _ForgettingPolicy(Policy):

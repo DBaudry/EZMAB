@@ -13,7 +13,6 @@ from ezmab.policies.nonstationary.optimism.ucb import (
 from ezmab.policies.nonstationary.adversarial.exp3 import EXP3S, RestartedEXP3
 from ezmab.policies.nonstationary.optimism.detection import CUSUMUCB, MonitoredUCB
 from ezmab.policies.nonstationary.subsampling.sda import SlidingWindowSDA
-from ezmab.policies.mab.subsampling.limited_memory import LimitedMemorySDA
 
 __all__ = [
     "SlidingWindowThompsonSampling",
@@ -27,7 +26,6 @@ __all__ = [
     "CUSUMUCB",
     "MonitoredUCB",
     "SlidingWindowSDA",
-    "LimitedMemorySDA",
 ]
 from ezmab.policies.nonstationary.exploration.index import ForgettingIndexPolicy
 

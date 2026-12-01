@@ -187,6 +187,18 @@ def write_json(path, value):
     temporary.replace(path)
 
 
+def _checkpoint_archive(directory, metadata):
+    archive = directory / "statistics.npz"
+    checksum = metadata.get("statistics_sha256")
+    if checksum is None:
+        return archive if archive.exists() else None
+    # Metadata can already describe the staged archive if promotion was interrupted.
+    for path in (archive, archive.with_suffix(".npz.tmp")):
+        if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == checksum:
+            return path
+    raise ValueError(f"{directory}: checkpoint statistics checksum does not match")
+
+
 def _reference_checks(case, label, statistics, steps):
     checks = []
     for reference in case.get("references", []):
@@ -250,6 +262,7 @@ def run_case(
     }
     fingerprint = _digest(specification)
     metadata_file = output / "metadata.json"
+    archive = output / "statistics.npz"
     previous = None
     if output.exists():
         if resume and metadata_file.exists():
@@ -275,17 +288,6 @@ def run_case(
                 raise FileExistsError(
                     f"{output}: checkpoint inputs or numerical code do not match"
                 )
-            data_file = output / "statistics.npz"
-            if previous["policies"] and not data_file.exists():
-                raise ValueError("Checkpoint is missing its statistics archive")
-            if (
-                previous.get("statistics_sha256")
-                and hashlib.sha256(data_file.read_bytes()).hexdigest()
-                != previous["statistics_sha256"]
-            ):
-                raise ValueError("Checkpoint statistics checksum does not match")
-            if previous.get("complete"):
-                return previous
         else:
             raise FileExistsError(
                 f"{output}: use --resume for matching checkpoints or choose a fresh output directory"
@@ -304,11 +306,13 @@ def run_case(
     arrays = {"steps": steps}
     if previous is not None:
         metadata = previous
-        data_file = output / "statistics.npz"
-        if metadata["policies"] and not data_file.exists():
+        saved = _checkpoint_archive(output, metadata)
+        if metadata["policies"] and saved is None:
             raise ValueError("Checkpoint is missing its statistics archive")
-        if data_file.exists():
-            with np.load(data_file, allow_pickle=False) as data:
+        if saved is not None:
+            if saved != archive:
+                saved.replace(archive)
+            with np.load(archive, allow_pickle=False) as data:
                 arrays = {key: data[key] for key in data.files}
             if not np.array_equal(arrays["steps"], steps):
                 raise ValueError("Checkpoint steps do not match")
@@ -455,21 +459,26 @@ def run_case(
             )
         rows[i] = row
         metadata["policies"] = [rows[j] for j in sorted(rows)]
-        temporary = output / "statistics.npz.tmp"
+        temporary = archive.with_suffix(".npz.tmp")
         with temporary.open("wb") as handle:
             np.savez_compressed(handle, **arrays)
-        temporary.replace(output / "statistics.npz")
         metadata["statistics_sha256"] = hashlib.sha256(
-            (output / "statistics.npz").read_bytes()
+            temporary.read_bytes()
         ).hexdigest()
         write_json(metadata_file, metadata)
+        temporary.replace(archive)
     metadata["complete"] = all(p["status"] == "completed" for p in metadata["policies"])
     write_json(metadata_file, metadata)
     with (output / "final.csv").open("w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["policy", "metric", "coordinate", "mean", "std", "se"])
         for row in metadata["policies"]:
-            for metric, stats in row.get("final", {}).items():
+            for metric, final in row.get("final", {}).items():
+                # The archive retains nonfinite values represented as null in JSON.
+                stats = {
+                    stat: arrays[f"p{row['index']}::{metric}::{stat}"][-1]
+                    for stat in final
+                }
                 for j, value in enumerate(np.atleast_1d(stats["mean"])):
                     writer.writerow(
                         [

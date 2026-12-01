@@ -4,7 +4,7 @@ from collections import deque
 import numpy as np
 from ezmab._validation import arm_index, finite_float, integer
 from ezmab.policies.base import Policy
-from ezmab.policies.nonstationary.memory import ForgettingStatistics
+from ezmab.state.forgetting import ForgettingStatistics
 from ezmab.policies.mab.subsampling._schedules import cube_log_exploration
 
 

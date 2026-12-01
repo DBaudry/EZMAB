@@ -803,8 +803,7 @@
           "locator": "UCB1"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.confidence.ucb"
+      "variants": []
     },
     {
       "name": "UCBTuned",
@@ -821,8 +820,7 @@
           "locator": "UCB1-Tuned"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.confidence.ucb"
+      "variants": []
     },
     {
       "name": "KLUCB",
@@ -849,8 +847,7 @@
           "locator": "One-parameter exponential families"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.confidence.ucb"
+      "variants": []
     },
     {
       "name": "EmpiricalKLUCB",
@@ -872,8 +869,7 @@
           "locator": "Empirical KL-UCB"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.confidence.ucb"
+      "variants": []
     },
     {
       "name": "CachedEmpiricalKLUCB",
@@ -895,8 +891,7 @@
           "locator": "Empirical KL-UCB"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.confidence.ucb"
+      "variants": []
     },
     {
       "name": "MOSS",
@@ -913,8 +908,7 @@
           "locator": "Stochastic case: MOSS"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.confidence.ucb"
+      "variants": []
     },
     {
       "name": "RobustUCB",
@@ -931,8 +925,7 @@
           "locator": "Supplement: robust UCB for light-tailed rewards"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.confidence.ucb"
+      "variants": []
     },
     {
       "name": "BayesUCB",
@@ -949,8 +942,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.confidence.bayes"
+      "variants": []
     },
     {
       "name": "IMED",
@@ -967,8 +959,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.divergence.imed"
+      "variants": []
     },
     {
       "name": "EmpiricalIMED",
@@ -985,8 +976,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.divergence.imed"
+      "variants": []
     },
     {
       "name": "MED",
@@ -1008,8 +998,7 @@
           "locator": "MED across exponential-family, bounded and moment models"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.divergence.imed"
+      "variants": []
     },
     {
       "name": "EmpiricalMED",
@@ -1031,8 +1020,7 @@
           "locator": "MED across exponential-family, bounded and moment models"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.divergence.imed"
+      "variants": []
     },
     {
       "name": "HMED",
@@ -1049,8 +1037,7 @@
           "locator": "h-moment models and MED"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.divergence.imed"
+      "variants": []
     },
     {
       "name": "ThompsonSampling",
@@ -1096,8 +1083,7 @@
           ],
           "notes": "Candidate-set selection around the empirical leader; this is distinct from ordinary posterior argmax."
         }
-      ],
-      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
+      ]
     },
     {
       "name": "BernoulliThompsonSampling",
@@ -1129,8 +1115,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
+      "variants": []
     },
     {
       "name": "GaussianThompsonSampling",
@@ -1157,8 +1142,7 @@
           "locator": "Gaussian sampling variant"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
+      "variants": []
     },
     {
       "name": "ExponentialThompsonSampling",
@@ -1180,8 +1164,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
+      "variants": []
     },
     {
       "name": "PoissonThompsonSampling",
@@ -1203,8 +1186,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
+      "variants": []
     },
     {
       "name": "FiniteThompsonSampling",
@@ -1221,8 +1203,7 @@
           "locator": "Multinomial Thompson sampling"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
+      "variants": []
     },
     {
       "name": "BinarizedThompsonSampling",
@@ -1239,8 +1220,7 @@
           "locator": "Bernoulli resampling for bounded rewards"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
+      "variants": []
     },
     {
       "name": "RademacherThompsonSampling",
@@ -1257,8 +1237,7 @@
           "locator": "Bernoulli resampling for bounded rewards"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
+      "variants": []
     },
     {
       "name": "BinarizedPolicy",
@@ -1275,8 +1254,7 @@
           "locator": "Bernoulli resampling for bounded rewards"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.thompson.thompson"
+      "variants": []
     },
     {
       "name": "BinarizedIMED",
@@ -1298,8 +1276,7 @@
           "locator": "Bernoulli resampling"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.divergence.binarized"
+      "variants": []
     },
     {
       "name": "NPTS",
@@ -1316,8 +1293,7 @@
           "locator": "Non-parametric Thompson sampling"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
+      "variants": []
     },
     {
       "name": "NPTSStar",
@@ -1339,8 +1315,7 @@
           "locator": "Randomized candidate-selection framework"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
+      "variants": []
     },
     {
       "name": "DirichletDueling",
@@ -1357,8 +1332,7 @@
           "locator": "Dirichlet Sampling framework; BDS, QDS and RDS"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
+      "variants": []
     },
     {
       "name": "BDS",
@@ -1375,8 +1349,7 @@
           "locator": "Dirichlet Sampling framework; BDS, QDS and RDS"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
+      "variants": []
     },
     {
       "name": "QDS",
@@ -1393,8 +1366,7 @@
           "locator": "Dirichlet Sampling framework; BDS, QDS and RDS"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
+      "variants": []
     },
     {
       "name": "RDS",
@@ -1411,8 +1383,7 @@
           "locator": "Dirichlet Sampling framework; BDS, QDS and RDS"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
+      "variants": []
     },
     {
       "name": "GeneralizedNPTS",
@@ -1429,8 +1400,7 @@
           "locator": "Adaptive Dirichlet bonuses"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
+      "variants": []
     },
     {
       "name": "HNPTS",
@@ -1447,8 +1417,7 @@
           "locator": "h-NPTS"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
+      "variants": []
     },
     {
       "name": "ConstrainedDS",
@@ -1465,8 +1434,7 @@
           "locator": "Moment-aware nonparametric sampling"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.dirichlet.npts"
+      "variants": []
     },
     {
       "name": "BootstrapThompsonSampling",
@@ -1483,8 +1451,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.resampling.bootstrap"
+      "variants": []
     },
     {
       "name": "PHE",
@@ -1501,8 +1468,7 @@
           "locator": "Algorithm 1"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.resampling.bootstrap"
+      "variants": []
     },
     {
       "name": "ReBoot",
@@ -1519,8 +1485,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.resampling.bootstrap"
+      "variants": []
     },
     {
       "name": "ReBootG",
@@ -1537,8 +1502,7 @@
           "locator": "Gaussian residual perturbations"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.sampling.resampling.bootstrap"
+      "variants": []
     },
     {
       "name": "RBSDA",
@@ -1555,8 +1519,7 @@
           "locator": "SP-SDA; random-block, without-replacement and low-discrepancy samplers"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.subsampling.sda"
+      "variants": []
     },
     {
       "name": "WRSDA",
@@ -1573,8 +1536,7 @@
           "locator": "SP-SDA; random-block, without-replacement and low-discrepancy samplers"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.subsampling.dueling"
+      "variants": []
     },
     {
       "name": "LDSSDA",
@@ -1591,8 +1553,7 @@
           "locator": "SP-SDA; random-block, without-replacement and low-discrepancy samplers"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.subsampling.dueling"
+      "variants": []
     },
     {
       "name": "LBSDA",
@@ -1614,8 +1575,7 @@
           "locator": "LB-SDA asymptotic analysis"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.subsampling.sda"
+      "variants": []
     },
     {
       "name": "LimitedMemorySDA",
@@ -1632,8 +1592,7 @@
           "locator": "LB-SDA-LM"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.subsampling"
+      "variants": []
     },
     {
       "name": "BESA",
@@ -1650,8 +1609,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.subsampling.dueling"
+      "variants": []
     },
     {
       "name": "SSMC",
@@ -1668,8 +1626,7 @@
           "locator": "Section 2.3: subsample-mean comparison"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.subsampling.dueling"
+      "variants": []
     },
     {
       "name": "SSMCStar",
@@ -1686,8 +1643,7 @@
           "locator": "Subsample-mean comparison"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.subsampling.dueling"
+      "variants": []
     },
     {
       "name": "IBSDA",
@@ -1704,8 +1660,7 @@
           "locator": "SP-SDA framework"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.subsampling.dueling"
+      "variants": []
     },
     {
       "name": "UpperBonusRBSDA",
@@ -1727,8 +1682,7 @@
           "locator": "Optimistic upper anchors"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.subsampling.upper_bonus"
+      "variants": []
     },
     {
       "name": "SGB",
@@ -1750,8 +1704,7 @@
           "locator": "Stochastic Gradient Bandit and learning-rate regimes"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.policy_gradient.sgb"
+      "variants": []
     },
     {
       "name": "ScheduledSGB",
@@ -1773,8 +1726,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.policy_gradient.sgb"
+      "variants": []
     },
     {
       "name": "SAMBA",
@@ -1791,8 +1743,7 @@
           "locator": "Stochastic Approximation Markov Bandit Algorithm"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.policy_gradient.sgb"
+      "variants": []
     },
     {
       "name": "RandomPolicy",
@@ -1809,8 +1760,7 @@
           "locator": "Stochastic bandit baselines"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.exploration.simple"
+      "variants": []
     },
     {
       "name": "ExploreThenCommit",
@@ -1832,8 +1782,7 @@
           "locator": "Explore-then-commit"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.exploration.simple"
+      "variants": []
     },
     {
       "name": "IndexPolicy",
@@ -1850,8 +1799,7 @@
           "locator": "Index policies"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.exploration.index"
+      "variants": []
     },
     {
       "name": "CVaRNPTS",
@@ -1868,8 +1816,7 @@
           "locator": "Bounded CVaR Thompson sampling (B-CVTS)"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.risk.cvar"
+      "variants": []
     },
     {
       "name": "CVaRThompsonSampling",
@@ -1886,8 +1833,7 @@
           "locator": "Multinomial CVaR Thompson sampling (M-CVTS)"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.risk.cvar"
+      "variants": []
     },
     {
       "name": "CVaRBootstrap",
@@ -1904,8 +1850,7 @@
           "locator": "Support-aware CVaR sampling"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.risk.cvar"
+      "variants": []
     },
     {
       "name": "BrownUCB",
@@ -1932,8 +1877,7 @@
           "locator": "CVaR baseline comparisons"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.risk.cvar"
+      "variants": []
     },
     {
       "name": "MARAB",
@@ -1950,8 +1894,7 @@
           "locator": "Section 3, Equation (2), original subtractive rule"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.risk.cvar"
+      "variants": []
     },
     {
       "name": "CVaRUCB",
@@ -1977,8 +1920,7 @@
             "cvar2021"
           ]
         }
-      ],
-      "compatibility_module": "ezmab.policies.risk.cvar"
+      ]
     },
     {
       "name": "CVaRRBSDA",
@@ -2000,8 +1942,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.risk.cvar"
+      "variants": []
     },
     {
       "name": "UniformExploration",
@@ -2018,8 +1959,7 @@
           "locator": "Experimental comparisons"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "ExtremeExploreThenCommit",
@@ -2036,8 +1976,7 @@
           "locator": "Explore-then-commit comparisons"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "SimpleExtremeETC",
@@ -2054,8 +1993,7 @@
           "locator": "Explore-then-commit comparisons"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "QoMaxETC",
@@ -2072,8 +2010,7 @@
           "locator": "QoMax-ETC"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "MoMaxETC",
@@ -2090,8 +2027,7 @@
           "locator": "Quantile-of-maxima construction"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "QoMaxSDA",
@@ -2113,8 +2049,7 @@
           "locator": "Last-block subsampling"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "MoMaxSDA",
@@ -2131,8 +2066,7 @@
           "locator": "QoMax-SDA"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "MaxMedian",
@@ -2149,8 +2083,7 @@
           "locator": "Max-Median"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "ThresholdAscent",
@@ -2167,8 +2100,7 @@
           "locator": "ThresholdAscent"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "ExtremeHunter",
@@ -2190,8 +2122,7 @@
           "locator": "Refined analysis and implementation details"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "ExtremeETC",
@@ -2213,8 +2144,7 @@
           "locator": "ExtremeHunter tail index"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "SMAX",
@@ -2236,8 +2166,7 @@
           "locator": "Companion extreme-bandit experiments"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.extreme.maxima"
+      "variants": []
     },
     {
       "name": "SlidingWindowUCB",
@@ -2254,8 +2183,7 @@
           "locator": "SW-UCB and D-UCB"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
+      "variants": []
     },
     {
       "name": "DiscountedUCB",
@@ -2272,8 +2200,7 @@
           "locator": "SW-UCB and D-UCB"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
+      "variants": []
     },
     {
       "name": "SlidingWindowKLUCB",
@@ -2295,8 +2222,7 @@
           "locator": "KL confidence inversion"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
+      "variants": []
     },
     {
       "name": "DiscountedKLUCB",
@@ -2318,8 +2244,7 @@
           "locator": "KL confidence inversion"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
+      "variants": []
     },
     {
       "name": "SlidingWindowThompsonSampling",
@@ -2341,8 +2266,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
+      "variants": []
     },
     {
       "name": "DiscountedThompsonSampling",
@@ -2364,8 +2288,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
+      "variants": []
     },
     {
       "name": "EXP3S",
@@ -2382,8 +2305,7 @@
           "locator": "Section 8: Exp3.S"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.adversarial"
+      "variants": []
     },
     {
       "name": "RestartedEXP3",
@@ -2405,8 +2327,7 @@
           "locator": "Exp3"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.adversarial"
+      "variants": []
     },
     {
       "name": "CUSUMUCB",
@@ -2423,8 +2344,7 @@
           "locator": "CUSUM-UCB / CD-UCB framework"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.detection"
+      "variants": []
     },
     {
       "name": "MonitoredUCB",
@@ -2441,8 +2361,7 @@
           "locator": "M-UCB"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.detection"
+      "variants": []
     },
     {
       "name": "SlidingWindowSDA",
@@ -2477,8 +2396,7 @@
           ],
           "notes": "Windowed RB-SDA comparison rule."
         }
-      ],
-      "compatibility_module": "ezmab.policies.nonstationary.subsampling"
+      ]
     },
     {
       "name": "ForgettingIndexPolicy",
@@ -2495,8 +2413,7 @@
           "locator": "Windowed and discounted estimates"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.nonstationary.forgetting"
+      "variants": []
     },
     {
       "name": "InformationDirectedSampling",
@@ -2513,8 +2430,7 @@
           "locator": "Information ratio, variance surrogate and finite-model algorithms"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.bayesian.ids"
+      "variants": []
     },
     {
       "name": "BernoulliIDS",
@@ -2531,8 +2447,7 @@
           "locator": "Information ratio, variance surrogate and finite-model algorithms"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.bayesian.ids"
+      "variants": []
     },
     {
       "name": "GaussianVIDS",
@@ -2549,8 +2464,7 @@
           "locator": "Information ratio, variance surrogate and finite-model algorithms"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.bayesian.ids"
+      "variants": []
     },
     {
       "name": "FiniteModelIDS",
@@ -2567,8 +2481,7 @@
           "locator": "Information ratio, variance surrogate and finite-model algorithms"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.bayesian.ids"
+      "variants": []
     },
     {
       "name": "GPUCB",
@@ -2585,8 +2498,7 @@
           "locator": "Finite-action GP-UCB"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.bayesian.knowledge"
+      "variants": []
     },
     {
       "name": "GaussianKnowledgeGradient",
@@ -2603,8 +2515,7 @@
           "locator": "Online Gaussian KG"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.bayesian.knowledge"
+      "variants": []
     },
     {
       "name": "BernoulliKnowledgeGradient",
@@ -2626,8 +2537,7 @@
           "locator": "Bayesian comparison methods"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.bayesian.knowledge"
+      "variants": []
     },
     {
       "name": "LinearThompsonSampling",
@@ -2649,8 +2559,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.linear.gaussian"
+      "variants": []
     },
     {
       "name": "LinearUCB",
@@ -2667,8 +2576,7 @@
           "locator": "LinUCB"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.linear.gaussian"
+      "variants": []
     },
     {
       "name": "LinearBayesUCB",
@@ -2685,8 +2593,7 @@
           "locator": "Posterior quantiles and linear models"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.linear.gaussian"
+      "variants": []
     },
     {
       "name": "LinearGPUCB",
@@ -2703,8 +2610,7 @@
           "locator": "Linear kernel specialization"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.linear.gaussian"
+      "variants": []
     },
     {
       "name": "LinearVIDS",
@@ -2721,8 +2627,7 @@
           "locator": "Variance-based IDS; linear models"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.linear.gaussian"
+      "variants": []
     },
     {
       "name": "RevenueBanditPolicy",
@@ -2744,8 +2649,7 @@
           "locator": ""
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.revenue.allocation"
+      "variants": []
     },
     {
       "name": "FairRevenuePolicy",
@@ -2787,8 +2691,7 @@
           ],
           "notes": "Use LCB/KL-LCB target estimates and normalize=False to attempt optimistic fallback."
         }
-      ],
-      "compatibility_module": "ezmab.policies.revenue.allocation"
+      ]
     },
     {
       "name": "RevenueETC",
@@ -2805,8 +2708,7 @@
           "locator": "Section 4.2 and Appendix B.4: phase-based SGOC"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.revenue.allocation"
+      "variants": []
     },
     {
       "name": "AnytimeRevenueETC",
@@ -2823,8 +2725,7 @@
           "locator": "Greedy target allocation and phased RGB"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.revenue.allocation"
+      "variants": []
     },
     {
       "name": "LagrangeBwK",
@@ -2855,8 +2756,7 @@
           ],
           "notes": "Selects an unscaled comparison game without the time resource; its update order and payoff normalization differ from the default. See docs/revenue-paper-audit.md."
         }
-      ],
-      "compatibility_module": "ezmab.policies.revenue.allocation"
+      ]
     },
     {
       "name": "BanditQ",
@@ -2878,8 +2778,7 @@
           "locator": "Scale-free log-barrier FTRL"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.revenue.allocation"
+      "variants": []
     },
     {
       "name": "FIMED",
@@ -2896,8 +2795,7 @@
           "locator": "Section 2.1, Eq. (6), Algorithm 4"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.mab.divergence.fast"
+      "variants": []
     },
     {
       "name": "FMED",
@@ -2914,8 +2812,7 @@
           "locator": "Section 2.1, Eq. (6), Algorithm 5"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.mab.divergence.fast"
+      "variants": []
     },
     {
       "name": "OIMED",
@@ -2955,8 +2852,7 @@
             "fast2023"
           ]
         }
-      ],
-      "compatibility_module": "ezmab.policies.mab.divergence.fast"
+      ]
     },
     {
       "name": "OMED",
@@ -2988,8 +2884,7 @@
             "softbayes2017"
           ]
         }
-      ],
-      "compatibility_module": "ezmab.policies.mab.divergence.fast"
+      ]
     },
     {
       "name": "DiscretizedIMED",
@@ -3011,8 +2906,7 @@
           "locator": "Mean-preserving discretization"
         }
       ],
-      "variants": [],
-      "compatibility_module": "ezmab.policies.mab.divergence.fast"
+      "variants": []
     }
   ],
   "related_work": [

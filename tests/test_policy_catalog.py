@@ -1,4 +1,4 @@
-"""Keep attribution complete and preserve imports when policy packages move."""
+"""Check policy attribution and the documented import hierarchy."""
 
 import importlib
 import importlib.util
@@ -29,15 +29,38 @@ def test_catalog_covers_every_public_concrete_policy_once():
     assert set(names) == public
 
 
+def test_policy_source_tree_groups_families_under_settings():
+    root = Path(policies.__file__).parent
+    settings = {setting["id"] for setting in DATA["settings"]}
+
+    def public_packages(directory):
+        return {
+            path.name
+            for path in directory.iterdir()
+            if not path.name.startswith("_") and (path / "__init__.py").is_file()
+        }
+
+    assert public_packages(root) == settings
+    for setting in settings:
+        families = {
+            entry["family"].split(".")[0]
+            for entry in DATA["policies"]
+            if entry["setting"] == setting
+        }
+        directory = root / setting
+        assert public_packages(directory) == families
+        assert all(p.name.startswith("_") for p in directory.glob("*.py"))
+
+
 @pytest.mark.parametrize("entry", DATA["policies"], ids=lambda p: p["name"])
-def test_documented_setting_family_and_compatibility_imports(entry):
+def test_documented_setting_and_family_imports(entry):
     name = entry["name"]
     cls = getattr(policies, name)
     assert cls.__module__ == entry["module"]
     setting = "ezmab.policies." + entry["setting"]
     family = setting + "." + entry["family"]
     assert entry["module"].rsplit(".", 1)[0] == family
-    for module_name in [setting, family, entry["module"], entry["compatibility_module"]]:
+    for module_name in (setting, family, entry["module"]):
         assert getattr(importlib.import_module(module_name), name) is cls
     assert getattr(ezmab, name) is cls
 

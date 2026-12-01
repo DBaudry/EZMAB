@@ -1,9 +1,38 @@
-# EZ MAB
+# Easy Multi-Armed Bandit Experiments
 
-A Python library for stochastic bandits, CVaR, extreme rewards, changing
-environments, information-directed sampling, shared linear and finite latent
-models, and revenue constraints. Policies combine reusable statistical components
-with reproducible Monte Carlo experiments, parallel trajectories and plotting.
+I started EZMAB by bringing together code from several of my papers. I wanted
+something my students and collaborators could reuse, and I hope this can be useful more broadly!
+
+Here are a few of the settings you can experiment with:
+
+- **Stationary bandits** (i.e. the standard MAB) with policies designed to minimize regret.
+- **Nonstationary bandits** with stochastic rewards whose distributions can
+  change over time.
+- **CVaR bandits** with policies that optimize the average reward in the lower
+  tail of the distribution.
+- **Extreme bandits** where the goal is to observe the largest reward within the
+  pull budget.
+- **Fair bandits** that maximize total reward subject to minimum expected
+  revenue targets for each arm.
+
+In the future, I'd like to extend some of these. For instance, by extending the CVaR setting to more general risk and performance measure, or by turning the Fair bandits part into a general constraints framework (BwK, bandits with linear constraints,...). I'd also like to add FTRL policies and a testbed for adversarial bandits in the future.
+
+Within each setting, policies are grouped by general families of exploration/exploitation approaches. For instance, you'll find
+UCB-style methods under `optimism`, and Thompson sampling and related methods
+under `sampling`. Several standard policies default to Gaussian reward models.
+You can choose other distributions and adjust the policy to match. For example,
+KL-UCB can use a Bernoulli KL divergence for binary rewards.
+
+My goal is to make it easier to go from a policy comparison to figures you can
+use in a paper. You can run Monte Carlo simulations in parallel, save the
+results, and plot them. Start with a basic policy comparison or a parallel run
+that exports figures. [Stationary bandit example](examples/stationary.py)
+· [Parallel Monte Carlo example](examples/monte_carlo.py)
+
+Many thanks to Patrick Saux, Fabien Pesquerel, Yoan Russac, Romain Gautron,
+Alexandre Filiot, Emilie Kaufmann, Odalric-Ambrym Maillard, and Hugo Richard for
+their contributions to the repositories that EZMAB builds on.
+[Detailed acknowledgments](#acknowledgments)
 
 ## Install
 
@@ -74,6 +103,20 @@ imports, originating papers, later analyses, model and prior qualifications, and
 explicit labels for local variants. The [bibliography](docs/references.md) and
 [BibTeX file](docs/references.bib) collect the references in one place.
 
+## Acknowledgments
+
+Many thanks to the colleagues who helped implement the bandit policies brought
+together in EZMAB.
+
+- **Patrick Saux** for Dirichlet sampling policies.
+- **Fabien Pesquerel** for fast IMED variants.
+- **Yoan Russac** for nonstationary, linear, and extreme bandit policies.
+- **Romain Gautron** for CVaR bandit policies.
+- **Alexandre Filiot** for information-directed sampling (IDS).
+- **Emilie Kaufmann** and **Odalric-Ambrym Maillard** for subsampling dueling
+  algorithms (SDA).
+- **Hugo Richard** for bandit policies with per-arm revenue constraints.
+
 ## Objectives and policy families
 
 | Problem | Environment / runner | Implementations |
@@ -133,12 +176,10 @@ tools/             # Policy documentation generator
 outputs/            # Generated results, ignored by Git
 ```
 
-Earlier policy family paths remain available under `ezmab` through compatibility
-reexports. New code can use
-`ezmab.policies.mab.optimism` or, for example,
-`ezmab.policies.nonstationary.optimism`. The setting comes first, then the
-action rule. Shared statistical components avoid copying the library into each
-extension. See [architecture](docs/architecture.md), [policy catalog](docs/policies/README.md),
+Policy imports follow the setting and family, as in `ezmab.policies.mab.optimism`
+and `ezmab.policies.nonstationary.optimism`. Policy classes are also available
+directly from `ezmab`. Shared statistical components avoid copying the library
+into each extension. See [architecture](docs/architecture.md), [policy catalog](docs/policies/README.md),
 [stationary assumptions](docs/algorithms.md), and [distributions](docs/distributions.md).
 
 ## Experiments and validation

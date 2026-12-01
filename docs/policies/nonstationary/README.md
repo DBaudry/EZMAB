@@ -6,7 +6,7 @@
 
 Track changing arms through global windows, discounting, detection, restarts or subsampling. Dynamic pseudo-regret uses the best arm at each pull. Stationary memory-limited SDA is indexed under mab instead.
 
-Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Policy classes are also available directly from `ezmab`.
 
 | Policy | Family | Paper relationship |
 | --- | --- | --- |

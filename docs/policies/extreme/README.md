@@ -6,7 +6,7 @@
 
 Maximize the largest observed reward. Tail-model assumptions, quantiles of batch maxima and actual pull budgets are explicit. Mean regret is not the objective.
 
-Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Earlier family paths and top-level imports remain supported within the `ezmab` namespace.
+Every entry names its canonical import, paper relationship and model qualifications. A paper citation does not imply a guarantee for every parameter choice. Policy classes are also available directly from `ezmab`.
 
 | Policy | Family | Paper relationship |
 | --- | --- | --- |

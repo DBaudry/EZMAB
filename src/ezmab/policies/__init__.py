@@ -56,6 +56,7 @@ from ezmab.policies.mab.subsampling import (
     WRSDA,
     IBSDA,
     LDSSDA,
+    LimitedMemorySDA,
     sqrt_log_exploration,
 )
 
@@ -108,6 +109,7 @@ __all__ = [
     "WRSDA",
     "IBSDA",
     "LDSSDA",
+    "LimitedMemorySDA",
     "sqrt_log_exploration",
 ]
 

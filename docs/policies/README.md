@@ -36,6 +36,6 @@ from ezmab.policies.nonstationary.optimism import SlidingWindowUCB
 from ezmab.policies.risk.sampling import CVaRNPTS
 ```
 
-Top-level and previous family imports within `ezmab` resolve to the same class objects through compatibility reexports. New code should use the setting hierarchy. Limited-memory stationary SDA lives in `mab.subsampling`; sliding-window SDA lives in `nonstationary.subsampling`.
+Policy classes are also available directly from `ezmab`. Limited-memory stationary SDA lives in `mab.subsampling`; sliding-window SDA lives in `nonstationary.subsampling`.
 
-Edit `docs/policy_references.json` to add or correct an entry, then run `python tools/generate_policy_docs.py`. `python tools/generate_policy_docs.py --check` detects stale documentation. Tests require every public policy to have an entry and verify canonical and compatibility imports. Generation and validation use only files included in this repository.
+Edit `docs/policy_references.json` to add or correct an entry, then run `python tools/generate_policy_docs.py`. `python tools/generate_policy_docs.py --check` detects stale documentation. Tests require every public policy to have an entry and verify setting, family and top-level imports. Generation and validation use only files included in this repository.
