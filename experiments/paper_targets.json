@@ -3511,7 +3511,7 @@
       "policy": "U-UCB",
       "mean": 3128000,
       "std": 3000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Main Table 4, t/ha converted to kg/ha"
@@ -3522,7 +3522,7 @@
       "policy": "CVaR-UCB",
       "mean": 760000,
       "std": 14000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Main Table 4, t/ha converted to kg/ha"
@@ -3533,7 +3533,7 @@
       "policy": "B-CVTS",
       "mean": 192000,
       "std": 11000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Main Table 4, t/ha converted to kg/ha"
@@ -3544,7 +3544,7 @@
       "policy": "U-UCB",
       "mean": 4867000,
       "std": 11000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Main Table 4, t/ha converted to kg/ha"
@@ -3555,7 +3555,7 @@
       "policy": "CVaR-UCB",
       "mean": 1024000,
       "std": 17000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Main Table 4, t/ha converted to kg/ha"
@@ -3566,7 +3566,7 @@
       "policy": "B-CVTS",
       "mean": 202000,
       "std": 10000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Main Table 4, t/ha converted to kg/ha"
@@ -3577,7 +3577,7 @@
       "policy": "U-UCB",
       "mean": 1411000,
       "std": 13000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Main Table 4, t/ha converted to kg/ha"
@@ -3588,7 +3588,7 @@
       "policy": "CVaR-UCB",
       "mean": 888000,
       "std": 13000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Main Table 4, t/ha converted to kg/ha"
@@ -3599,7 +3599,7 @@
       "policy": "B-CVTS",
       "mean": 287000,
       "std": 12000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Main Table 4, t/ha converted to kg/ha"
@@ -3610,7 +3610,7 @@
       "policy": "U-UCB",
       "mean": 5687000,
       "std": 5000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 17, t/ha converted to kg/ha"
@@ -3621,7 +3621,7 @@
       "policy": "CVaR-UCB",
       "mean": 1891000,
       "std": 18000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 17, t/ha converted to kg/ha"
@@ -3632,7 +3632,7 @@
       "policy": "B-CVTS",
       "mean": 700000,
       "std": 22000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 17, t/ha converted to kg/ha"
@@ -3643,7 +3643,7 @@
       "policy": "U-UCB",
       "mean": 6445000,
       "std": 10000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 17, t/ha converted to kg/ha"
@@ -3654,7 +3654,7 @@
       "policy": "CVaR-UCB",
       "mean": 1795000,
       "std": 19000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 17, t/ha converted to kg/ha"
@@ -3665,7 +3665,7 @@
       "policy": "B-CVTS",
       "mean": 489000,
       "std": 17000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 17, t/ha converted to kg/ha"
@@ -3676,7 +3676,7 @@
       "policy": "U-UCB",
       "mean": 3367000,
       "std": 14000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 17, t/ha converted to kg/ha"
@@ -3687,7 +3687,7 @@
       "policy": "CVaR-UCB",
       "mean": 1580000,
       "std": 15000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 17, t/ha converted to kg/ha"
@@ -3698,7 +3698,7 @@
       "policy": "B-CVTS",
       "mean": 293000,
       "std": 8000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 17, t/ha converted to kg/ha"
@@ -3709,7 +3709,7 @@
       "policy": "U-UCB",
       "mean": 3179000,
       "std": 2000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 18, t/ha converted to kg/ha"
@@ -3720,7 +3720,7 @@
       "policy": "CVaR-UCB",
       "mean": 759000,
       "std": 14000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 18, t/ha converted to kg/ha"
@@ -3731,7 +3731,7 @@
       "policy": "B-CVTS",
       "mean": 195000,
       "std": 11000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 18, t/ha converted to kg/ha"
@@ -3742,7 +3742,7 @@
       "policy": "U-UCB",
       "mean": 5644000,
       "std": 6000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 18, t/ha converted to kg/ha"
@@ -3753,7 +3753,7 @@
       "policy": "CVaR-UCB",
       "mean": 1020000,
       "std": 17000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 18, t/ha converted to kg/ha"
@@ -3764,7 +3764,7 @@
       "policy": "B-CVTS",
       "mean": 202000,
       "std": 10000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 18, t/ha converted to kg/ha"
@@ -3775,7 +3775,7 @@
       "policy": "U-UCB",
       "mean": 2642000,
       "std": 10000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 18, t/ha converted to kg/ha"
@@ -3786,7 +3786,7 @@
       "policy": "CVaR-UCB",
       "mean": 888000,
       "std": 13000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 18, t/ha converted to kg/ha"
@@ -3797,7 +3797,7 @@
       "policy": "B-CVTS",
       "mean": 284000,
       "std": 12000,
-      "rounding": 500,
+      "rounding": 500.0,
       "horizon": 10000,
       "runs": 1040,
       "locator": "Appendix Table 18, t/ha converted to kg/ha"

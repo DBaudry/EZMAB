@@ -79,7 +79,7 @@ matched-horizon mean test here.
 
 ### SDA: one unresolved exponential TS entry
 
-At T=20,000, 31 of the 32 final table entries across the selected Bernoulli,
+At T=20,000, 32 of the 33 final table entries across the selected Bernoulli,
 Gaussian, clipped-Gaussian and exponential instances meet the descriptive tolerance.
 The exception is **exponential instance 1 / TS**: **34.805 ± 2.043 MC SE** versus
 **48.2** in the paper. Its sample SD is **20.43**, compared with the paper's **191.8**.
