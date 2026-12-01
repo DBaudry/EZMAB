@@ -10,7 +10,7 @@ python experiments/dirichlet_2021/run.py --paper-budget --runs 100 --jobs -1 --o
 python experiments/dirichlet_2021/run.py --list
 ```
 
-Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to reuse completed matching cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
+Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to recover matching completed policies and cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
 
 ## Experiment inventory
 

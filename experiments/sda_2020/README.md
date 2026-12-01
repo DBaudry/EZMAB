@@ -10,7 +10,7 @@ python experiments/sda_2020/run.py --paper-budget --runs 100 --jobs -1 --output 
 python experiments/sda_2020/run.py --list
 ```
 
-Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to reuse completed matching cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
+Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to recover matching completed policies and cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
 
 ## Experiment inventory
 
@@ -46,22 +46,8 @@ Every row identifies its source display. Distribution illustrations and theoreti
 
 ## Qualifications and discrepancies
 
-- `clipped-gaussian-1`: Paper calls these truncated Gaussians, but defines clipping; no rejection sampling.
-- `clipped-gaussian-2`: Paper calls these truncated Gaussians, but defines clipping; no rejection sampling.
-- `clipped-gaussian-3`: Paper calls these truncated Gaussians, but defines clipping; no rejection sampling.
-- `clipped-gaussian-4`: Paper calls these truncated Gaussians, but defines clipping; no rejection sampling.
-- `exponential-1`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-1-forced`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-2`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-2-forced`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-3`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-3-forced`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-4`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-4-forced`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-5`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-5-forced`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-6`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
-- `exponential-6-forced`: sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.
+- The paper calls the bounded Gaussian examples “truncated”, but defines clipping. The recipes use clipping, including the boundary atoms.
+- Exponential cases with forced exploration use `sqrt(log(1 + round))`; cases without forcing are separate comparisons.
 
 ## Saved results
 

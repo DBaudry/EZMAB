@@ -128,7 +128,7 @@ Sources:
 
 - [Tamkin et al. (2019)](../../references.md#tamkin2019) — origin; Algorithm 1: CVaR-UCB.
 
-**Variant `CVaR paper experiment index (clip_cdf=False)`** (Experimental convention): Uses the un-clipped lower confidence band in the original numerical experiment. Indices may exceed the reward upper support; the library default clips the CDF band. The horizon must match the confidence budget being reproduced. Sources: [Baudry et al. (2021)](../../references.md#cvar2021).
+**Variant `Unclipped companion-code index (clip_cdf=False)`** (Experimental convention): Uses the unclipped lower confidence band in the synthetic companion experiments. Indices may exceed the reward upper support; the primary algorithm and library default clip the CDF band. The crop suite compares both conventions explicitly. The horizon must match the confidence budget being reproduced. Sources: [Baudry et al. (2021)](../../references.md#cvar2021).
 
 ## CVaRRBSDA
 

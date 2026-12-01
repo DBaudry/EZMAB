@@ -182,7 +182,9 @@ def _jsonable(value):
 
 
 def write_json(path, value):
-    path.write_text(json.dumps(_jsonable(value), indent=2, allow_nan=False) + "\n")
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(_jsonable(value), indent=2, allow_nan=False) + "\n")
+    temporary.replace(path)
 
 
 def _reference_checks(case, label, statistics, steps):
@@ -199,7 +201,11 @@ def _reference_checks(case, label, statistics, steps):
             estimate = statistics[metric]["mean"][index]
             se = statistics[metric]["se"][index]
             check.update(estimate=float(estimate), monte_carlo_se=float(se))
-            if "std" in reference and len(steps):
+            if "std" in statistics[metric]:
+                check["run_std"] = float(statistics[metric]["std"][index])
+            if not np.isfinite(se):
+                check["status"] = "monte_carlo_uncertainty_unavailable"
+            elif "std" in reference and len(steps):
                 combined = np.sqrt(se**2 + reference["std"] ** 2 / reference["runs"])
                 discrepancy = abs(estimate - reference["mean"])
                 rounding = reference.get("rounding", 0.05)
@@ -222,25 +228,69 @@ def run_case(
     case, output, *, horizon, runs=100, n_jobs=-1, seed=42, resume=False, plots=True
 ):
     output = Path(output)
+    from .checkpoint import simulation_hash
+
+    source_case = case
+    if case["problem"].get("dataset") == "cvar-dssat":
+        from .crops import prepare_case
+
+        case = prepare_case(case)
+    if case["problem"].get("preparation") == "qomax-forced-100":
+        from .variants import prepare_forced_qomax
+
+        case = prepare_forced_qomax(case)
     specification = {
-        "case": case,
+        "case": source_case,
         "horizon": horizon,
         "runs": runs,
         "seed": seed,
         "runner_sha256": _implementation(),
         "software": _software_metadata(),
+        "simulation_sha256": simulation_hash(problem=source_case["problem"]),
     }
     fingerprint = _digest(specification)
     metadata_file = output / "metadata.json"
+    previous = None
     if output.exists():
         if resume and metadata_file.exists():
             previous = json.loads(metadata_file.read_text())
-            if previous.get("fingerprint") == fingerprint and previous.get("complete"):
+            compatible = all(
+                previous.get(key) == specification[key]
+                for key in (
+                    "case",
+                    "horizon",
+                    "runs",
+                    "seed",
+                    "software",
+                    "simulation_sha256",
+                )
+            )
+            keys = ("case", "horizon", "runs", "seed", "software", "runner_sha256")
+            if previous.get("fingerprint_schema", 1) >= 2:
+                keys += ("simulation_sha256",)
+            intact = previous.get("fingerprint") == _digest(
+                {key: previous[key] for key in keys}
+            )
+            if not compatible or not intact:
+                raise FileExistsError(
+                    f"{output}: checkpoint inputs or numerical code do not match"
+                )
+            data_file = output / "statistics.npz"
+            if previous["policies"] and not data_file.exists():
+                raise ValueError("Checkpoint is missing its statistics archive")
+            if (
+                previous.get("statistics_sha256")
+                and hashlib.sha256(data_file.read_bytes()).hexdigest()
+                != previous["statistics_sha256"]
+            ):
+                raise ValueError("Checkpoint statistics checksum does not match")
+            if previous.get("complete"):
                 return previous
-        raise FileExistsError(
-            f"{output}: existing results do not match a completed run; choose a fresh output directory"
-        )
-    output.mkdir(parents=True)
+        else:
+            raise FileExistsError(
+                f"{output}: use --resume for matching checkpoints or choose a fresh output directory"
+            )
+    output.mkdir(parents=True, exist_ok=True)
     steps = checkpoints(horizon, case.get("checkpoints", []))
     metadata = {
         **specification,
@@ -249,8 +299,21 @@ def run_case(
         "quantile_levels": QUANTILES,
         "policies": [],
         "complete": False,
+        "fingerprint_schema": 2,
     }
     arrays = {"steps": steps}
+    if previous is not None:
+        metadata = previous
+        data_file = output / "statistics.npz"
+        if metadata["policies"] and not data_file.exists():
+            raise ValueError("Checkpoint is missing its statistics archive")
+        if data_file.exists():
+            with np.load(data_file, allow_pickle=False) as data:
+                arrays = {key: data[key] for key in data.files}
+            if not np.array_equal(arrays["steps"], steps):
+                raise ValueError("Checkpoint steps do not match")
+        metadata.setdefault("resumed_with", []).append(specification["runner_sha256"])
+    rows = {row["index"]: row for row in metadata["policies"]}
     write_json(metadata_file, metadata)
     root_seed = int(
         np.random.SeedSequence(
@@ -258,9 +321,28 @@ def run_case(
         ).generate_state(1, dtype=np.uint64)[0]
     )
     for i, recipe in enumerate(case["policies"]):
+        declared_recipe = source_case["policies"][i]
         label = recipe.get("label", recipe["policy"])
+        if i in rows and rows[i]["status"] == "completed":
+            if (
+                rows[i]["recipe"] != declared_recipe
+                or len(arrays.get(f"p{i}::run_seeds", [])) != runs
+            ):
+                raise ValueError(
+                    "Completed checkpoint policy or run seeds do not match"
+                )
+            print(
+                f"{case['id']}/{label}: reusing {runs} completed trajectories",
+                flush=True,
+            )
+            continue
         print(f"{case['id']}/{label}: {runs} × {horizon}", flush=True)
-        row = {"label": label, "recipe": recipe, "index": i}
+        row = {
+            "label": label,
+            "recipe": declared_recipe,
+            "index": i,
+            "runner_sha256": specification["runner_sha256"],
+        }
         try:
             worker = partial(_trajectory, steps=steps)
             seeds, execution, stream = repetitions(
@@ -371,8 +453,15 @@ def run_case(
                 error=f"{type(exc).__name__}: {exc}",
                 traceback=traceback.format_exc(),
             )
-        metadata["policies"].append(row)
-        np.savez_compressed(output / "statistics.npz", **arrays)
+        rows[i] = row
+        metadata["policies"] = [rows[j] for j in sorted(rows)]
+        temporary = output / "statistics.npz.tmp"
+        with temporary.open("wb") as handle:
+            np.savez_compressed(handle, **arrays)
+        temporary.replace(output / "statistics.npz")
+        metadata["statistics_sha256"] = hashlib.sha256(
+            (output / "statistics.npz").read_bytes()
+        ).hexdigest()
         write_json(metadata_file, metadata)
     metadata["complete"] = all(p["status"] == "completed" for p in metadata["policies"])
     write_json(metadata_file, metadata)
@@ -459,8 +548,12 @@ def plot_case(directory):
                     else data["steps"]
                 )
                 (line,) = ax.plot(x, center, label=row["label"], linewidth=1.5)
+                line.set_color(plt.get_cmap("tab10")(row["index"] % 10))
+                line.set_linestyle(("-", "--", "-.", ":")[row["index"] % 4])
                 if prefix + "quantiles" in data:
-                    lower, upper = data[prefix + "quantiles"][[2, 6]]
+                    lower, upper = data[prefix + "quantiles"][
+                        [1, 7] if objective == "cvar" else [2, 6]
+                    ]
                     ax.fill_between(x, lower, upper, color=line.get_color(), alpha=0.1)
                 elif prefix + "bootstrap_95_interval" in data:
                     ax.fill_between(
@@ -479,6 +572,20 @@ def plot_case(directory):
                 ),
             )
             ax.grid(axis="y", alpha=0.2)
+            if objective == "cvar":
+                ax.set_title("Mean; 5–95% trajectory quantiles")
+            if metric == "pseudo_regret":
+                ax.set_ylabel(
+                    "CVaR pseudo-regret"
+                    if objective == "cvar"
+                    else (
+                        "Dynamic pseudo-regret"
+                        if kind == "piecewise"
+                        else "Pseudo-regret"
+                    )
+                )
+            elif metric == "elapsed_seconds":
+                ax.set_ylabel("Wall time per trajectory (seconds)")
             if kind == "quantile_condition":
                 ax.axhline(
                     data["p0::model_kinf::mean"][0],
@@ -487,10 +594,15 @@ def plot_case(directory):
                     label="Model K-inf",
                 )
                 ax.set_xlabel("rho" if metric.endswith("rho") else "alpha")
+                ax.set_title("Deterministic probability quadrature")
         np.atleast_1d(axes)[0].legend(fontsize=8)
         fig.suptitle(
             f"{meta['case']['id']} · {meta['runs']} repetitions · T={meta['horizon']:,}"
         )
+        if kind == "quantile_condition":
+            fig.suptitle(
+                f"{meta['case']['id']} · deterministic quadrature (512 probability nodes)"
+            )
         fig.savefig(directory / "curves.svg")
         plt.close(fig)
 

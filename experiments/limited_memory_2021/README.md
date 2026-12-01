@@ -10,7 +10,7 @@ python experiments/limited_memory_2021/run.py --paper-budget --runs 100 --jobs -
 python experiments/limited_memory_2021/run.py --list
 ```
 
-Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to reuse completed matching cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
+Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to recover matching completed policies and cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
 
 ## Experiment inventory
 
@@ -25,9 +25,8 @@ Every row identifies its source display. Distribution illustrations and theoreti
 
 ## Qualifications and discrepancies
 
-- `bernoulli-changes`: Change-point fractions rescale only in review mode. Paper text gives last sigma=.25; one notebook uses .5. This manifest follows the paper.
-- `gaussian-changing-means`: Change-point fractions rescale only in review mode. Paper text gives last sigma=.25; one notebook uses .5. This manifest follows the paper.
-- `gaussian-changing-variance`: Change-point fractions rescale only in review mode. Paper text gives last sigma=.25; one notebook uses .5. This manifest follows the paper.
+- Review runs rescale change-point fractions with the horizon; their environments therefore differ from the full-budget paper experiments.
+- In `gaussian-changing-variance`, the final standard deviation is .25 as specified in the paper. A companion notebook uses .5.
 
 ## Saved results
 

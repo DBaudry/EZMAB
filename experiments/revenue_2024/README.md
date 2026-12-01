@@ -10,7 +10,7 @@ python experiments/revenue_2024/run.py --paper-budget --runs 100 --jobs -1 --out
 python experiments/revenue_2024/run.py --list
 ```
 
-Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to reuse completed matching cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
+Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to recover matching completed policies and cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
 
 ## Experiment inventory
 
@@ -26,11 +26,8 @@ Every row identifies its source display. Distribution illustrations and theoreti
 
 ## Qualifications and discrepancies
 
-- `sinha-instance`: Non-anytime policies are rerun for every horizon. Corrected and published-experiment LagrangeBwK conventions are distinguished.
-- `feasibility-0`: Nonlinear long-term positive parts are taken AFTER averaging allocations across seeds; uncertainty uses a whole-trajectory bootstrap.
-- `feasibility-0.1`: Nonlinear long-term positive parts are taken AFTER averaging allocations across seeds; uncertainty uses a whole-trajectory bootstrap.
-- `feasibility-0.5`: Nonlinear long-term positive parts are taken AFTER averaging allocations across seeds; uncertainty uses a whole-trajectory bootstrap.
-- `feasibility-0.9`: Nonlinear long-term positive parts are taken AFTER averaging allocations across seeds; uncertainty uses a whole-trajectory bootstrap.
+- Non-anytime policies are rerun for every horizon. The main instance distinguishes corrected and published-experiment LagrangeBwK conventions.
+- Long-term positive parts are taken after averaging expected allocations across trajectories. Whole-trajectory bootstrap intervals describe uncertainty in these nonlinear summaries.
 
 ## Saved results
 

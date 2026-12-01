@@ -33,9 +33,14 @@
           "parameters": {}
         },
         {
-          "policy": "BinarizedIMED",
+          "policy": "IMED",
           "label": "IMED-kl",
-          "parameters": {}
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
         },
         {
           "policy": "OIMED",
@@ -197,14 +202,14 @@
           "parameters": {}
         },
         {
-          "policy": "EmpiricalIMED",
-          "label": "IMED",
-          "parameters": {}
-        },
-        {
-          "policy": "BinarizedIMED",
-          "label": "IMED-kl",
-          "parameters": {}
+          "policy": "IMED",
+          "label": "IMED / IMED-kl",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
         },
         {
           "policy": "OIMED",
@@ -220,7 +225,7 @@
         },
         {
           "policy": "KLUCB",
-          "label": "kl-UCB",
+          "label": "kl-UCB / KL-UCB",
           "parameters": {
             "divergence": {
               "component": "BernoulliKL",
@@ -233,21 +238,9 @@
               }
             }
           }
-        },
-        {
-          "policy": "EmpiricalKLUCB",
-          "label": "KL-UCB",
-          "parameters": {
-            "schedule": {
-              "component": "LogExploration",
-              "parameters": {
-                "loglog": 3
-              }
-            }
-          }
         }
       ],
-      "notes": "The numerical supplement is used for reference-mode online conventions. Leader ties follow the paper highest-mean rule; a helper in the old numerical code instead selects the smallest mean."
+      "notes": "The numerical supplement is used for reference-mode online conventions. Leader ties follow the paper highest-mean rule; a helper in the old numerical code instead selects the smallest mean. On binary observations empirical K-inf equals Bernoulli KL. Follow the paper’s combined baseline entries and companion code using the closed-form Bernoulli divergence; six distinct policies are compared. Floating-point tie breaking need not match a redundant numerical empirical solve."
     },
     {
       "id": "bernoulli-high",
@@ -308,14 +301,14 @@
           "parameters": {}
         },
         {
-          "policy": "EmpiricalIMED",
-          "label": "IMED",
-          "parameters": {}
-        },
-        {
-          "policy": "BinarizedIMED",
-          "label": "IMED-kl",
-          "parameters": {}
+          "policy": "IMED",
+          "label": "IMED / IMED-kl",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
         },
         {
           "policy": "OIMED",
@@ -331,7 +324,7 @@
         },
         {
           "policy": "KLUCB",
-          "label": "kl-UCB",
+          "label": "kl-UCB / KL-UCB",
           "parameters": {
             "divergence": {
               "component": "BernoulliKL",
@@ -344,21 +337,9 @@
               }
             }
           }
-        },
-        {
-          "policy": "EmpiricalKLUCB",
-          "label": "KL-UCB",
-          "parameters": {
-            "schedule": {
-              "component": "LogExploration",
-              "parameters": {
-                "loglog": 3
-              }
-            }
-          }
         }
       ],
-      "notes": "The numerical supplement is used for reference-mode online conventions. Leader ties follow the paper highest-mean rule; a helper in the old numerical code instead selects the smallest mean."
+      "notes": "The numerical supplement is used for reference-mode online conventions. Leader ties follow the paper highest-mean rule; a helper in the old numerical code instead selects the smallest mean. On binary observations empirical K-inf equals Bernoulli KL. Follow the paper’s combined baseline entries and companion code using the closed-form Bernoulli divergence; six distinct policies are compared. Floating-point tie breaking need not match a redundant numerical empirical solve."
     },
     {
       "id": "bernoulli-low",
@@ -419,14 +400,14 @@
           "parameters": {}
         },
         {
-          "policy": "EmpiricalIMED",
-          "label": "IMED",
-          "parameters": {}
-        },
-        {
-          "policy": "BinarizedIMED",
-          "label": "IMED-kl",
-          "parameters": {}
+          "policy": "IMED",
+          "label": "IMED / IMED-kl",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
         },
         {
           "policy": "OIMED",
@@ -442,7 +423,7 @@
         },
         {
           "policy": "KLUCB",
-          "label": "kl-UCB",
+          "label": "kl-UCB / KL-UCB",
           "parameters": {
             "divergence": {
               "component": "BernoulliKL",
@@ -455,21 +436,9 @@
               }
             }
           }
-        },
-        {
-          "policy": "EmpiricalKLUCB",
-          "label": "KL-UCB",
-          "parameters": {
-            "schedule": {
-              "component": "LogExploration",
-              "parameters": {
-                "loglog": 3
-              }
-            }
-          }
         }
       ],
-      "notes": "The numerical supplement is used for reference-mode online conventions. Leader ties follow the paper highest-mean rule; a helper in the old numerical code instead selects the smallest mean."
+      "notes": "The numerical supplement is used for reference-mode online conventions. Leader ties follow the paper highest-mean rule; a helper in the old numerical code instead selects the smallest mean. On binary observations empirical K-inf equals Bernoulli KL. Follow the paper’s combined baseline entries and companion code using the closed-form Bernoulli divergence; six distinct policies are compared. Floating-point tie breaking need not match a redundant numerical empirical solve."
     },
     {
       "id": "beta-5",
@@ -541,9 +510,14 @@
           "parameters": {}
         },
         {
-          "policy": "BinarizedIMED",
+          "policy": "IMED",
           "label": "IMED-kl",
-          "parameters": {}
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
         },
         {
           "policy": "OIMED",
@@ -658,9 +632,14 @@
           "parameters": {}
         },
         {
-          "policy": "BinarizedIMED",
+          "policy": "IMED",
           "label": "IMED-kl",
-          "parameters": {}
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
         },
         {
           "policy": "OIMED",
@@ -709,7 +688,7 @@
       "id": "dssat-no-duels",
       "locator": "Section 4 Figure 4",
       "paper_horizon": 10000,
-      "paper_runs": 50,
+      "paper_runs": 500,
       "problem": {
         "dataset": "dssat",
         "normalize": true
@@ -730,7 +709,8 @@
             "duels": false
           }
         }
-      ]
+      ],
+      "notes": "The companion DSSAT no-duels script uses 500 repetitions; the review uses 100. Queue order and random streams differ from the legacy script."
     },
     {
       "id": "bernoulli-center-no-duels",
@@ -793,7 +773,8 @@
             "duels": false
           }
         }
-      ]
+      ],
+      "notes": " The original repetition count is not explicit for this panel; 50 is a nominal reference default, not a reported paper count."
     },
     {
       "id": "dssat-med-comparison",
@@ -1592,7 +1573,8 @@
             }
           }
         }
-      ]
+      ],
+      "notes": " The original repetition count is not explicit for this panel; 50 is a nominal reference default, not a reported paper count."
     },
     {
       "id": "truncated-gaussian-bounded",
@@ -1690,7 +1672,8 @@
             }
           }
         }
-      ]
+      ],
+      "notes": " The original repetition count is not explicit for this panel; 50 is a nominal reference default, not a reported paper count."
     },
     {
       "id": "truncated-gaussian-semi",
@@ -1788,7 +1771,8 @@
             }
           }
         }
-      ]
+      ],
+      "notes": " The original repetition count is not explicit for this panel; 50 is a nominal reference default, not a reported paper count."
     },
     {
       "id": "bernoulli-small-means",
@@ -1873,14 +1857,14 @@
           "parameters": {}
         },
         {
-          "policy": "EmpiricalIMED",
-          "label": "IMED",
-          "parameters": {}
-        },
-        {
-          "policy": "BinarizedIMED",
-          "label": "IMED-kl",
-          "parameters": {}
+          "policy": "IMED",
+          "label": "IMED / IMED-kl",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
         },
         {
           "policy": "OIMED",
@@ -1896,7 +1880,7 @@
         },
         {
           "policy": "KLUCB",
-          "label": "kl-UCB",
+          "label": "kl-UCB / KL-UCB",
           "parameters": {
             "divergence": {
               "component": "BernoulliKL",
@@ -1909,20 +1893,9 @@
               }
             }
           }
-        },
-        {
-          "policy": "EmpiricalKLUCB",
-          "label": "KL-UCB",
-          "parameters": {
-            "schedule": {
-              "component": "LogExploration",
-              "parameters": {
-                "loglog": 3
-              }
-            }
-          }
         }
-      ]
+      ],
+      "notes": " On binary observations empirical K-inf equals Bernoulli KL. Follow the paper’s combined baseline entries and companion code using the closed-form Bernoulli divergence; six distinct policies are compared. Floating-point tie breaking need not match a redundant numerical empirical solve."
     },
     {
       "id": "dssat-discretization",
@@ -2372,5 +2345,6 @@
       "notes": "Follow the figure labels r=.01,.05 rather than two accidentally copied r=.1 lambdas in the supplied scripts."
     }
   ],
-  "illustrations": []
+  "illustrations": [],
+  "budget_provenance": "The paper omits repetition counts for some panels. paper_runs records the companion-script count (or a nominal 50-run reference default where no script count is available), not a newly inferred sample size. Every review run uses 100."
 }

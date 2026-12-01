@@ -1970,9 +1970,9 @@
       ],
       "variants": [
         {
-          "name": "CVaR paper experiment index (clip_cdf=False)",
+          "name": "Unclipped companion-code index (clip_cdf=False)",
           "relationship": "Experimental convention",
-          "notes": "Uses the un-clipped lower confidence band in the original numerical experiment. Indices may exceed the reward upper support; the library default clips the CDF band. The horizon must match the confidence budget being reproduced.",
+          "notes": "Uses the unclipped lower confidence band in the synthetic companion experiments. Indices may exceed the reward upper support; the primary algorithm and library default clip the CDF band. The crop suite compares both conventions explicitly. The horizon must match the confidence budget being reproduced.",
           "references": [
             "cvar2021"
           ]

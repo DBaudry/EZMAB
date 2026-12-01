@@ -10,7 +10,7 @@ python experiments/extreme_2022/run.py --paper-budget --runs 100 --jobs -1 --out
 python experiments/extreme_2022/run.py --list
 ```
 
-Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to reuse completed matching cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
+Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to recover matching completed policies and cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
 
 ## Experiment inventory
 
@@ -30,17 +30,13 @@ Every row identifies its source display. Distribution illustrations and theoreti
 | `suffix-storage-pareto3` | Appendix D.1 Figure 4 | 100,000 | Suffix maxima |
 | `suffix-storage-exponential` | Appendix D.1 Figure 4 | 100,000 | Suffix maxima |
 | `suffix-storage-gaussian` | Appendix D.1 Figure 4 | 100,000 | Suffix maxima |
+| `extreme-6-forced-batches` | Appendix D.3.1 additional forced-exploration comparison | 50,000 | QoMax-SDA q=.5/.9, minimum 100 samples per batch |
 
 ## Qualifications and discrepancies
 
-- `extreme-1`: Every ETC horizon is a fresh simulation, never a prefix of a differently tuned ETC run. Proxy extreme regret must be computed from an across-trajectory quantile, not a mean maximum.
-- `extreme-2`: Every ETC horizon is a fresh simulation, never a prefix of a differently tuned ETC run. Proxy extreme regret must be computed from an across-trajectory quantile, not a mean maximum.
-- `extreme-3`: Every ETC horizon is a fresh simulation, never a prefix of a differently tuned ETC run. Proxy extreme regret must be computed from an across-trajectory quantile, not a mean maximum.
-- `extreme-4`: Every ETC horizon is a fresh simulation, never a prefix of a differently tuned ETC run. Proxy extreme regret must be computed from an across-trajectory quantile, not a mean maximum.
-- `extreme-5`: Every ETC horizon is a fresh simulation, never a prefix of a differently tuned ETC run. Proxy extreme regret must be computed from an across-trajectory quantile, not a mean maximum.
-- `extreme-6`: Every ETC horizon is a fresh simulation, never a prefix of a differently tuned ETC run. Proxy extreme regret must be computed from an across-trajectory quantile, not a mean maximum.
-- `extreme-7`: Every ETC horizon is a fresh simulation, never a prefix of a differently tuned ETC run. Proxy extreme regret must be computed from an across-trajectory quantile, not a mean maximum.
-- `extreme-8`: Every ETC horizon is a fresh simulation, never a prefix of a differently tuned ETC run. Proxy extreme regret must be computed from an across-trajectory quantile, not a mean maximum.
+- Every ETC horizon is a fresh simulation with its own horizon-dependent tuning.
+- Proxy extreme regret uses an across-trajectory quantile calibrated to the dominant arm's expected maximum. Average maximum reward is retained as a separate metric.
+- `extreme-6-forced-batches` implements the additional forcing experiment: `max(100, log(round)**1.5)` is 100 throughout the published horizon range. At 2,000 pulls the policy is still in its forced exploration phase; this short run cannot establish the paper's eventual improvement.
 
 ## Saved results
 

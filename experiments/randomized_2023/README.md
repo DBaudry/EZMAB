@@ -10,7 +10,7 @@ python experiments/randomized_2023/run.py --paper-budget --runs 100 --jobs -1 --
 python experiments/randomized_2023/run.py --list
 ```
 
-Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to reuse completed matching cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
+Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to recover matching completed policies and cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
 
 ## Experiment inventory
 
@@ -43,15 +43,9 @@ Every row identifies its source display. Distribution illustrations and theoreti
 
 ## Qualifications and discrepancies
 
-- `beta-1-runtime`: Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds.
-- `beta-2-runtime`: Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds.
-- `beta-3-runtime`: Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds.
-- `beta-4-runtime`: Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds.
-- `h-npts-exponential-moment`: Additional notebook diagnostic h(x)=exp(x²/8); not a separately numbered paper figure.
-- `h-npts-mixture-1`: GM3 uses component order (-3,0,3), as in the supplied notebook. The prose orders these modes differently without reordering weights.
-- `h-npts-mixture-2`: GM3 uses component order (-3,0,3), as in the supplied notebook. The prose orders these modes differently without reordering weights.
-- `h-npts-mixture-3`: GM3 uses component order (-3,0,3), as in the supplied notebook. The prose orders these modes differently without reordering weights.
-- `h-npts-mixture-4`: GM3 uses component order (-3,0,3), as in the supplied notebook. The prose orders these modes differently without reordering weights.
+- Runtime cases retain instrumented per-trajectory times under concurrent execution. Hardware and instrumentation prevent direct comparison with published milliseconds.
+- `h-npts-exponential-moment` adds the notebook diagnostic `h(x)=exp(x²/8)`; it is not a separately numbered paper figure.
+- The Gaussian-mixture cases use GM3 component order `(-3,0,3)`, matching the companion notebook. The paper's prose lists modes in another order without reordering weights.
 
 ## Saved results
 

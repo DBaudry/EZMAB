@@ -10,7 +10,7 @@ python experiments/cvar_2021/run.py --paper-budget --runs 100 --jobs -1 --output
 python experiments/cvar_2021/run.py --list
 ```
 
-Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to reuse completed matching cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
+Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to recover matching completed policies and cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
 
 ## Experiment inventory
 
@@ -47,55 +47,29 @@ Every row identifies its source display. Distribution illustrations and theoreti
 | `clipped-mixture-4-alpha-0.9` | Appendix G.1.2; Table 12; Figure 9 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
 | `small-alpha-mixture` | Appendix G.1.2; Table 13 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
 | `random-ten-mode-mixtures` | Section 4 Table 2; Appendix G.1.2 Table 14 | 40,000 | U-UCB, CVaR-UCB, B-CVTS |
-| `dssat-main-four-alpha-0.05` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
-| `dssat-main-four-alpha-0.2` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
-| `dssat-main-four-alpha-0.8` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
-| `dssat-appendix-seven-alpha-0.05` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
-| `dssat-appendix-seven-alpha-0.2` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
-| `dssat-appendix-seven-alpha-0.8` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
-| `dssat-conservative-four-alpha-0.05` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
-| `dssat-conservative-four-alpha-0.2` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
-| `dssat-conservative-four-alpha-0.8` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS |
+| `dssat-main-four-alpha-0.05` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS, unclipped CVaR-UCB diagnostic |
+| `dssat-main-four-alpha-0.2` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS, unclipped CVaR-UCB diagnostic |
+| `dssat-main-four-alpha-0.8` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS, unclipped CVaR-UCB diagnostic |
+| `dssat-appendix-seven-alpha-0.05` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS, unclipped CVaR-UCB diagnostic |
+| `dssat-appendix-seven-alpha-0.2` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS, unclipped CVaR-UCB diagnostic |
+| `dssat-appendix-seven-alpha-0.8` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS, unclipped CVaR-UCB diagnostic |
+| `dssat-conservative-four-alpha-0.05` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS, unclipped CVaR-UCB diagnostic |
+| `dssat-conservative-four-alpha-0.2` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS, unclipped CVaR-UCB diagnostic |
+| `dssat-conservative-four-alpha-0.8` | Section 4.2 Tables 3–4 / Figures 1–2; Appendix G.2 Tables 15–18 / Figures 10–17 | 10,000 | U-UCB, CVaR-UCB, B-CVTS, unclipped CVaR-UCB diagnostic |
 
 ## Qualifications and discrepancies
 
-- CVaR-UCB uses clip_cdf=False and the original paper horizon in its confidence index, including during shortened trajectories. The library default clips the CDF band; the paper code does not.
-- `multinomial-1-alpha-0.1`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-1-alpha-0.5`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-1-alpha-0.9`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-2-alpha-0.1`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-2-alpha-0.5`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-2-alpha-0.9`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-3-alpha-0.1`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-3-alpha-0.5`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-3-alpha-0.9`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-4-alpha-0.1`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-4-alpha-0.5`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `multinomial-4-alpha-0.9`: q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order.
-- `random-multinomial-alpha-0.1`: Use [0,.1,...,1] per experimental prose; the Table 1 caption omits zero.
-- `random-multinomial-alpha-0.5`: Use [0,.1,...,1] per experimental prose; the Table 1 caption omits zero.
-- `random-multinomial-alpha-0.9`: Use [0,.1,...,1] per experimental prose; the Table 1 caption omits zero.
-- `clipped-mixture-1-alpha-0.1`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-1-alpha-0.5`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-1-alpha-0.9`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-2-alpha-0.1`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-2-alpha-0.5`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-2-alpha-0.9`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-3-alpha-0.1`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-3-alpha-0.5`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-3-alpha-0.9`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-4-alpha-0.1`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-4-alpha-0.5`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- `clipped-mixture-4-alpha-0.9`: Experiment 4 follows the paper modes; an early script instead includes (.4,.45).
-- **Blocked: `dssat-main-four-alpha-0.05`**: The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments.
-- **Blocked: `dssat-main-four-alpha-0.2`**: The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments.
-- **Blocked: `dssat-main-four-alpha-0.8`**: The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments.
-- **Blocked: `dssat-appendix-seven-alpha-0.05`**: The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments.
-- **Blocked: `dssat-appendix-seven-alpha-0.2`**: The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments.
-- **Blocked: `dssat-appendix-seven-alpha-0.8`**: The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments.
-- **Blocked: `dssat-conservative-four-alpha-0.05`**: The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments.
-- **Blocked: `dssat-conservative-four-alpha-0.2`**: The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments.
-- **Blocked: `dssat-conservative-four-alpha-0.8`**: The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments.
+- Synthetic cases use `clip_cdf=False` from the available companion code. Crop cases compare this convention with `clip_cdf=True`, as required by the primary CVaR-UCB Algorithm 1. The published crop values are compared to the clipped algorithm. Both retain the original paper horizon in the confidence index during shortened trajectories. The library default clips the CDF band.
+- Multinomial experiment 4 follows the paper's q2/q4 ordering; an accompanying script reverses them.
+- Random multinomials use support `[0,.1,...,1]` as in the experimental prose. The Table 1 caption omits zero.
+- Clipped-mixture experiment 4 follows the paper's modes; an early script instead includes `(.4,.45)`.
+
+All nine crop cases use the bundled untransformed empirical sample. Its seven means and CVaRs at 5%, 20% and 80% match the paper’s printed values after rounding. The main four arms are days 57, 72, 87 and 102; the appendix adds days 117, 132 and 147. Known bounds are 10,000 kg/ha and 30,000 kg/ha for the conservative-bound case. Saved regrets are in kg/ha; divide by 1,000 for the paper’s t/ha tables.
+
+The crop prose mentions 64 trajectories, whereas the table captions and saved
+figure labels specify 1,040. Numerical target records retain the table-caption
+count and its stated standard deviations; this publication inconsistency remains
+explicit. The review uses exactly 100 independent trajectories per policy.
 
 ## Saved results
 

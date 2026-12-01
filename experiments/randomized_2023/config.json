@@ -1016,9 +1016,10 @@
         500,
         1000,
         2000,
-        5000
+        5000,
+        50000
       ],
-      "notes": "Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds."
+      "notes": "Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds. The paragraph following Table 1 also reports T=50,000 for Beta 3; that horizon is included in paper-budget mode."
     },
     {
       "id": "beta-4",

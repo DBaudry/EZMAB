@@ -35,8 +35,12 @@ horizons. A horizon grid launches fresh experiments at every horizon, including
 fresh tuning for ETC and other horizon-dependent methods. Nonstationary change
 points rescale with the cap, so those reduced environments differ from the paper.
 `--case` can be repeated in a paper runner; `--paper` can be repeated in `run_all.py`.
-`--resume` reuses only completed cases with identical recipes, budgets, seeds,
-library/runner hashes and software versions. Use a new output directory after a change.
+`--resume` reuses completed policies, including those in an interrupted case,
+when recipes, budgets, seeds, numerical computation, input data and software match.
+An unfinished policy restarts its trajectory batch. Numeric archives and metadata
+are replaced atomically, and archive checksums detect damaged checkpoints.
+Reporting-only changes can reuse matching numerical computations. Use a new output
+directory when numerical code or inputs change.
 
 Trajectories run in separate joblib processes. Suites and policies are scheduled
 sequentially to avoid nested process pools. `--jobs 1` is serial; `--jobs -1` uses
@@ -69,7 +73,7 @@ is not retained; simultaneous confidence bands require rerunning with additional
 trajectory storage. Undefined or infinite estimates remain in NPZ; their JSON
 summaries use `null`.
 
-Curves show mean and 10–90% trajectory quantiles, which describe path variability
+CVaR curves show mean and 5–95% trajectory quantiles; other review curves use 10–90%. These bands describe path variability
 and are **not confidence intervals for the mean**. Numerical targets transcribed
 from tables are checked only at matched horizons. When published standard
 deviations and repetition counts are available, reports give a descriptive
@@ -103,14 +107,12 @@ python experiments/illustrate.py experiments/results
 The [table target index](paper_targets.json) records transcribed published means,
 standard deviations where supplied, repetition counts and units. The assessment
 exports every target's comparison status and paired review-budget regret
-differences. Endpoint histograms use saved final per-run regrets; the SGB slope
+differences. It also writes `final_statistics.csv`, including vector coordinates,
+trajectory quantiles and available bootstrap intervals, and rebuilds per-paper
+indexes across selectively launched runs. Endpoint histograms use saved final per-run regrets; the SGB slope
 overlays use the conjectured logarithmic slope with a fitted vertical offset and
 are visual comparisons, not fitted exponent estimates.
 
 ## Data
 
-The lossless numeric [DSSAT empirical laws](data/README.md) are bundled. The exact
-CVaR-paper crop sample is unavailable: its reported day-102 mean differs from the
-available dataset. Its nine experiment configurations are explicitly blocked rather
-than run on a substituted environment. No suite imports another repository or
-downloads files at runtime.
+Two distinct lossless numeric [DSSAT empirical datasets](data/README.md) are bundled: the original CVaR sample and the transformed sample used by the Dirichlet / Fast suites. Their means and tail statistics differ, so each suite selects its own dataset. No suite imports another repository or downloads files at runtime.

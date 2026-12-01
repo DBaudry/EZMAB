@@ -3972,10 +3972,17 @@
       "paper_horizon": 10000,
       "paper_runs": 1040,
       "problem": {
-        "dataset": "cvar-main-four",
+        "dataset": "cvar-dssat",
         "objective": "cvar",
         "alpha": 0.05,
-        "n_arms": 4
+        "n_arms": 4,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "upper_bound": 10000
       },
       "policies": [
         {
@@ -3987,7 +3994,38 @@
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "label": "CVaR-UCB unclipped",
+          "parameters": {
+            "alpha": 0.05,
+            "horizon": 10000,
+            "clip_cdf": false,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.05,
+            "anchor": 10000,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
               }
             }
           }
@@ -3998,33 +4036,18 @@
           "parameters": {
             "alpha": 0.05,
             "horizon": 10000,
-            "clip_cdf": false,
+            "clip_cdf": true,
             "support": {
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
-              }
-            }
-          }
-        },
-        {
-          "policy": "CVaRNPTS",
-          "label": "B-CVTS",
-          "parameters": {
-            "alpha": 0.05,
-            "anchor": 1,
-            "support": {
-              "component": "BoundedSupport",
-              "parameters": {
-                "lower": 0,
-                "upper": 1
+                "upper": 10000
               }
             }
           }
         }
       ],
-      "blocked": "The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments."
+      "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 10000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
     },
     {
       "id": "dssat-main-four-alpha-0.2",
@@ -4032,10 +4055,17 @@
       "paper_horizon": 10000,
       "paper_runs": 1040,
       "problem": {
-        "dataset": "cvar-main-four",
+        "dataset": "cvar-dssat",
         "objective": "cvar",
         "alpha": 0.2,
-        "n_arms": 4
+        "n_arms": 4,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "upper_bound": 10000
       },
       "policies": [
         {
@@ -4047,7 +4077,38 @@
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "label": "CVaR-UCB unclipped",
+          "parameters": {
+            "alpha": 0.2,
+            "horizon": 10000,
+            "clip_cdf": false,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.2,
+            "anchor": 10000,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
               }
             }
           }
@@ -4058,33 +4119,18 @@
           "parameters": {
             "alpha": 0.2,
             "horizon": 10000,
-            "clip_cdf": false,
+            "clip_cdf": true,
             "support": {
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
-              }
-            }
-          }
-        },
-        {
-          "policy": "CVaRNPTS",
-          "label": "B-CVTS",
-          "parameters": {
-            "alpha": 0.2,
-            "anchor": 1,
-            "support": {
-              "component": "BoundedSupport",
-              "parameters": {
-                "lower": 0,
-                "upper": 1
+                "upper": 10000
               }
             }
           }
         }
       ],
-      "blocked": "The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments."
+      "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 10000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
     },
     {
       "id": "dssat-main-four-alpha-0.8",
@@ -4092,10 +4138,17 @@
       "paper_horizon": 10000,
       "paper_runs": 1040,
       "problem": {
-        "dataset": "cvar-main-four",
+        "dataset": "cvar-dssat",
         "objective": "cvar",
         "alpha": 0.8,
-        "n_arms": 4
+        "n_arms": 4,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "upper_bound": 10000
       },
       "policies": [
         {
@@ -4107,7 +4160,38 @@
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "label": "CVaR-UCB unclipped",
+          "parameters": {
+            "alpha": 0.8,
+            "horizon": 10000,
+            "clip_cdf": false,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.8,
+            "anchor": 10000,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
               }
             }
           }
@@ -4118,33 +4202,18 @@
           "parameters": {
             "alpha": 0.8,
             "horizon": 10000,
-            "clip_cdf": false,
+            "clip_cdf": true,
             "support": {
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
-              }
-            }
-          }
-        },
-        {
-          "policy": "CVaRNPTS",
-          "label": "B-CVTS",
-          "parameters": {
-            "alpha": 0.8,
-            "anchor": 1,
-            "support": {
-              "component": "BoundedSupport",
-              "parameters": {
-                "lower": 0,
-                "upper": 1
+                "upper": 10000
               }
             }
           }
         }
       ],
-      "blocked": "The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments."
+      "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 10000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
     },
     {
       "id": "dssat-appendix-seven-alpha-0.05",
@@ -4152,10 +4221,20 @@
       "paper_horizon": 10000,
       "paper_runs": 1040,
       "problem": {
-        "dataset": "cvar-appendix-seven",
+        "dataset": "cvar-dssat",
         "objective": "cvar",
         "alpha": 0.05,
-        "n_arms": 7
+        "n_arms": 7,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "upper_bound": 10000
       },
       "policies": [
         {
@@ -4167,7 +4246,38 @@
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "label": "CVaR-UCB unclipped",
+          "parameters": {
+            "alpha": 0.05,
+            "horizon": 10000,
+            "clip_cdf": false,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.05,
+            "anchor": 10000,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
               }
             }
           }
@@ -4178,33 +4288,18 @@
           "parameters": {
             "alpha": 0.05,
             "horizon": 10000,
-            "clip_cdf": false,
+            "clip_cdf": true,
             "support": {
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
-              }
-            }
-          }
-        },
-        {
-          "policy": "CVaRNPTS",
-          "label": "B-CVTS",
-          "parameters": {
-            "alpha": 0.05,
-            "anchor": 1,
-            "support": {
-              "component": "BoundedSupport",
-              "parameters": {
-                "lower": 0,
-                "upper": 1
+                "upper": 10000
               }
             }
           }
         }
       ],
-      "blocked": "The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments."
+      "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 10000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
     },
     {
       "id": "dssat-appendix-seven-alpha-0.2",
@@ -4212,10 +4307,20 @@
       "paper_horizon": 10000,
       "paper_runs": 1040,
       "problem": {
-        "dataset": "cvar-appendix-seven",
+        "dataset": "cvar-dssat",
         "objective": "cvar",
         "alpha": 0.2,
-        "n_arms": 7
+        "n_arms": 7,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "upper_bound": 10000
       },
       "policies": [
         {
@@ -4227,7 +4332,38 @@
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "label": "CVaR-UCB unclipped",
+          "parameters": {
+            "alpha": 0.2,
+            "horizon": 10000,
+            "clip_cdf": false,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.2,
+            "anchor": 10000,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
               }
             }
           }
@@ -4238,33 +4374,18 @@
           "parameters": {
             "alpha": 0.2,
             "horizon": 10000,
-            "clip_cdf": false,
+            "clip_cdf": true,
             "support": {
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
-              }
-            }
-          }
-        },
-        {
-          "policy": "CVaRNPTS",
-          "label": "B-CVTS",
-          "parameters": {
-            "alpha": 0.2,
-            "anchor": 1,
-            "support": {
-              "component": "BoundedSupport",
-              "parameters": {
-                "lower": 0,
-                "upper": 1
+                "upper": 10000
               }
             }
           }
         }
       ],
-      "blocked": "The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments."
+      "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 10000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
     },
     {
       "id": "dssat-appendix-seven-alpha-0.8",
@@ -4272,10 +4393,20 @@
       "paper_horizon": 10000,
       "paper_runs": 1040,
       "problem": {
-        "dataset": "cvar-appendix-seven",
+        "dataset": "cvar-dssat",
         "objective": "cvar",
         "alpha": 0.8,
-        "n_arms": 7
+        "n_arms": 7,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "upper_bound": 10000
       },
       "policies": [
         {
@@ -4287,7 +4418,38 @@
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "label": "CVaR-UCB unclipped",
+          "parameters": {
+            "alpha": 0.8,
+            "horizon": 10000,
+            "clip_cdf": false,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.8,
+            "anchor": 10000,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 10000
               }
             }
           }
@@ -4298,33 +4460,18 @@
           "parameters": {
             "alpha": 0.8,
             "horizon": 10000,
-            "clip_cdf": false,
+            "clip_cdf": true,
             "support": {
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
-              }
-            }
-          }
-        },
-        {
-          "policy": "CVaRNPTS",
-          "label": "B-CVTS",
-          "parameters": {
-            "alpha": 0.8,
-            "anchor": 1,
-            "support": {
-              "component": "BoundedSupport",
-              "parameters": {
-                "lower": 0,
-                "upper": 1
+                "upper": 10000
               }
             }
           }
         }
       ],
-      "blocked": "The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments."
+      "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 10000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
     },
     {
       "id": "dssat-conservative-four-alpha-0.05",
@@ -4332,10 +4479,17 @@
       "paper_horizon": 10000,
       "paper_runs": 1040,
       "problem": {
-        "dataset": "cvar-conservative-four",
+        "dataset": "cvar-dssat",
         "objective": "cvar",
         "alpha": 0.05,
-        "n_arms": 4
+        "n_arms": 4,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "upper_bound": 30000
       },
       "policies": [
         {
@@ -4347,7 +4501,38 @@
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
+                "upper": 30000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "label": "CVaR-UCB unclipped",
+          "parameters": {
+            "alpha": 0.05,
+            "horizon": 10000,
+            "clip_cdf": false,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 30000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.05,
+            "anchor": 30000,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 30000
               }
             }
           }
@@ -4358,33 +4543,18 @@
           "parameters": {
             "alpha": 0.05,
             "horizon": 10000,
-            "clip_cdf": false,
+            "clip_cdf": true,
             "support": {
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
-              }
-            }
-          }
-        },
-        {
-          "policy": "CVaRNPTS",
-          "label": "B-CVTS",
-          "parameters": {
-            "alpha": 0.05,
-            "anchor": 1,
-            "support": {
-              "component": "BoundedSupport",
-              "parameters": {
-                "lower": 0,
-                "upper": 1
+                "upper": 30000
               }
             }
           }
         }
       ],
-      "blocked": "The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments."
+      "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 30000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
     },
     {
       "id": "dssat-conservative-four-alpha-0.2",
@@ -4392,10 +4562,17 @@
       "paper_horizon": 10000,
       "paper_runs": 1040,
       "problem": {
-        "dataset": "cvar-conservative-four",
+        "dataset": "cvar-dssat",
         "objective": "cvar",
         "alpha": 0.2,
-        "n_arms": 4
+        "n_arms": 4,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "upper_bound": 30000
       },
       "policies": [
         {
@@ -4407,7 +4584,38 @@
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
+                "upper": 30000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "label": "CVaR-UCB unclipped",
+          "parameters": {
+            "alpha": 0.2,
+            "horizon": 10000,
+            "clip_cdf": false,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 30000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.2,
+            "anchor": 30000,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 30000
               }
             }
           }
@@ -4418,33 +4626,18 @@
           "parameters": {
             "alpha": 0.2,
             "horizon": 10000,
-            "clip_cdf": false,
+            "clip_cdf": true,
             "support": {
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
-              }
-            }
-          }
-        },
-        {
-          "policy": "CVaRNPTS",
-          "label": "B-CVTS",
-          "parameters": {
-            "alpha": 0.2,
-            "anchor": 1,
-            "support": {
-              "component": "BoundedSupport",
-              "parameters": {
-                "lower": 0,
-                "upper": 1
+                "upper": 30000
               }
             }
           }
         }
       ],
-      "blocked": "The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments."
+      "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 30000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
     },
     {
       "id": "dssat-conservative-four-alpha-0.8",
@@ -4452,10 +4645,17 @@
       "paper_horizon": 10000,
       "paper_runs": 1040,
       "problem": {
-        "dataset": "cvar-conservative-four",
+        "dataset": "cvar-dssat",
         "objective": "cvar",
         "alpha": 0.8,
-        "n_arms": 4
+        "n_arms": 4,
+        "arm_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "upper_bound": 30000
       },
       "policies": [
         {
@@ -4467,7 +4667,38 @@
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
+                "upper": 30000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRUCB",
+          "label": "CVaR-UCB unclipped",
+          "parameters": {
+            "alpha": 0.8,
+            "horizon": 10000,
+            "clip_cdf": false,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 30000
+              }
+            }
+          }
+        },
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.8,
+            "anchor": 30000,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 30000
               }
             }
           }
@@ -4478,33 +4709,18 @@
           "parameters": {
             "alpha": 0.8,
             "horizon": 10000,
-            "clip_cdf": false,
+            "clip_cdf": true,
             "support": {
               "component": "BoundedSupport",
               "parameters": {
                 "lower": 0,
-                "upper": 1
-              }
-            }
-          }
-        },
-        {
-          "policy": "CVaRNPTS",
-          "label": "B-CVTS",
-          "parameters": {
-            "alpha": 0.8,
-            "anchor": 1,
-            "support": {
-              "component": "BoundedSupport",
-              "parameters": {
-                "lower": 0,
-                "upper": 1
+                "upper": 30000
               }
             }
           }
         }
       ],
-      "blocked": "The exact CVaR-paper DSSAT reward samples are not present in the published fast-paper dataset. Their day-102 mean differs (paper 3586 versus available 3396.54 kg/ha). Do not substitute a different crop environment or infer it from reported moments."
+      "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 30000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
     }
   ],
   "illustrations": [],

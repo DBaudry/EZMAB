@@ -10,7 +10,7 @@ python experiments/gradient_2025/run.py --paper-budget --runs 100 --jobs -1 --ou
 python experiments/gradient_2025/run.py --list
 ```
 
-Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to reuse completed matching cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
+Use `--case CASE_ID` to select an experiment, `--horizon N` to change the review cap, `--resume` to recover matching completed policies and cases, and `--no-plots` to save statistics only. Workers receive explicit independent seeds. Existing mismatched outputs are never overwritten.
 
 ## Experiment inventory
 
@@ -42,18 +42,9 @@ Every row identifies its source display. Distribution illustrations and theoreti
 
 ## Qualifications and discrepancies
 
-- `scheduled-gap-.05`: Figure/notebook schedules use sqrt(log(e+t)/(1+t)) for K=2 and include K in the numerator for K=5. The appendix bullet formula includes K for all cases; both two-arm conventions are shown explicitly.
-- `scheduled-gap-.5`: Figure/notebook schedules use sqrt(log(e+t)/(1+t)) for K=2 and include K in the numerator for K=5. The appendix bullet formula includes K for all cases; both two-arm conventions are shown explicitly.
-- `scheduled-five-arm-gap-.25`: Figure/notebook schedules use sqrt(log(e+t)/(1+t)) for K=2 and include K in the numerator for K=5. The appendix bullet formula includes K for all cases; both two-arm conventions are shown explicitly.
-- `policy-comparison-1`: SAMBA uses alpha=gap/2 per paper prose; a notebook instead divides this value by (1-gap/2).
-- `policy-comparison-2`: SAMBA uses alpha=gap/2 per paper prose; a notebook instead divides this value by (1-gap/2).
-- `policy-comparison-3`: SAMBA uses alpha=gap/2 per paper prose; a notebook instead divides this value by (1-gap/2).
-- `policy-comparison-4`: SAMBA uses alpha=gap/2 per paper prose; a notebook instead divides this value by (1-gap/2).
-- `asymptotic-slope-1`: Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve.
-- `asymptotic-slope-2`: Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve.
-- `asymptotic-slope-3`: Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve.
-- `asymptotic-slope-4`: Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve.
-- `asymptotic-slope-5`: Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve.
+- Scheduled two-arm examples include both the figure/notebook convention `sqrt(log(e+t)/(1+t))` and the appendix formula with K in the numerator. The five-arm example includes K in both sources.
+- Policy comparisons use `SAMBA(alpha=gap/2)` as in the paper's prose. A notebook instead divides this value by `(1-gap/2)`.
+- Asymptotic-slope cases need much longer horizons to assess the claimed logarithmic or polynomial regimes. Review curves alone do not establish those rates.
 
 ## Saved results
 
@@ -64,5 +55,17 @@ normalization factors. The endpoint figure shows final regret distributions;
 the assessment additionally compares the two-arm Figure 1 failure fraction at
 T=20,000 when that full-horizon run is available. A 100-run sample cannot estimate
 the smallest published failure probabilities precisely.
+
+After the full two-arm T=20,000 case has completed, reproduce all three rows of
+the Figure 1 failure table with:
+
+```bash
+python experiments/sgb_failure_table.py experiments/results --jobs -1
+```
+
+This replays the same stored seeds at T=5,000, 10,000 and 20,000, verifies the
+final arm counts exactly, and saves `failure-table.npz`, JSON and Markdown.
+It adds no independent samples. Integer pull counts avoid rounding errors at
+the paper's regret threshold.
 
 Each case/horizon produces `statistics.npz` and `metadata.json`, plus `curves.svg` when plotting is enabled. Arrays retain pointwise means, sample standard deviations/standard errors, nine trajectory quantiles, final per-run values and all run seeds. Recipe settings, original/effective budgets, software versions and source hashes are recorded. The parent writes a `summary.json` and `REPORT.md` containing execution failures and matched-horizon reference checks. See [the common methodology](../README.md).
