@@ -6,7 +6,16 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from ezmab import LBSDA, RBSDA, UCB, StationaryBandit, run, sqrt_log_exploration
+from ezmab import (
+    LBSDA,
+    RBSDA,
+    SSMC,
+    SSMCStar,
+    UCB,
+    StationaryBandit,
+    run,
+    sqrt_log_exploration,
+)
 from ezmab.state import RewardHistory, RunningStatistics
 
 
@@ -149,6 +158,64 @@ def test_forced_exploration_is_evaluated_once_per_round():
     assert calls == [1]
     policy.select(rng)
     assert calls == [1, 2]
+
+
+@pytest.mark.parametrize("policy_type", [SSMC, SSMCStar])
+def test_ssmc_rescans_after_a_challenger_wins(policy_type):
+    policy = policy_type(2, forced_exploration=None)
+    for arm, rewards in enumerate(([0, 1, 0, .5], [0, .5])):
+        for reward in rewards:
+            policy.update(arm, reward)
+
+    rng = np.random.default_rng(42)
+    assert policy.select(rng) == 1
+    policy.update(1, .75)
+
+    # Arm 1 beats the first size-three block, but loses to the latest block.
+    assert policy.select(rng) == 1
+    assert policy.leader == 0
+
+
+@pytest.mark.parametrize("policy_type", [SSMC, SSMCStar])
+def test_ssmc_scans_all_blocks_when_a_tied_challenger_becomes_eligible(policy_type):
+    policy = policy_type(2, forced_exploration=None, bernoulli_shortcut=True)
+    for arm in range(2):
+        policy.update(arm, 0)
+        policy.update(arm, 1)
+
+    rng = np.random.default_rng(42)
+    selected = policy.select(rng)
+    assert selected == policy.leader
+    policy.update(selected, 1)
+
+    # The challenger now ties the first block and loses to the latest block.
+    assert policy.select(rng) == 1 - selected
+
+
+def test_ssmc_star_only_compares_new_complete_disjoint_blocks():
+    policy = SSMCStar(2, forced_exploration=None)
+    for arm, rewards in enumerate(([1, 0, 1, 0], [0, 0])):
+        for reward in rewards:
+            policy.update(arm, reward)
+
+    rng = np.random.default_rng(42)
+    assert policy.select(rng) == 0
+    policy.update(0, 0)
+    assert policy.select(rng) == 0
+    policy.update(0, 0)
+    assert policy.select(rng) == 1
+
+
+def test_ssmc_star_checks_a_completed_bernoulli_block_ending_in_one():
+    policy = SSMCStar(2, forced_exploration=None, bernoulli_shortcut=True)
+    for arm, rewards in enumerate(([1, 1, 1, 1, 0], [0, 1])):
+        for reward in rewards:
+            policy.update(arm, reward)
+
+    rng = np.random.default_rng(42)
+    assert policy.select(rng) == 0
+    policy.update(0, 1)
+    assert policy.select(rng) == 1
 
 
 def test_update_must_match_the_planned_action_and_invalid_rewards_do_not_consume_it():

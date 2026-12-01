@@ -310,6 +310,84 @@ def tiny_case():
     }
 
 
+@pytest.fixture
+def tiny_manifest(tiny_case, tmp_path):
+    manifest = tmp_path / "recipe.json"
+    manifest.write_text(
+        json.dumps({"id": "toy", "title": "Toy experiment", "cases": [tiny_case]})
+    )
+    return manifest
+
+
+@pytest.mark.parametrize("selection", [["unknown"], ["tiny", "unknown"]])
+def test_manifest_rejects_unknown_cases_before_writing(
+    tiny_manifest, tmp_path, selection
+):
+    output = tmp_path / "output"
+    output.mkdir()
+    existing = output / "manifest.json"
+    existing.write_text('{"id": "existing"}\n')
+    with pytest.raises(ValueError, match="unknown"):
+        RUNNER.run_manifest(
+            tiny_manifest, output=output, cases=selection, runs=2, n_jobs=1, plots=False
+        )
+    assert existing.read_text() == '{"id": "existing"}\n'
+    assert list(output.iterdir()) == [existing]
+
+
+def test_manifest_checks_all_checkpoints_before_writing(tiny_manifest, tmp_path):
+    manifest = json.loads(tiny_manifest.read_text())
+    later = {**manifest["cases"][0], "id": "later"}
+    manifest["cases"].append(later)
+    tiny_manifest.write_text(json.dumps(manifest))
+    output = tmp_path / "output"
+    RUNNER.run_case(later, output / "later/T4", horizon=4, runs=1, n_jobs=1, plots=False)
+    existing = output / "manifest.json"
+    existing.write_text('{"id": "existing"}\n')
+
+    with pytest.raises(FileExistsError, match="checkpoint inputs"):
+        RUNNER.run_manifest(
+            tiny_manifest, output=output, runs=2, n_jobs=1, plots=False, resume=True
+        )
+    assert existing.read_text() == '{"id": "existing"}\n'
+    assert not (output / "tiny").exists()
+    assert not (output / "summary.json").exists()
+
+
+def test_manifest_refreshes_central_reference_checks_on_resume(
+    tiny_manifest, tmp_path, monkeypatch
+):
+    monkeypatch.setattr(RUNNER, "ROOT", tmp_path)
+    target_file = tmp_path / "paper_targets.json"
+    target_file.write_text('{"targets": []}')
+    manifest = json.loads(tiny_manifest.read_text())
+    case = manifest["cases"][0]
+    target = {"paper": "toy", "case": "tiny", "horizon": 4, "runs": 10, "mean": 1.0}
+    case["references"] = [
+        {**target, "policy": "UCB", "mean": 2.0},
+        {**target, "policy": "TS", "horizon": 2},
+    ]
+    tiny_manifest.write_text(json.dumps(manifest))
+    output = tmp_path / "output"
+    settings = dict(output=output, runs=2, n_jobs=1, plots=False)
+    RUNNER.run_manifest(tiny_manifest, **settings)
+    archive = output / "tiny/T4/statistics.npz"
+    before = archive.read_bytes()
+
+    target_file.write_text(
+        json.dumps({"targets": [{**target, "policy": "UCB"}, {**target, "policy": "TS"}]})
+    )
+    monkeypatch.setattr(
+        RUNNER, "make_policy", lambda *args: pytest.fail("A completed policy was rerun")
+    )
+    (row,) = RUNNER.run_manifest(tiny_manifest, resume=True, **settings)
+    ucb, ts = row["policies"]
+    assert [r["mean"] for r in ucb["reference_checks"]] == [1.0]
+    assert {r["horizon"] for r in ts["reference_checks"]} == {2, 4}
+    assert "reference_uncertainty_unavailable: 3" in (output / "REPORT.md").read_text()
+    assert archive.read_bytes() == before
+
+
 @pytest.mark.parametrize("metadata_committed", [False, True])
 def test_resume_recovers_interrupted_checkpoint(
     tiny_case, tmp_path, monkeypatch, metadata_committed
@@ -418,11 +496,7 @@ def test_simulation_hash_excludes_reporting_but_detects_numerical_changes(monkey
 def test_single_run_does_not_claim_a_failed_statistical_comparison():
     statistics = {"pseudo_regret": {"mean": np.array([2.0]), "se": np.array([np.nan])}}
     checks = RUNNER._reference_checks(
-        {
-            "references": [
-                {"policy": "P", "horizon": 1, "mean": 1.0, "std": 1.0, "runs": 5000}
-            ]
-        },
+        [{"policy": "P", "horizon": 1, "mean": 1.0, "std": 1.0, "runs": 5000}],
         "P",
         statistics,
         np.array([1]),

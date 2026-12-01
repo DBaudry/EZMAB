@@ -1618,12 +1618,12 @@
       "module": "ezmab.policies.mab.subsampling.dueling",
       "relationship": "algorithm",
       "description": "Subsample-Mean Comparison using low-scoring contiguous leader blocks.",
-      "notes": "Forced exploration and Bernoulli shortcuts are explicit. Block comparisons are cached while the leader persists.",
+      "notes": "Only lower-count arms challenge the leader. An already eligible challenger can be checked against just the new block after a leader-only round.",
       "references": [
         {
           "key": "ssmc2020",
           "role": "origin",
-          "locator": "Section 2.3: subsample-mean comparison"
+          "locator": "Section 2.2, subsample-mean comparison"
         }
       ],
       "variants": []
@@ -1635,12 +1635,12 @@
       "module": "ezmab.policies.mab.subsampling.dueling",
       "relationship": "implementation_variant",
       "description": "Disjoint-block variant of subsample-mean comparison.",
-      "notes": "Uses disjoint blocks when the leader changes. No separate paper origin is asserted.",
+      "notes": "Compares only complete disjoint blocks starting at the first leader reward.",
       "references": [
         {
           "key": "ssmc2020",
-          "role": "building_block",
-          "locator": "Subsample-mean comparison"
+          "role": "origin",
+          "locator": "Section 6, SSMC*"
         }
       ],
       "variants": []

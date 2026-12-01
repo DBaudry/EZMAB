@@ -978,11 +978,11 @@ from ezmab.policies.mab.subsampling import SSMC
 
 [Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
-Forced exploration and Bernoulli shortcuts are explicit. Block comparisons are cached while the leader persists.
+Only lower-count arms challenge the leader. An already eligible challenger can be checked against just the new block after a leader-only round.
 
 Sources:
 
-- [Chan (2020)](../../references.md#ssmc2020) — origin; Section 2.3: subsample-mean comparison.
+- [Chan (2020)](../../references.md#ssmc2020) — origin; Section 2.2, subsample-mean comparison.
 
 ## SSMCStar
 
@@ -996,11 +996,11 @@ from ezmab.policies.mab.subsampling import SSMCStar
 
 [Implementation](../../../src/ezmab/policies/mab/subsampling/dueling.py)
 
-Uses disjoint blocks when the leader changes. No separate paper origin is asserted.
+Compares only complete disjoint blocks starting at the first leader reward.
 
 Sources:
 
-- [Chan (2020)](../../references.md#ssmc2020) — building block; Subsample-mean comparison.
+- [Chan (2020)](../../references.md#ssmc2020) — origin; Section 6, SSMC*.
 
 ## IBSDA
 

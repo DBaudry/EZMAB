@@ -61,10 +61,9 @@ divergence and posterior components take a **variance**.
 ## Optimism and divergence policies
 
 `UCB` maximizes `mean + exploration * (confidence(mean,n,budget)-mean)`.
-The default is `mean + exploration * sqrt(2*log(total_pulls)/n)`; existing UCB
-usage and its `exploration` argument remain valid. Custom confidence functions
-accept `(mean, count, budget)`. Exploration schedules accept a pull count and
-return a nonnegative budget. `LogExploration(loglog=c)` implements
+The default is `mean + exploration * sqrt(2*log(max(2,total_pulls))/n)`.
+Custom confidence functions accept `(mean, count, budget)`. Exploration schedules
+take a pull count and return a nonnegative budget. `LogExploration(loglog=c)` implements
 `log(t) + c*log(max(1,log(t)))`, using t >= 2.
 
 `KLUCB` uses the largest target mean satisfying `KL(mean,target) <= budget/n`.
@@ -136,8 +135,9 @@ They validate observations and declare whether they need full histories.
 | Known finite support | Dirichlet masses | Unit concentration per support point |
 
 `star=True` uses TS*: keep the empirical best arm as a candidate, add arms with
-posterior draws at least its empirical mean, then choose uniformly. All TS
-presets initialize with one observed pull per arm.
+posterior draws at least its empirical mean, then choose uniformly. The TS
+presets initialize with one observed pull per arm by default. Constructors
+that expose `initial_pulls` accept zero when the model has a proper prior.
 
 `BinarizedThompsonSampling` transforms the specified support to [0,1], generates
 a Bernoulli observation with that success probability, and learns a Beta
@@ -203,11 +203,11 @@ including equal-count arms. `IBSDA` marks previously used indices until the
 available pool is exhausted. `LDSSDA` uses circular blocks starting at a shared
 one-dimensional Sobol fraction each round, starting at sequence index 1.
 
-`SSMC` compares all contiguous leader blocks when the leader changes and the
-latest block while it persists. `SSMCStar` uses disjoint blocks on leader
-changes. Both allow equal-count comparisons. SSMC defaults to sqrt(log(round))
-forced exploration; the other subsampling variants default to none. Block caches
-are updated when the leader changes or new leader data become available.
+`SSMC` compares each lower-count challenger with contiguous leader blocks.
+`SSMCStar` compares with complete disjoint blocks starting at the first reward.
+After a leader-only round, an already eligible challenger needs to be
+compared only with a newly formed block. Both policies default to
+`sqrt(log(round))` forced exploration.
 
 `BESA` uses a shuffled elimination tournament. Each duel subsamples the arm with
 more observations without replacement to match the smaller history. Ties are

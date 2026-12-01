@@ -13,7 +13,13 @@ if __package__ in (None, ""):
 import numpy as np
 from scipy.stats import t as student_t
 from scipy.stats import binomtest
-from experiments._runner import _checkpoint_archive, _reference_checks, write_json
+from experiments._runner import (
+    _case_references,
+    _checkpoint_archive,
+    _reference_checks,
+    _saved_policy_statistics,
+    write_json,
+)
 
 ROOT = Path(__file__).parent
 
@@ -161,6 +167,8 @@ def assess(directory):
                 record["final_horizon_matched"] = None
                 record["evaluation"] = "deterministic_quadrature"
             cases.append(record)
+            target_case = case.get("diagnostic_for", case["id"])
+            applicable = _case_references(targets, paper, case)
             for path, run in zip(files, runs):
                 if any(run["case"][key] != case[key] for key in ("problem", "policies")):
                     raise ValueError(f"{path}: saved recipe does not match the manifest")
@@ -174,13 +182,6 @@ def assess(directory):
                             f"{path}: completed policy has no statistics archive"
                         )
                     continue
-                # Evaluate only targets actually represented by a stored checkpoint.
-                target_case = case.get("diagnostic_for", case["id"])
-                applicable = [
-                    r
-                    for r in targets
-                    if r["paper"] == paper and r["case"] == target_case
-                ]
                 with np.load(archive, allow_pickle=False) as arrays:
                     if (
                         case["problem"].get("kind") == "suffix_storage"
@@ -208,17 +209,12 @@ def assess(directory):
                     for row in run["policies"]:
                         if row["status"] != "completed":
                             continue
-                        stats = {}
-                        prefix = f"p{row['index']}::"
-                        for key in arrays.files:
-                            if key.startswith(prefix) and key.count("::") == 2:
-                                _, metric, stat = key.split("::")
-                                stats.setdefault(metric, {})[stat] = arrays[key]
+                        stats = _saved_policy_statistics(arrays, row["index"])
                         final_statistics.extend(
                             _final_statistics(paper, case, run, row, stats)
                         )
                         checks = _reference_checks(
-                            {"references": applicable},
+                            applicable,
                             row["label"],
                             stats,
                             arrays["steps"],

@@ -88,13 +88,7 @@ class _RoundComparison(_SDA):
 
 
 class SSMC(_RoundComparison):
-    """Subsample-mean comparison; on leader changes scan all contiguous blocks.
-
-    While the leader persists, compare only the latest block.
-    Unlike SDA, SSMC also compares equal-count arms.
-    """
-
-    compare_equal_counts = True
+    """Compare lower-count challengers against contiguous leader blocks."""
 
     def __init__(
         self,
@@ -105,19 +99,35 @@ class SSMC(_RoundComparison):
     ):
         super().__init__(n_arms, forced_exploration=forced_exploration)
         self.bernoulli_shortcut = bool(bernoulli_shortcut)
+        self._previous_round_counts = None
+
+    def reset(self):
+        super().reset()
+        self._previous_round_counts = None
 
     def _prepare(self, leader):
-        self._same_leader = leader == self.leader
-        self._comparison_leader = leader
+        total = self.stats.n_observations
+        count = int(self.stats.counts[leader])
+        self._only_leader_pulled = (
+            leader == self.leader
+            and self._previous_round_counts == (total - 1, count - 1)
+        )
+        self._previous_round_counts = (total, count)
 
     def _wins(self, arm, leader, rng):
-        if (
-            self.bernoulli_shortcut
-            and self._same_leader
-            and self.stats.history.values(leader)[-1] == 1
-        ):
-            return False
+        size = int(self.stats.counts[arm])
+        count = int(self.stats.counts[leader])
+        # A previously tied challenger has never been compared at this size.
+        if self._only_leader_pulled and size < count - 1:
+            return self._wins_new_block(arm, leader, size, count)
         return super()._wins(arm, leader, rng)
+
+    def _wins_new_block(self, arm, leader, size, count):
+        history = self.stats.history
+        if self.bernoulli_shortcut and history.block_mean(leader, count - 1, 1) == 1:
+            # Replacing a binary reward with 1 cannot lower the block mean.
+            return False
+        return self.stats.means[arm] >= history.block_mean(leader, count - size, size)
 
     def update(self, arm, reward):
         if self.bernoulli_shortcut and reward not in (0, 1):
@@ -126,20 +136,21 @@ class SSMC(_RoundComparison):
 
     def _leader_block_mean(self, leader, size, rng):
         x = np.asarray(self.stats.history.values(leader))
-        if self._same_leader:
-            return float(x[-size:].mean())
         sums = np.concatenate(([0.0], np.cumsum(x)))
         return float(np.min((sums[size:] - sums[:-size]) / size))
 
 
 class SSMCStar(SSMC):
-    """SSMC* uses disjoint blocks when the leader changes."""
+    """Compare against complete disjoint blocks starting at the first reward."""
 
     def _leader_block_mean(self, leader, size, rng):
-        if self._same_leader:
-            return super()._leader_block_mean(leader, size, rng)
         x = np.asarray(self.stats.history.values(leader))
         return float(x[: len(x) // size * size].reshape(-1, size).mean(axis=1).min())
+
+    def _wins_new_block(self, arm, leader, size, count):
+        return count % size == 0 and self.stats.means[arm] >= (
+            self.stats.history.block_mean(leader, count - size, size)
+        )
 
 
 class WRSDA(_RoundComparison):

@@ -199,9 +199,40 @@ def _checkpoint_archive(directory, metadata):
     raise ValueError(f"{directory}: checkpoint statistics checksum does not match")
 
 
-def _reference_checks(case, label, statistics, steps):
-    checks = []
+def _case_references(targets, paper, case):
+    """Use the published index first and retain extra recipe-specific targets."""
+
+    def key(reference):
+        return (
+            reference["policy"],
+            reference["horizon"],
+            reference.get("metric", "pseudo_regret"),
+        )
+
+    target_case = case.get("diagnostic_for", case["id"])
+    references = {
+        key(reference): reference
+        for reference in targets
+        if reference["paper"] == paper and reference["case"] == target_case
+    }
     for reference in case.get("references", []):
+        references.setdefault(key(reference), reference)
+    return list(references.values())
+
+
+def _saved_policy_statistics(arrays, index):
+    statistics = {}
+    prefix = f"p{index}::"
+    for key in arrays:
+        if key.startswith(prefix) and key.count("::") == 2:
+            _, metric, stat = key.split("::")
+            statistics.setdefault(metric, {})[stat] = arrays[key]
+    return statistics
+
+
+def _reference_checks(references, label, statistics, steps):
+    checks = []
+    for reference in references:
         if reference["policy"] != label:
             continue
         check = dict(reference)
@@ -236,13 +267,84 @@ def _reference_checks(case, label, statistics, steps):
     return checks
 
 
-def run_case(
-    case, output, *, horizon, runs=100, n_jobs=-1, seed=42, resume=False, plots=True
-):
-    output = Path(output)
+def _run_specification(case, horizon, runs, seed):
     from .checkpoint import simulation_hash
 
+    return {
+        "case": case,
+        "horizon": horizon,
+        "runs": runs,
+        "seed": seed,
+        "runner_sha256": _implementation(),
+        "software": _software_metadata(),
+        "simulation_sha256": simulation_hash(problem=case["problem"]),
+    }
+
+
+def _resume_checkpoint(output, specification, *, resume):
+    """Validate an existing checkpoint without changing its files."""
+    if not output.exists():
+        return None, None
+    metadata_file = output / "metadata.json"
+    if not resume or not metadata_file.exists():
+        raise FileExistsError(
+            f"{output}: use --resume for matching checkpoints or choose a fresh output directory"
+        )
+    previous = json.loads(metadata_file.read_text())
+    keys = ("case", "horizon", "runs", "seed", "software")
+    compatible = all(
+        previous.get(key) == specification[key] for key in (*keys, "simulation_sha256")
+    )
+    fingerprint_keys = (*keys, "runner_sha256")
+    if previous.get("fingerprint_schema", 1) >= 2:
+        fingerprint_keys += ("simulation_sha256",)
+    intact = previous.get("fingerprint") == _digest(
+        {key: previous[key] for key in fingerprint_keys}
+    )
+    if not compatible or not intact:
+        raise FileExistsError(
+            f"{output}: checkpoint inputs or numerical code do not match"
+        )
+    saved = _checkpoint_archive(output, previous)
+    if previous["policies"] and saved is None:
+        raise ValueError("Checkpoint is missing its statistics archive")
+    if saved is not None:
+        case = specification["case"]
+        steps = checkpoints(specification["horizon"], case.get("checkpoints", []))
+        with np.load(saved, allow_pickle=False) as data:
+            if not np.array_equal(data["steps"], steps):
+                raise ValueError("Checkpoint steps do not match")
+            for row in previous["policies"]:
+                if row["status"] != "completed":
+                    continue
+                index = row["index"]
+                seeds = data.get(f"p{index}::run_seeds", [])
+                if (
+                    row["recipe"] != case["policies"][index]
+                    or len(seeds) != specification["runs"]
+                ):
+                    raise ValueError(
+                        "Completed checkpoint policy or run seeds do not match"
+                    )
+    return previous, saved
+
+
+def run_case(
+    case,
+    output,
+    *,
+    horizon,
+    runs=100,
+    n_jobs=-1,
+    seed=42,
+    resume=False,
+    plots=True,
+    references=None,
+):
+    output = Path(output)
     source_case = case
+    if references is None:
+        references = source_case.get("references", [])
     if case["problem"].get("dataset") == "cvar-dssat":
         from .crops import prepare_case
 
@@ -251,47 +353,11 @@ def run_case(
         from .variants import prepare_forced_qomax
 
         case = prepare_forced_qomax(case)
-    specification = {
-        "case": source_case,
-        "horizon": horizon,
-        "runs": runs,
-        "seed": seed,
-        "runner_sha256": _implementation(),
-        "software": _software_metadata(),
-        "simulation_sha256": simulation_hash(problem=source_case["problem"]),
-    }
+    specification = _run_specification(source_case, horizon, runs, seed)
     fingerprint = _digest(specification)
     metadata_file = output / "metadata.json"
     archive = output / "statistics.npz"
-    previous = None
-    if output.exists():
-        if resume and metadata_file.exists():
-            previous = json.loads(metadata_file.read_text())
-            compatible = all(
-                previous.get(key) == specification[key]
-                for key in (
-                    "case",
-                    "horizon",
-                    "runs",
-                    "seed",
-                    "software",
-                    "simulation_sha256",
-                )
-            )
-            keys = ("case", "horizon", "runs", "seed", "software", "runner_sha256")
-            if previous.get("fingerprint_schema", 1) >= 2:
-                keys += ("simulation_sha256",)
-            intact = previous.get("fingerprint") == _digest(
-                {key: previous[key] for key in keys}
-            )
-            if not compatible or not intact:
-                raise FileExistsError(
-                    f"{output}: checkpoint inputs or numerical code do not match"
-                )
-        else:
-            raise FileExistsError(
-                f"{output}: use --resume for matching checkpoints or choose a fresh output directory"
-            )
+    previous, saved = _resume_checkpoint(output, specification, resume=resume)
     output.mkdir(parents=True, exist_ok=True)
     steps = checkpoints(horizon, case.get("checkpoints", []))
     metadata = {
@@ -306,16 +372,11 @@ def run_case(
     arrays = {"steps": steps}
     if previous is not None:
         metadata = previous
-        saved = _checkpoint_archive(output, metadata)
-        if metadata["policies"] and saved is None:
-            raise ValueError("Checkpoint is missing its statistics archive")
         if saved is not None:
+            with np.load(saved, allow_pickle=False) as data:
+                arrays = {key: data[key] for key in data.files}
             if saved != archive:
                 saved.replace(archive)
-            with np.load(archive, allow_pickle=False) as data:
-                arrays = {key: data[key] for key in data.files}
-            if not np.array_equal(arrays["steps"], steps):
-                raise ValueError("Checkpoint steps do not match")
         metadata.setdefault("resumed_with", []).append(specification["runner_sha256"])
     rows = {row["index"]: row for row in metadata["policies"]}
     write_json(metadata_file, metadata)
@@ -328,13 +389,9 @@ def run_case(
         declared_recipe = source_case["policies"][i]
         label = recipe.get("label", recipe["policy"])
         if i in rows and rows[i]["status"] == "completed":
-            if (
-                rows[i]["recipe"] != declared_recipe
-                or len(arrays.get(f"p{i}::run_seeds", [])) != runs
-            ):
-                raise ValueError(
-                    "Completed checkpoint policy or run seeds do not match"
-                )
+            rows[i]["reference_checks"] = _reference_checks(
+                references, label, _saved_policy_statistics(arrays, i), steps
+            )
             print(
                 f"{case['id']}/{label}: reusing {runs} completed trajectories",
                 flush=True,
@@ -449,7 +506,7 @@ def run_case(
                     }
                     for key, stats in statistics.items()
                 },
-                reference_checks=_reference_checks(case, label, statistics, steps),
+                reference_checks=_reference_checks(references, label, statistics, steps),
             )
         except Exception as exc:
             row.update(
@@ -634,21 +691,42 @@ def run_manifest(
     output = (
         Path(output) if output else ROOT.parent / "outputs" / "papers" / manifest["id"]
     )
+    requested = set(cases or [])
+    unknown = requested - {case["id"] for case in manifest["cases"]}
+    if unknown:
+        raise ValueError(f"Unknown experiment cases: {', '.join(sorted(unknown))}")
+    selected = [c for c in manifest["cases"] if not requested or c["id"] in requested]
+    if not selected:
+        raise ValueError("no experiment cases match the filters")
+    targets = json.loads((ROOT / "paper_targets.json").read_text())["targets"]
+    plan = []
+    for case in selected:
+        if case.get("blocked"):
+            plan.append((case, [], []))
+            continue
+        horizons = case.get("horizons", [case["paper_horizon"]])
+        if not paper_budget:
+            horizons = sorted(set(min(t, horizon_cap) for t in horizons))
+        references = _case_references(targets, manifest["id"], case)
+        plan.append((case, horizons, references))
+        for horizon in horizons:
+            destination = output / case["id"] / f"T{horizon}"
+            if destination.exists():
+                _resume_checkpoint(
+                    destination,
+                    _run_specification(case, horizon, runs, seed),
+                    resume=resume,
+                )
+
     output.mkdir(parents=True, exist_ok=True)
     write_json(output / "manifest.json", manifest)
     rows = []
-    selected = [c for c in manifest["cases"] if not cases or c["id"] in cases]
-    if not selected:
-        raise ValueError("no experiment cases match the filters")
-    for case in selected:
+    for case, horizons, references in plan:
         if case.get("blocked"):
             rows.append(
                 {"case": case["id"], "status": "blocked", "reason": case["blocked"]}
             )
             continue
-        horizons = case.get("horizons", [case["paper_horizon"]])
-        if not paper_budget:
-            horizons = sorted(set(min(t, horizon_cap) for t in horizons))
         for horizon in horizons:
             result = run_case(
                 case,
@@ -659,6 +737,7 @@ def run_manifest(
                 seed=seed,
                 resume=resume,
                 plots=plots,
+                references=references,
             )
             rows.append(
                 {
