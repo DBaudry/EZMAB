@@ -1,0 +1,1099 @@
+{
+  "case": {
+    "id": "beta-5-learning-rates",
+    "locator": "Appendix F.5 Figures 20\u201322",
+    "paper_horizon": 10000,
+    "paper_runs": 1500,
+    "problem": {
+      "arms": [
+        {
+          "distribution": "Beta",
+          "parameters": {
+            "alpha": 1.5,
+            "beta": 3.5
+          }
+        },
+        {
+          "distribution": "Beta",
+          "parameters": {
+            "alpha": 2.0,
+            "beta": 3.0
+          }
+        },
+        {
+          "distribution": "Beta",
+          "parameters": {
+            "alpha": 2.25,
+            "beta": 2.75
+          }
+        },
+        {
+          "distribution": "Beta",
+          "parameters": {
+            "alpha": 2.5,
+            "beta": 2.5
+          }
+        },
+        {
+          "distribution": "Beta",
+          "parameters": {
+            "alpha": 2.6,
+            "beta": 2.4
+          }
+        },
+        {
+          "distribution": "Beta",
+          "parameters": {
+            "alpha": 2.75,
+            "beta": 2.25
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "OIMED",
+        "label": "OIMED r=0.01",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 0.01,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED r=0.05",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 0.05,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED r=0.1",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 0.1,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED r=0.5",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 0.5,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED r=1",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 1,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED r=5",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 5,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED r=10",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 10,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED r=50",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 50,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED r=100",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 100,
+              "normalize_rate": true
+            }
+          }
+        }
+      }
+    ],
+    "notes": "Follow the figure labels r=.01,.05 rather than two accidentally copied r=.1 lambdas in the supplied scripts."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "35175a5ad6436abea2e14cde1a2a083ca1dcc21f1bb20fe5d4590d26de06d530",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "OIMED r=0.01",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED r=0.01",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 0.01,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      "index": 0,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 49.7208000000001,
+          "std": 12.051248871114392,
+          "se": 1.2051248871114393
+        },
+        "cumulative_reward": {
+          "mean": 1050.313585602043,
+          "std": 14.643785218057884,
+          "se": 1.4643785218057883
+        },
+        "elapsed_seconds": {
+          "mean": 0.5186283197795274,
+          "std": 0.23886162859011176,
+          "se": 0.023886162859011177
+        },
+        "running_maximum": {
+          "mean": 0.9848331812464388,
+          "std": 0.007218726010156587,
+          "se": 0.0007218726010156587
+        },
+        "pull_counts": {
+          "mean": [
+            59.29,
+            76.03,
+            93.2,
+            137.01,
+            244.11,
+            1390.36
+          ],
+          "std": [
+            11.428561598119872,
+            18.116042892999843,
+            24.943977633930402,
+            56.61414589262578,
+            222.65046643117594,
+            261.0736387467813
+          ],
+          "se": [
+            1.1428561598119873,
+            1.8116042892999844,
+            2.49439776339304,
+            5.661414589262578,
+            22.265046643117593,
+            26.10736387467813
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1390.36,
+          "std": 261.0736387467813,
+          "se": 26.10736387467813
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "OIMED r=0.05",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED r=0.05",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 0.05,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      "index": 1,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 49.681000000000104,
+          "std": 12.084272565377857,
+          "se": 1.2084272565377856
+        },
+        "cumulative_reward": {
+          "mean": 1050.5021367478942,
+          "std": 14.727663288543752,
+          "se": 1.4727663288543753
+        },
+        "elapsed_seconds": {
+          "mean": 0.5171250714287453,
+          "std": 0.1979922725242371,
+          "se": 0.01979922725242371
+        },
+        "running_maximum": {
+          "mean": 0.9858781641725262,
+          "std": 0.007076265234531898,
+          "se": 0.0007076265234531898
+        },
+        "pull_counts": {
+          "mean": [
+            58.84,
+            76.02,
+            96.87,
+            136.65,
+            234.95,
+            1396.67
+          ],
+          "std": [
+            11.131645671397166,
+            18.594003595163947,
+            29.780562774936264,
+            47.684437246921085,
+            184.18937197209493,
+            229.2140305875315
+          ],
+          "se": [
+            1.1131645671397166,
+            1.8594003595163948,
+            2.9780562774936263,
+            4.7684437246921085,
+            18.418937197209495,
+            22.92140305875315
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1396.67,
+          "std": 229.2140305875315,
+          "se": 22.92140305875315
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "OIMED r=0.1",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED r=0.1",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 0.1,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      "index": 2,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 47.69680000000008,
+          "std": 11.70968371421141,
+          "se": 1.170968371421141
+        },
+        "cumulative_reward": {
+          "mean": 1052.2741820526587,
+          "std": 15.44803772784831,
+          "se": 1.5448037727848312
+        },
+        "elapsed_seconds": {
+          "mean": 0.494187643800542,
+          "std": 0.17786488994477692,
+          "se": 0.01778648899447769
+        },
+        "running_maximum": {
+          "mean": 0.9843361947605901,
+          "std": 0.007557378214499515,
+          "se": 0.0007557378214499515
+        },
+        "pull_counts": {
+          "mean": [
+            57.87,
+            74.47,
+            91.82,
+            129.22,
+            213.86,
+            1432.76
+          ],
+          "std": [
+            11.831865039081132,
+            19.086964719992075,
+            27.206795051414954,
+            54.34654607890984,
+            162.81004734091664,
+            209.12705142176998
+          ],
+          "se": [
+            1.183186503908113,
+            1.9086964719992074,
+            2.7206795051414954,
+            5.434654607890984,
+            16.281004734091663,
+            20.912705142176996
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1432.76,
+          "std": 209.12705142176998,
+          "se": 20.912705142176996
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "OIMED r=0.5",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED r=0.5",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 0.5,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      "index": 3,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 46.84160000000009,
+          "std": 10.9886551892707,
+          "se": 1.09886551892707
+        },
+        "cumulative_reward": {
+          "mean": 1053.0584220826695,
+          "std": 14.801807901828116,
+          "se": 1.4801807901828117
+        },
+        "elapsed_seconds": {
+          "mean": 0.5069451038695115,
+          "std": 0.1818827487119249,
+          "se": 0.01818827487119249
+        },
+        "running_maximum": {
+          "mean": 0.9844301183207564,
+          "std": 0.007270165533989879,
+          "se": 0.0007270165533989879
+        },
+        "pull_counts": {
+          "mean": [
+            55.82,
+            71.9,
+            91.02,
+            133.11,
+            211.47,
+            1436.68
+          ],
+          "std": [
+            11.218113059069273,
+            16.820802416632624,
+            29.030106281360222,
+            49.97835794247609,
+            121.18276163370645,
+            174.65908380486704
+          ],
+          "se": [
+            1.1218113059069272,
+            1.6820802416632623,
+            2.9030106281360224,
+            4.997835794247608,
+            12.118276163370645,
+            17.465908380486702
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1436.68,
+          "std": 174.65908380486704,
+          "se": 17.465908380486702
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "OIMED r=1",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED r=1",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 1,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      "index": 4,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 45.79700000000006,
+          "std": 11.787787337029377,
+          "se": 1.1787787337029376
+        },
+        "cumulative_reward": {
+          "mean": 1054.2242808800543,
+          "std": 15.700131150672211,
+          "se": 1.5700131150672212
+        },
+        "elapsed_seconds": {
+          "mean": 0.5147032163101539,
+          "std": 0.17384634841260338,
+          "se": 0.01738463484126034
+        },
+        "running_maximum": {
+          "mean": 0.9845085982981459,
+          "std": 0.00730667836829582,
+          "se": 0.0007306678368295819
+        },
+        "pull_counts": {
+          "mean": [
+            54.88,
+            71.59,
+            87.92,
+            131.41,
+            199.2,
+            1455.0
+          ],
+          "std": [
+            10.870477115898488,
+            19.303579507909458,
+            26.400826433345532,
+            50.984072577282966,
+            155.0713748992099,
+            205.11573476080434
+          ],
+          "se": [
+            1.087047711589849,
+            1.9303579507909459,
+            2.6400826433345532,
+            5.098407257728296,
+            15.50713748992099,
+            20.511573476080436
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1455.0,
+          "std": 205.11573476080434,
+          "se": 20.511573476080436
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "OIMED r=5",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED r=5",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 5,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      "index": 5,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 44.32130000000012,
+          "std": 12.395378061310897,
+          "se": 1.2395378061310898
+        },
+        "cumulative_reward": {
+          "mean": 1055.854185071511,
+          "std": 15.68824060807613,
+          "se": 1.568824060807613
+        },
+        "elapsed_seconds": {
+          "mean": 0.5100045618096192,
+          "std": 0.18890980458166134,
+          "se": 0.018890980458166135
+        },
+        "running_maximum": {
+          "mean": 0.9838107300483265,
+          "std": 0.00796936373715539,
+          "se": 0.000796936373715539
+        },
+        "pull_counts": {
+          "mean": [
+            50.98,
+            67.71,
+            86.95,
+            133.23,
+            202.11,
+            1459.02
+          ],
+          "std": [
+            10.887839570137434,
+            20.685863518232676,
+            30.443647228373543,
+            57.991440503898254,
+            141.5347974488567,
+            208.15805863270677
+          ],
+          "se": [
+            1.0887839570137434,
+            2.0685863518232677,
+            3.0443647228373543,
+            5.799144050389826,
+            14.153479744885669,
+            20.815805863270676
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1459.02,
+          "std": 208.15805863270677,
+          "se": 20.815805863270676
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "OIMED r=10",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED r=10",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 10,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      "index": 6,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 42.77990000000012,
+          "std": 11.163847812008928,
+          "se": 1.116384781200893
+        },
+        "cumulative_reward": {
+          "mean": 1056.866109624956,
+          "std": 13.543491532223824,
+          "se": 1.3543491532223824
+        },
+        "elapsed_seconds": {
+          "mean": 0.5101063701891689,
+          "std": 0.2043202962996224,
+          "se": 0.02043202962996224
+        },
+        "running_maximum": {
+          "mean": 0.9847830090642747,
+          "std": 0.007422616295780957,
+          "se": 0.0007422616295780957
+        },
+        "pull_counts": {
+          "mean": [
+            50.31,
+            65.9,
+            81.54,
+            121.24,
+            203.38,
+            1477.63
+          ],
+          "std": [
+            10.422096766490947,
+            19.78393389606932,
+            27.65312556539231,
+            47.23359530305231,
+            132.47433751866848,
+            184.83466021328795
+          ],
+          "se": [
+            1.0422096766490947,
+            1.9783933896069321,
+            2.765312556539231,
+            4.723359530305231,
+            13.247433751866847,
+            18.483466021328795
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1477.63,
+          "std": 184.83466021328795,
+          "se": 18.483466021328795
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "OIMED r=50",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED r=50",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 50,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      "index": 7,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 41.74170000000013,
+          "std": 10.95616666493804,
+          "se": 1.095616666493804
+        },
+        "cumulative_reward": {
+          "mean": 1057.797021054954,
+          "std": 13.637508828292368,
+          "se": 1.3637508828292368
+        },
+        "elapsed_seconds": {
+          "mean": 0.5363285949201964,
+          "std": 0.1878956417711445,
+          "se": 0.01878956417711445
+        },
+        "running_maximum": {
+          "mean": 0.9848433219230871,
+          "std": 0.006854289624005628,
+          "se": 0.0006854289624005628
+        },
+        "pull_counts": {
+          "mean": [
+            46.8,
+            62.42,
+            78.59,
+            129.32,
+            211.79,
+            1471.08
+          ],
+          "std": [
+            9.35279356528024,
+            16.70491369071213,
+            25.37639681183117,
+            70.38822789545584,
+            161.4420054109559,
+            210.49348846667127
+          ],
+          "se": [
+            0.9352793565280241,
+            1.6704913690712129,
+            2.537639681183117,
+            7.038822789545584,
+            16.14420054109559,
+            21.049348846667126
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1471.08,
+          "std": 210.49348846667127,
+          "se": 21.049348846667126
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "OIMED r=100",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED r=100",
+        "parameters": {
+          "variant": "reference",
+          "portfolio": {
+            "component": "SoftBayes",
+            "parameters": {
+              "rate_multiplier": 100,
+              "normalize_rate": true
+            }
+          }
+        }
+      },
+      "index": 8,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 40.29440000000014,
+          "std": 12.38612626606026,
+          "se": 1.238612626606026
+        },
+        "cumulative_reward": {
+          "mean": 1059.0719113279013,
+          "std": 15.20001459954205,
+          "se": 1.5200014599542049
+        },
+        "elapsed_seconds": {
+          "mean": 0.5286644203796459,
+          "std": 0.18587617520573363,
+          "se": 0.018587617520573363
+        },
+        "running_maximum": {
+          "mean": 0.984237729400256,
+          "std": 0.007513945111140099,
+          "se": 0.0007513945111140099
+        },
+        "pull_counts": {
+          "mean": [
+            45.16,
+            59.83,
+            74.5,
+            120.51,
+            218.48,
+            1481.52
+          ],
+          "std": [
+            10.342342114049428,
+            19.00773633034824,
+            27.137696023327873,
+            62.252255648557295,
+            186.5117040766497,
+            238.86010782696863
+          ],
+          "se": [
+            1.0342342114049428,
+            1.9007736330348242,
+            2.7137696023327873,
+            6.225225564855729,
+            18.65117040766497,
+            23.886010782696864
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1481.52,
+          "std": 238.86010782696863,
+          "se": 23.886010782696864
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "9be5cd73bb8f74198a5254a979e9a18d0bad4e8b20b6d5583956ef762c011eec"
+}

@@ -1,0 +1,433 @@
+{
+  "case": {
+    "id": "asymptotic-slope-1",
+    "locator": "Appendix G.3 Figures 7",
+    "paper_horizon": 100000,
+    "paper_runs": 1000,
+    "problem": {
+      "arms": [
+        {
+          "distribution": "Rademacher",
+          "parameters": {
+            "mean": 0.0
+          }
+        },
+        {
+          "distribution": "Rademacher",
+          "parameters": {
+            "mean": -0.25
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "SGB",
+        "label": "eta=0.05",
+        "parameters": {
+          "eta": 0.05
+        }
+      },
+      {
+        "policy": "SGB",
+        "label": "eta=0.1",
+        "parameters": {
+          "eta": 0.1
+        }
+      },
+      {
+        "policy": "SGB",
+        "label": "eta=0.2",
+        "parameters": {
+          "eta": 0.2
+        }
+      }
+    ],
+    "notes": "Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "a115dc09f60e56b49eb6f9cdaea67e386028dd1fb2b7c04398376e2bc95dcb57",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "eta=0.05",
+      "recipe": {
+        "policy": "SGB",
+        "label": "eta=0.05",
+        "parameters": {
+          "eta": 0.05
+        }
+      },
+      "index": 0,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 51.5375,
+          "std": 16.007667630851092,
+          "se": 1.6007667630851092
+        },
+        "cumulative_reward": {
+          "mean": -55.66,
+          "std": 46.04789338122304,
+          "se": 4.604789338122304
+        },
+        "elapsed_seconds": {
+          "mean": 0.20108806853953864,
+          "std": 0.05578254351867809,
+          "se": 0.005578254351867809
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            1793.85,
+            206.15
+          ],
+          "std": [
+            64.03067052340438,
+            64.03067052340437
+          ],
+          "se": [
+            6.403067052340438,
+            6.403067052340437
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1793.85,
+          "std": 64.03067052340438,
+          "se": 6.403067052340438
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "eta=0.1",
+      "recipe": {
+        "policy": "SGB",
+        "label": "eta=0.1",
+        "parameters": {
+          "eta": 0.1
+        }
+      },
+      "index": 1,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 31.8125,
+          "std": 14.850321179739318,
+          "se": 1.4850321179739319
+        },
+        "cumulative_reward": {
+          "mean": -35.4,
+          "std": 45.80018084742204,
+          "se": 4.580018084742204
+        },
+        "elapsed_seconds": {
+          "mean": 0.21498132318956778,
+          "std": 0.06002780214701038,
+          "se": 0.006002780214701038
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            1872.75,
+            127.25
+          ],
+          "std": [
+            59.40128471895727,
+            59.40128471895727
+          ],
+          "se": [
+            5.9401284718957275,
+            5.9401284718957275
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1872.75,
+          "std": 59.40128471895727,
+          "se": 5.9401284718957275
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "eta=0.2",
+      "recipe": {
+        "policy": "SGB",
+        "label": "eta=0.2",
+        "parameters": {
+          "eta": 0.2
+        }
+      },
+      "index": 2,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 24.3875,
+          "std": 44.14319523557466,
+          "se": 4.414319523557466
+        },
+        "cumulative_reward": {
+          "mean": -27.92,
+          "std": 61.82407102072588,
+          "se": 6.182407102072588
+        },
+        "elapsed_seconds": {
+          "mean": 0.21244301722079398,
+          "std": 0.08018281914836128,
+          "se": 0.008018281914836129
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            1902.45,
+            97.55
+          ],
+          "std": [
+            176.57278094229864,
+            176.57278094229864
+          ],
+          "se": [
+            17.657278094229863,
+            17.657278094229863
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1902.45,
+          "std": 176.57278094229864,
+          "se": 17.657278094229863
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "4dd13bf373cdc8b8aa14c4740ebf5dbe3cc20d3dbb33f891b61acde405ffb0f8"
+}

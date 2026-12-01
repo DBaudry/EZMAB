@@ -1,0 +1,541 @@
+{
+  "case": {
+    "id": "multinomial-2-alpha-0.1",
+    "locator": "Appendix G.1.1; Table 6; Figures 3\u20138",
+    "paper_horizon": 10000,
+    "paper_runs": 5000,
+    "problem": {
+      "objective": "cvar",
+      "alpha": 0.1,
+      "arms": [
+        {
+          "distribution": "FiniteSupport",
+          "parameters": {
+            "values": [
+              0.0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "probabilities": [
+              0.09090909090909091,
+              0.09090909090909091,
+              0.09090909090909091,
+              0.09090909090909091,
+              0.09090909090909091,
+              0.09090909090909091,
+              0.09090909090909091,
+              0.09090909090909091,
+              0.09090909090909091,
+              0.09090909090909091,
+              0.09090909090909091
+            ]
+          }
+        },
+        {
+          "distribution": "FiniteSupport",
+          "parameters": {
+            "values": [
+              0.0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "probabilities": [
+              0.1111111111111111,
+              0.08888888888888889,
+              0.06666666666666667,
+              0.044444444444444446,
+              0.022222222222222216,
+              0.0,
+              0.04444444444444443,
+              0.08888888888888886,
+              0.13333333333333336,
+              0.17777777777777778,
+              0.2222222222222222
+            ]
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.1,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRThompsonSampling",
+        "label": "M-CVTS",
+        "parameters": {
+          "values": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "alpha": 0.1
+        }
+      }
+    ],
+    "notes": "q2/q4 in experiment 4 follows the paper; an accompanying script reverses their order."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "af4fdbcd0348efa0a73f4c14220191373ed01d18604fd641bd873ab8d5e2a920",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "fingerprint": "dd1adb58cea579f4ef70d03bd525e08640a44ba0e28ff91c594122a5b6dce894",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "U-UCB",
+      "recipe": {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 0,
+      "status": "completed",
+      "execution": {
+        "n_jobs": 20,
+        "workers": 20,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 8.996090909090885,
+          "std": 0.07886471142452306,
+          "se": 0.007886471142452306
+        },
+        "cumulative_reward": {
+          "mean": 1119.0879999999986,
+          "std": 16.690451392241236,
+          "se": 1.6690451392241237
+        },
+        "elapsed_seconds": {
+          "mean": 0.809921616610518,
+          "std": 0.1693091981155647,
+          "se": 0.01693091981155647
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            1010.43,
+            989.57
+          ],
+          "std": [
+            8.675118256696948,
+            8.675118256696948
+          ],
+          "se": [
+            0.8675118256696948,
+            0.8675118256696948
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1010.43,
+          "std": 8.675118256696948,
+          "se": 0.8675118256696948
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "CVaR-UCB",
+      "recipe": {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.1,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 1,
+      "status": "completed",
+      "execution": {
+        "n_jobs": 20,
+        "workers": 20,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 7.35472727272723,
+          "std": 1.4112199798537945,
+          "se": 0.14112199798537944
+        },
+        "cumulative_reward": {
+          "mean": 1097.3609999999992,
+          "std": 26.929994898857753,
+          "se": 2.6929994898857754
+        },
+        "elapsed_seconds": {
+          "mean": 0.5323837692002417,
+          "std": 0.0956666880741793,
+          "se": 0.00956666880741793
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            1190.98,
+            809.02
+          ],
+          "std": [
+            155.23419778391667,
+            155.23419778391667
+          ],
+          "se": [
+            15.523419778391666,
+            15.523419778391666
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1190.98,
+          "std": 155.23419778391667,
+          "se": 15.523419778391666
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "M-CVTS",
+      "recipe": {
+        "policy": "CVaRThompsonSampling",
+        "label": "M-CVTS",
+        "parameters": {
+          "values": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "alpha": 0.1
+        }
+      },
+      "index": 2,
+      "status": "completed",
+      "execution": {
+        "n_jobs": 20,
+        "workers": 20,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 5.085272727272721,
+          "std": 2.6932781185682626,
+          "se": 0.26932781185682625
+        },
+        "cumulative_reward": {
+          "mean": 1066.7769999999996,
+          "std": 38.46332598014021,
+          "se": 3.8463325980140213
+        },
+        "elapsed_seconds": {
+          "mean": 0.5721861988594173,
+          "std": 0.13441505794301348,
+          "se": 0.013441505794301348
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            1440.62,
+            559.38
+          ],
+          "std": [
+            296.26059304250873,
+            296.2605930425088
+          ],
+          "se": [
+            29.626059304250873,
+            29.62605930425088
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1440.62,
+          "std": 296.26059304250873,
+          "se": 29.626059304250873
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "verified_simulation_revision": "a729fb1",
+  "fingerprint_schema": 1,
+  "statistics_sha256": "73abf42fe5d96d9dcaebe7a5b368a09797c3969d93dc4f8f33a855dacbef884a"
+}

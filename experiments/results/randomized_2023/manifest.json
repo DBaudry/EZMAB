@@ -1,0 +1,1550 @@
+{
+  "id": "randomized_2023",
+  "title": "A General Recipe for the Analysis of Randomized Multi-Armed Bandit Algorithms",
+  "citation": "recipe2023",
+  "runs": 100,
+  "review_horizon_cap": 2000,
+  "cases": [
+    {
+      "id": "gaussian-1",
+      "locator": "Section 6 Figure 1",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.3,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS*",
+          "parameters": {
+            "star": true
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "GaussianKL",
+              "parameters": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gaussian-2",
+      "locator": "Section 6 Figure 1",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.16666666666666666,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.3333333333333333,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.5,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.6666666666666666,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.8333333333333334,
+              "std": 1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS*",
+          "parameters": {
+            "star": true
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "GaussianKL",
+              "parameters": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gaussian-3",
+      "locator": "Section 6 Figure 1",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.2,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS*",
+          "parameters": {
+            "star": true
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "GaussianKL",
+              "parameters": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gaussian-4",
+      "locator": "Section 6 Figure 1",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.1,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS*",
+          "parameters": {
+            "star": true
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "GaussianKL",
+              "parameters": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-1",
+      "locator": "Section 6 Figure 2",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.6
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS*",
+          "parameters": {
+            "star": true
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-2",
+      "locator": "Section 6 Figure 2",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.55
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS*",
+          "parameters": {
+            "star": true
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-3",
+      "locator": "Section 6 Figure 2",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.1
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.15
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.1
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.06
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS*",
+          "parameters": {
+            "star": true
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-4",
+      "locator": "Section 6 Figure 2",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.85
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.85
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.6
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.7
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.9
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.92
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.95
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS*",
+          "parameters": {
+            "star": true
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "BernoulliKL",
+              "parameters": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "beta-1",
+      "locator": "Section 6 Figure 4",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 1.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 2.0,
+              "beta": 3.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTSStar",
+          "label": "NPTS*",
+          "parameters": {}
+        },
+        {
+          "policy": "EmpiricalMED",
+          "label": "MED",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "beta-1-runtime",
+      "locator": "Section 6 Table 1a",
+      "paper_horizon": 5000,
+      "paper_runs": 100,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 1.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 2.0,
+              "beta": 3.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTSStar",
+          "label": "NPTS*",
+          "parameters": {}
+        }
+      ],
+      "horizons": [
+        100,
+        500,
+        1000,
+        2000,
+        5000
+      ],
+      "notes": "Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds."
+    },
+    {
+      "id": "beta-2",
+      "locator": "Section 6 Figure 4",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 1.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 1.5
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTSStar",
+          "label": "NPTS*",
+          "parameters": {}
+        },
+        {
+          "policy": "EmpiricalMED",
+          "label": "MED",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "beta-2-runtime",
+      "locator": "Section 6 Table 1b",
+      "paper_horizon": 5000,
+      "paper_runs": 100,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 1.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 1.5
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTSStar",
+          "label": "NPTS*",
+          "parameters": {}
+        }
+      ],
+      "horizons": [
+        100,
+        500,
+        1000,
+        2000,
+        5000
+      ],
+      "notes": "Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds."
+    },
+    {
+      "id": "beta-3",
+      "locator": "Section 6 Figure 4",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 10.0,
+              "beta": 10.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 10.0,
+              "beta": 9.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 10.0,
+              "beta": 11.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 8.0,
+              "beta": 10.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 11.0,
+              "beta": 10.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 11.0,
+              "beta": 11.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTSStar",
+          "label": "NPTS*",
+          "parameters": {}
+        },
+        {
+          "policy": "EmpiricalMED",
+          "label": "MED",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "beta-3-runtime",
+      "locator": "Section 6 Table 1c",
+      "paper_horizon": 5000,
+      "paper_runs": 100,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 10.0,
+              "beta": 10.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 10.0,
+              "beta": 9.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 10.0,
+              "beta": 11.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 8.0,
+              "beta": 10.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 11.0,
+              "beta": 10.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 11.0,
+              "beta": 11.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTSStar",
+          "label": "NPTS*",
+          "parameters": {}
+        }
+      ],
+      "horizons": [
+        100,
+        500,
+        1000,
+        2000,
+        5000,
+        50000
+      ],
+      "notes": "Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds. The paragraph following Table 1 also reports T=50,000 for Beta 3; that horizon is included in paper-budget mode."
+    },
+    {
+      "id": "beta-4",
+      "locator": "Section 6 Figure 4",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 4.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 4.5
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 5.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 5.5
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 6.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTSStar",
+          "label": "NPTS*",
+          "parameters": {}
+        },
+        {
+          "policy": "EmpiricalMED",
+          "label": "MED",
+          "parameters": {}
+        }
+      ]
+    },
+    {
+      "id": "beta-4-runtime",
+      "locator": "Section 6 Table 1d",
+      "paper_horizon": 5000,
+      "paper_runs": 100,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 4.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 4.5
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 5.0
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 5.5
+            }
+          },
+          {
+            "distribution": "Beta",
+            "parameters": {
+              "alpha": 1.0,
+              "beta": 6.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "NPTS",
+          "label": "NPTS",
+          "parameters": {}
+        },
+        {
+          "policy": "NPTSStar",
+          "label": "NPTS*",
+          "parameters": {}
+        }
+      ],
+      "horizons": [
+        100,
+        500,
+        1000,
+        2000,
+        5000
+      ],
+      "notes": "Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds."
+    },
+    {
+      "id": "h-npts-gaussian",
+      "locator": "Section 6 Figure 5 top left",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.3,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "HNPTS",
+          "label": "HNPTS",
+          "parameters": {
+            "bound": 1,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS",
+          "parameters": {}
+        },
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "h-npts-exponential-moment",
+      "locator": "Companion experiment: Gaussian h-moment variant",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.3,
+              "std": 1.0
+            }
+          },
+          {
+            "distribution": "Gaussian",
+            "parameters": {
+              "mean": 0.0,
+              "std": 1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "HNPTS",
+          "label": "HNPTS",
+          "parameters": {
+            "bound": 2,
+            "gamma": 0.5
+          },
+          "tuning": "exponential_h_npts"
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS",
+          "parameters": {}
+        },
+        {
+          "policy": "GaussianThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        }
+      ],
+      "notes": "Additional notebook diagnostic h(x)=exp(x\u00b2/8); not a separately numbered paper figure."
+    },
+    {
+      "id": "h-npts-mixture-1",
+      "locator": "Section 6 Figures 5\u20136",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                0,
+                1
+              ],
+              "stds": [
+                1,
+                1
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -1,
+                0
+              ],
+              "stds": [
+                1,
+                1
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "HNPTS",
+          "label": "HNPTS",
+          "parameters": {
+            "bound": 1.5,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS",
+          "parameters": {}
+        }
+      ],
+      "notes": "GM3 uses component order (-3,0,3), as in the supplied notebook. The prose orders these modes differently without reordering weights."
+    },
+    {
+      "id": "h-npts-mixture-2",
+      "locator": "Section 6 Figures 5\u20136",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                0,
+                1
+              ],
+              "stds": [
+                1,
+                1
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                0,
+                1
+              ],
+              "stds": [
+                1,
+                1
+              ],
+              "weights": [
+                0.6,
+                0.4
+              ]
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "HNPTS",
+          "label": "HNPTS",
+          "parameters": {
+            "bound": 1.5,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS",
+          "parameters": {}
+        }
+      ],
+      "notes": "GM3 uses component order (-3,0,3), as in the supplied notebook. The prose orders these modes differently without reordering weights."
+    },
+    {
+      "id": "h-npts-mixture-3",
+      "locator": "Section 6 Figures 5\u20136",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -3,
+                0,
+                3
+              ],
+              "stds": [
+                0.5,
+                1,
+                0.5
+              ],
+              "weights": [
+                0.2,
+                0.6,
+                0.2
+              ]
+            }
+          },
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -3,
+                0,
+                3
+              ],
+              "stds": [
+                0.5,
+                1,
+                0.5
+              ],
+              "weights": [
+                0.15,
+                0.6,
+                0.25
+              ]
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "HNPTS",
+          "label": "HNPTS",
+          "parameters": {
+            "bound": 5,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS",
+          "parameters": {}
+        }
+      ],
+      "notes": "GM3 uses component order (-3,0,3), as in the supplied notebook. The prose orders these modes differently without reordering weights."
+    },
+    {
+      "id": "h-npts-mixture-4",
+      "locator": "Section 6 Figures 5\u20136",
+      "paper_horizon": 5000,
+      "paper_runs": 500,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -3,
+                0,
+                3
+              ],
+              "stds": [
+                0.5,
+                1,
+                0.5
+              ],
+              "weights": [
+                0.2,
+                0.6,
+                0.2
+              ]
+            }
+          },
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -3,
+                0,
+                3
+              ],
+              "stds": [
+                0.5,
+                1,
+                0.5
+              ],
+              "weights": [
+                0.15,
+                0.6,
+                0.25
+              ]
+            }
+          },
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -1,
+                1
+              ],
+              "stds": [
+                1,
+                1
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -1,
+                1
+              ],
+              "stds": [
+                1,
+                1
+              ],
+              "weights": [
+                0.55,
+                0.45
+              ]
+            }
+          },
+          {
+            "distribution": "GaussianMixture",
+            "parameters": {
+              "means": [
+                -1,
+                3
+              ],
+              "stds": [
+                0.1,
+                0.1
+              ],
+              "weights": [
+                0.7,
+                0.3
+              ]
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "HNPTS",
+          "label": "HNPTS",
+          "parameters": {
+            "bound": 5,
+            "gamma": 0.1
+          }
+        },
+        {
+          "policy": "RDS",
+          "label": "RDS",
+          "parameters": {}
+        }
+      ],
+      "notes": "GM3 uses component order (-3,0,3), as in the supplied notebook. The prose orders these modes differently without reordering weights."
+    }
+  ],
+  "illustrations": []
+}

@@ -20,6 +20,8 @@ are excluded by choice. References are collected in the [bibliography](../docs/r
 The earlier small comparisons live in [validation](validation/README.md).
 They are engineering checks rather than paper reproductions.
 
+The **[saved review](results/README.md)** contains the results, figures and integrity checks. Start with its [findings](results/FINDINGS.md) for the numerical discrepancies and reproduction limits.
+
 ## Run
 
 Install from the checkout with `pip install -e '.[parallel,plot]'`, then:
@@ -41,6 +43,10 @@ An unfinished policy restarts its trajectory batch. Numeric archives and metadat
 are replaced atomically, and archive checksums detect damaged checkpoints.
 Reporting-only changes can reuse matching numerical computations. Use a new output
 directory when numerical code or inputs change.
+
+New runs default to `outputs/papers/`, which Git ignores. The checked-in
+`experiments/results/` folder is the saved review. Use `--output` to choose another
+destination, and `--resume` when continuing matching checkpoints.
 
 Trajectories run in separate joblib processes. Suites and policies are scheduled
 sequentially to avoid nested process pools. `--jobs 1` is serial; `--jobs -1` uses

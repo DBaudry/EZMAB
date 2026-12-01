@@ -4721,6 +4721,268 @@
         }
       ],
       "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 30000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
+    },
+    {
+      "id": "clipped-mixture-4-paper-modes-diagnostic",
+      "locator": "Appendix G.1.2 Table 12: parameter-consistency diagnostic (B-CVTS only)",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "objective": "cvar",
+        "alpha": 0.5,
+        "arms": [
+          {
+            "distribution": "Mixture",
+            "parameters": {
+              "components": [
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.2,
+                    "scale": 0.1
+                  }
+                },
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.5,
+                    "scale": 0.1
+                  }
+                }
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "Mixture",
+            "parameters": {
+              "components": [
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0,
+                    "scale": 0.1
+                  }
+                },
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 1,
+                    "scale": 0.1
+                  }
+                }
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "Mixture",
+            "parameters": {
+              "components": [
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.3,
+                    "scale": 0.1
+                  }
+                },
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.6,
+                    "scale": 0.1
+                  }
+                }
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "Mixture",
+            "parameters": {
+              "components": [
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.1,
+                    "scale": 0.1
+                  }
+                },
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.65,
+                    "scale": 0.1
+                  }
+                }
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.5,
+            "anchor": 1,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 1
+              }
+            }
+          }
+        }
+      ],
+      "notes": "Dedicated 100-run, full-10,000-pull check of the Table 12 parameter inconsistency. The paper lists all four named modes, including (0,1); the companion script replaces that arm with (.4,.45). This diagnostic tests each stated input without changing the primary paper-described cases.",
+      "diagnostic_for": "clipped-mixture-4-alpha-0.5"
+    },
+    {
+      "id": "clipped-mixture-4-companion-modes-diagnostic",
+      "locator": "Appendix G.1.2 Table 12: parameter-consistency diagnostic (B-CVTS only)",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "objective": "cvar",
+        "alpha": 0.5,
+        "arms": [
+          {
+            "distribution": "Mixture",
+            "parameters": {
+              "components": [
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.2,
+                    "scale": 0.1
+                  }
+                },
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.5,
+                    "scale": 0.1
+                  }
+                }
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "Mixture",
+            "parameters": {
+              "components": [
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.1,
+                    "scale": 0.1
+                  }
+                },
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.65,
+                    "scale": 0.1
+                  }
+                }
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "Mixture",
+            "parameters": {
+              "components": [
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.3,
+                    "scale": 0.1
+                  }
+                },
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.6,
+                    "scale": 0.1
+                  }
+                }
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          {
+            "distribution": "Mixture",
+            "parameters": {
+              "components": [
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.4,
+                    "scale": 0.1
+                  }
+                },
+                {
+                  "distribution": "ClippedGaussian",
+                  "parameters": {
+                    "loc": 0.45,
+                    "scale": 0.1
+                  }
+                }
+              ],
+              "weights": [
+                0.5,
+                0.5
+              ]
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "CVaRNPTS",
+          "label": "B-CVTS",
+          "parameters": {
+            "alpha": 0.5,
+            "anchor": 1,
+            "support": {
+              "component": "BoundedSupport",
+              "parameters": {
+                "lower": 0,
+                "upper": 1
+              }
+            }
+          }
+        }
+      ],
+      "notes": "Dedicated 100-run, full-10,000-pull check of the Table 12 parameter inconsistency. The paper lists all four named modes, including (0,1); the companion script replaces that arm with (.4,.45). This diagnostic tests each stated input without changing the primary paper-described cases.",
+      "diagnostic_for": "clipped-mixture-4-alpha-0.5"
     }
   ],
   "illustrations": [],

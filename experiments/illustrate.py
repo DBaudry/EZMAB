@@ -167,6 +167,19 @@ def endpoint_figures(output):
             path.with_name("statistics.npz"), allow_pickle=False
         ) as data, paper_style():
             fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
+            critical = meta["case"]["id"] in (
+                "two-arm-critical-rate",
+                "ten-arm-critical-rate",
+            )
+            rates = [
+                (r["recipe"].get("parameters", {}).get("eta"), r)
+                for r in meta["policies"]
+            ]
+            if critical:
+                reference_eta, reference = min(rates, key=lambda item: item[0])
+                reference_level = float(
+                    data[f"p{reference['index']}::pseudo_regret::mean"][-1]
+                )
             for row in meta["policies"]:
                 prefix = f"p{row['index']}::pseudo_regret::"
                 values = data[prefix + "final_values"]
@@ -181,6 +194,21 @@ def endpoint_figures(output):
                 curve = data[prefix + "mean"]
                 (line,) = axes[1].plot(steps, curve, label=row["label"])
                 eta = row["recipe"].get("parameters", {}).get("eta")
+                if critical:
+                    for q in (2, 6):
+                        axes[1].plot(
+                            steps,
+                            data[prefix + "quantiles"][q],
+                            linestyle="--",
+                            color=line.get_color(),
+                            alpha=0.4,
+                        )
+                if meta["case"]["id"] == "ten-arm-critical-rate":
+                    axes[0].axvline(
+                        reference_level * reference_eta / eta,
+                        color=line.get_color(),
+                        linestyle=":",
+                    )
                 if eta and meta["case"]["id"].startswith("asymptotic-slope"):
                     k = len(problem["arms"])
                     slope = (k - 1) / (k * eta)
@@ -189,11 +217,29 @@ def endpoint_figures(output):
                     axes[1].plot(
                         steps, comparator, linestyle=":", color=line.get_color()
                     )
+            if meta["case"]["id"] == "two-arm-critical-rate":
+                from experiments.benchmarks import sgb_two_arm_bound
+
+                env = make_environment(
+                    problem, meta["horizon"], np.random.default_rng(42)
+                )
+                gap = float(np.ptp(env.means))
+                axes[1].plot(
+                    steps,
+                    sgb_two_arm_bound(steps, gap, reference_eta),
+                    color="black",
+                    linestyle=":",
+                    label="Theorem 1 bound (smallest eta)",
+                )
             axes[0].set(xlabel="Final trajectory regret", ylabel="Empirical density")
             axes[1].set(
-                xlabel="Pulls (log scale)", ylabel="Mean pseudo-regret", xscale="log"
+                xlabel="Pulls" if critical else "Pulls (log scale)",
+                ylabel="Mean pseudo-regret",
+                xscale="linear" if critical else "log",
             )
             axes[0].legend(fontsize=8)
+            if critical:
+                axes[1].legend(fontsize=8)
             fig.suptitle(
                 f"{meta['case']['id']} · {meta['runs']} repetitions · T={meta['horizon']:,}"
             )
@@ -203,9 +249,17 @@ def endpoint_figures(output):
 
 def comparator_figures(output):
     import matplotlib.pyplot as plt
-    from experiments.benchmarks import finite_cvar_lower_bound
+    from experiments.benchmarks import (
+        finite_cvar_lower_bound,
+        confidence_inversion_diagnostic,
+    )
 
     output = Path(output)
+    folder = output / "fast_nonparametric_2023" / "diagnostics"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "confidence-inversion.json").write_text(
+        json.dumps(confidence_inversion_diagnostic(), indent=2) + "\n"
+    )
     for case in ("multinomial-1-alpha-0.1", "multinomial-1-alpha-0.9"):
         for path in (output / "cvar_2021" / case).glob("T*/metadata.json"):
             meta = json.loads(path.read_text())

@@ -1,0 +1,163 @@
+{
+  "citation": "sgb2025",
+  "locator": "Figure 1 table",
+  "method": "Replay the same stored seeds; verify final arm counts exactly. A failure is N_suboptimal>T/2, equivalent to empirical regret>T*gap/2 without rounding error.",
+  "rows": [
+    {
+      "policy": "eta=0.05",
+      "horizon": 5000,
+      "runs": 100,
+      "failures": 0,
+      "fraction": 0.0,
+      "wilson_95_interval": [
+        0.0,
+        0.03699349820698568
+      ],
+      "paper_fraction": 0.007,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.05",
+      "horizon": 10000,
+      "runs": 100,
+      "failures": 0,
+      "fraction": 0.0,
+      "wilson_95_interval": [
+        0.0,
+        0.03699349820698568
+      ],
+      "paper_fraction": 0.002,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.05",
+      "horizon": 20000,
+      "runs": 100,
+      "failures": 0,
+      "fraction": 0.0,
+      "wilson_95_interval": [
+        0.0,
+        0.03699349820698568
+      ],
+      "paper_fraction": 0.0006,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.1",
+      "horizon": 5000,
+      "runs": 100,
+      "failures": 1,
+      "fraction": 0.01,
+      "wilson_95_interval": [
+        0.001767432064140647,
+        0.054486196178705315
+      ],
+      "paper_fraction": 0.023,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.1",
+      "horizon": 10000,
+      "runs": 100,
+      "failures": 1,
+      "fraction": 0.01,
+      "wilson_95_interval": [
+        0.001767432064140647,
+        0.054486196178705315
+      ],
+      "paper_fraction": 0.01,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.1",
+      "horizon": 20000,
+      "runs": 100,
+      "failures": 0,
+      "fraction": 0.0,
+      "wilson_95_interval": [
+        0.0,
+        0.03699349820698568
+      ],
+      "paper_fraction": 0.005,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.2",
+      "horizon": 5000,
+      "runs": 100,
+      "failures": 5,
+      "fraction": 0.05,
+      "wilson_95_interval": [
+        0.021543679154367973,
+        0.11175046923191914
+      ],
+      "paper_fraction": 0.076,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.2",
+      "horizon": 10000,
+      "runs": 100,
+      "failures": 5,
+      "fraction": 0.05,
+      "wilson_95_interval": [
+        0.021543679154367973,
+        0.11175046923191914
+      ],
+      "paper_fraction": 0.054,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.2",
+      "horizon": 20000,
+      "runs": 100,
+      "failures": 2,
+      "fraction": 0.02,
+      "wilson_95_interval": [
+        0.00550196755016235,
+        0.07001179072854391
+      ],
+      "paper_fraction": 0.036,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.5",
+      "horizon": 5000,
+      "runs": 100,
+      "failures": 22,
+      "fraction": 0.22,
+      "wilson_95_interval": [
+        0.15001282384605402,
+        0.310703535149858
+      ],
+      "paper_fraction": 0.199,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.5",
+      "horizon": 10000,
+      "runs": 100,
+      "failures": 17,
+      "fraction": 0.17,
+      "wilson_95_interval": [
+        0.1089356611405993,
+        0.2554800476760113
+      ],
+      "paper_fraction": 0.176,
+      "paper_runs": 10000
+    },
+    {
+      "policy": "eta=0.5",
+      "horizon": 20000,
+      "runs": 100,
+      "failures": 18,
+      "fraction": 0.18,
+      "wilson_95_interval": [
+        0.11700225498946351,
+        0.2666735838630073
+      ],
+      "paper_fraction": 0.155,
+      "paper_runs": 10000
+    }
+  ]
+}

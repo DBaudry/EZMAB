@@ -1,0 +1,1524 @@
+{
+  "id": "gradient_2025",
+  "title": "Does Stochastic Gradient really succeed for bandits?",
+  "citation": "sgb2025",
+  "runs": 100,
+  "review_horizon_cap": 2000,
+  "cases": [
+    {
+      "id": "two-arm-critical-rate",
+      "locator": "Section 4 Figure 1",
+      "paper_horizon": 20000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.1
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          }
+        ],
+        "gradient_diagnostics": true
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.05",
+          "parameters": {
+            "eta": 0.05
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.1",
+          "parameters": {
+            "eta": 0.1
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.2",
+          "parameters": {
+            "eta": 0.2
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.5",
+          "parameters": {
+            "eta": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "ten-arm-critical-rate",
+      "locator": "Section 4 Figure 2",
+      "paper_horizon": 20000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.1
+            }
+          },
+          {
+            "distribution": "Dirac",
+            "parameters": {
+              "value": 0
+            }
+          },
+          {
+            "distribution": "Dirac",
+            "parameters": {
+              "value": -1
+            }
+          },
+          {
+            "distribution": "Dirac",
+            "parameters": {
+              "value": -1
+            }
+          },
+          {
+            "distribution": "Dirac",
+            "parameters": {
+              "value": -1
+            }
+          },
+          {
+            "distribution": "Dirac",
+            "parameters": {
+              "value": -1
+            }
+          },
+          {
+            "distribution": "Dirac",
+            "parameters": {
+              "value": -1
+            }
+          },
+          {
+            "distribution": "Dirac",
+            "parameters": {
+              "value": -1
+            }
+          },
+          {
+            "distribution": "Dirac",
+            "parameters": {
+              "value": -1
+            }
+          },
+          {
+            "distribution": "Dirac",
+            "parameters": {
+              "value": -1
+            }
+          }
+        ],
+        "gradient_diagnostics": true
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.01",
+          "parameters": {
+            "eta": 0.01
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.02",
+          "parameters": {
+            "eta": 0.02
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.05",
+          "parameters": {
+            "eta": 0.05
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.1",
+          "parameters": {
+            "eta": 0.1
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.5",
+          "parameters": {
+            "eta": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "scheduled-gap-.05",
+      "locator": "Appendix G.1 Figures 3\u20134",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.05
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.05",
+          "parameters": {
+            "eta": 0.05
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "Horizon tuning",
+          "parameters": {},
+          "tuning": "gradient_horizon"
+        },
+        {
+          "policy": "ScheduledSGB",
+          "label": "Anytime clip=0.1",
+          "parameters": {},
+          "tuning": "gradient_anytime",
+          "clip": 0.1
+        },
+        {
+          "policy": "ScheduledSGB",
+          "label": "Anytime clip=0.5",
+          "parameters": {},
+          "tuning": "gradient_anytime",
+          "clip": 0.5
+        },
+        {
+          "policy": "SGB",
+          "label": "Paper formula horizon",
+          "parameters": {},
+          "tuning": "gradient_horizon",
+          "schedule_convention": "paper"
+        },
+        {
+          "policy": "ScheduledSGB",
+          "label": "Paper formula anytime clip=.1",
+          "parameters": {},
+          "tuning": "gradient_anytime",
+          "clip": 0.1,
+          "schedule_convention": "paper"
+        }
+      ],
+      "notes": "Figure/notebook schedules use sqrt(log(e+t)/(1+t)) for K=2 and include K in the numerator for K=5. The appendix bullet formula includes K for all cases; both two-arm conventions are shown explicitly."
+    },
+    {
+      "id": "scheduled-gap-.5",
+      "locator": "Appendix G.1 Figures 3\u20134",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.5
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.5",
+          "parameters": {
+            "eta": 0.5
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "Horizon tuning",
+          "parameters": {},
+          "tuning": "gradient_horizon"
+        },
+        {
+          "policy": "ScheduledSGB",
+          "label": "Anytime clip=0.1",
+          "parameters": {},
+          "tuning": "gradient_anytime",
+          "clip": 0.1
+        },
+        {
+          "policy": "ScheduledSGB",
+          "label": "Anytime clip=0.5",
+          "parameters": {},
+          "tuning": "gradient_anytime",
+          "clip": 0.5
+        },
+        {
+          "policy": "SGB",
+          "label": "Paper formula horizon",
+          "parameters": {},
+          "tuning": "gradient_horizon",
+          "schedule_convention": "paper"
+        },
+        {
+          "policy": "ScheduledSGB",
+          "label": "Paper formula anytime clip=.1",
+          "parameters": {},
+          "tuning": "gradient_anytime",
+          "clip": 0.1,
+          "schedule_convention": "paper"
+        }
+      ],
+      "notes": "Figure/notebook schedules use sqrt(log(e+t)/(1+t)) for K=2 and include K in the numerator for K=5. The appendix bullet formula includes K for all cases; both two-arm conventions are shown explicitly."
+    },
+    {
+      "id": "scheduled-five-arm-gap-.25",
+      "locator": "Appendix G.1 Figures 3\u20134",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.25
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.1",
+          "parameters": {
+            "eta": 0.1
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "Horizon tuning",
+          "parameters": {},
+          "tuning": "gradient_horizon"
+        },
+        {
+          "policy": "ScheduledSGB",
+          "label": "Anytime clip=0.1",
+          "parameters": {},
+          "tuning": "gradient_anytime",
+          "clip": 0.1
+        },
+        {
+          "policy": "ScheduledSGB",
+          "label": "Anytime clip=0.5",
+          "parameters": {},
+          "tuning": "gradient_anytime",
+          "clip": 0.5
+        }
+      ],
+      "notes": "Figure/notebook schedules use sqrt(log(e+t)/(1+t)) for K=2 and include K in the numerator for K=5. The appendix bullet formula includes K for all cases; both two-arm conventions are shown explicitly."
+    },
+    {
+      "id": "policy-comparison-1",
+      "locator": "Appendix G.2 Figures 5",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.1
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "SGB",
+          "parameters": {
+            "eta": 0.04
+          }
+        },
+        {
+          "policy": "UCB",
+          "label": "UCB",
+          "parameters": {
+            "exploration": 1
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "AffineDivergence",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "RademacherThompsonSampling",
+          "label": "TS",
+          "parameters": {}
+        },
+        {
+          "policy": "SAMBA",
+          "label": "SAMBA",
+          "parameters": {
+            "alpha": 0.05,
+            "reward_transform": {
+              "component": "AffineReward",
+              "parameters": {
+                "scale": 0.5,
+                "offset": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "SAMBA uses alpha=gap/2 per paper prose; a notebook instead divides this value by (1-gap/2)."
+    },
+    {
+      "id": "policy-comparison-2",
+      "locator": "Appendix G.2 Figures 5",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.5
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.5
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.3
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.5
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "SGB",
+          "parameters": {
+            "eta": 0.04
+          }
+        },
+        {
+          "policy": "UCB",
+          "label": "UCB",
+          "parameters": {
+            "exploration": 1
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "AffineDivergence",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "RademacherThompsonSampling",
+          "label": "TS",
+          "parameters": {}
+        },
+        {
+          "policy": "SAMBA",
+          "label": "SAMBA",
+          "parameters": {
+            "alpha": 0.1,
+            "reward_transform": {
+              "component": "AffineReward",
+              "parameters": {
+                "scale": 0.5,
+                "offset": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "SAMBA uses alpha=gap/2 per paper prose; a notebook instead divides this value by (1-gap/2)."
+    },
+    {
+      "id": "policy-comparison-3",
+      "locator": "Appendix G.2 Figures 6",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.95
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.9
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.9
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.85
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.8
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "SGB",
+          "parameters": {
+            "eta": 0.019999999999999973
+          }
+        },
+        {
+          "policy": "UCB",
+          "label": "UCB",
+          "parameters": {
+            "exploration": 1
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "AffineDivergence",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "RademacherThompsonSampling",
+          "label": "TS",
+          "parameters": {}
+        },
+        {
+          "policy": "SAMBA",
+          "label": "SAMBA",
+          "parameters": {
+            "alpha": 0.024999999999999967,
+            "reward_transform": {
+              "component": "AffineReward",
+              "parameters": {
+                "scale": 0.5,
+                "offset": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "SAMBA uses alpha=gap/2 per paper prose; a notebook instead divides this value by (1-gap/2)."
+    },
+    {
+      "id": "policy-comparison-4",
+      "locator": "Appendix G.2 Figures 6",
+      "paper_horizon": 10000,
+      "paper_runs": 5000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.9
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.96
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.92
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.92
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "SGB",
+          "parameters": {
+            "eta": 0.019999999999999962
+          }
+        },
+        {
+          "policy": "UCB",
+          "label": "UCB",
+          "parameters": {
+            "exploration": 1
+          }
+        },
+        {
+          "policy": "MED",
+          "label": "MED",
+          "parameters": {
+            "divergence": {
+              "component": "AffineDivergence",
+              "parameters": {}
+            }
+          }
+        },
+        {
+          "policy": "RademacherThompsonSampling",
+          "label": "TS",
+          "parameters": {}
+        },
+        {
+          "policy": "SAMBA",
+          "label": "SAMBA",
+          "parameters": {
+            "alpha": 0.019999999999999962,
+            "reward_transform": {
+              "component": "AffineReward",
+              "parameters": {
+                "scale": 0.5,
+                "offset": 0.5
+              }
+            }
+          }
+        }
+      ],
+      "notes": "SAMBA uses alpha=gap/2 per paper prose; a notebook instead divides this value by (1-gap/2)."
+    },
+    {
+      "id": "asymptotic-slope-1",
+      "locator": "Appendix G.3 Figures 7",
+      "paper_horizon": 100000,
+      "paper_runs": 1000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.25
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.05",
+          "parameters": {
+            "eta": 0.05
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.1",
+          "parameters": {
+            "eta": 0.1
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.2",
+          "parameters": {
+            "eta": 0.2
+          }
+        }
+      ],
+      "notes": "Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve."
+    },
+    {
+      "id": "asymptotic-slope-2",
+      "locator": "Appendix G.3 Figures 8",
+      "paper_horizon": 100000,
+      "paper_runs": 1000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.4
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.4
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.4
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.05",
+          "parameters": {
+            "eta": 0.05
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.1",
+          "parameters": {
+            "eta": 0.1
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.2",
+          "parameters": {
+            "eta": 0.2
+          }
+        }
+      ],
+      "notes": "Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve."
+    },
+    {
+      "id": "asymptotic-slope-3",
+      "locator": "Appendix G.3 Figures 8",
+      "paper_horizon": 100000,
+      "paper_runs": 1000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.9
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.65
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -1.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -1.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -1.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.025",
+          "parameters": {
+            "eta": 0.025
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.05",
+          "parameters": {
+            "eta": 0.05
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.1",
+          "parameters": {
+            "eta": 0.1
+          }
+        }
+      ],
+      "notes": "Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve."
+    },
+    {
+      "id": "asymptotic-slope-4",
+      "locator": "Appendix G.3 Figures 9",
+      "paper_horizon": 100000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.5
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.2
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.2
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.2
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.2
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.2
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.0166667",
+          "parameters": {
+            "eta": 0.016666666666666666
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.0333333",
+          "parameters": {
+            "eta": 0.03333333333333333
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.0666667",
+          "parameters": {
+            "eta": 0.06666666666666667
+          }
+        }
+      ],
+      "notes": "Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve."
+    },
+    {
+      "id": "asymptotic-slope-5",
+      "locator": "Appendix G.3 Figures 9",
+      "paper_horizon": 100000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.4
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.4
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.4
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.5
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.5
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.5
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.6
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.6
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.8
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.8
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": -0.8
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "eta=0.0166667",
+          "parameters": {
+            "eta": 0.016666666666666666
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.0333333",
+          "parameters": {
+            "eta": 0.03333333333333333
+          }
+        },
+        {
+          "policy": "SGB",
+          "label": "eta=0.0666667",
+          "parameters": {
+            "eta": 0.06666666666666667
+          }
+        }
+      ],
+      "notes": "Asymptotic slope checks are untested under a short review horizon; no logarithmic/polynomial regime claim is inferred from a smoke curve."
+    },
+    {
+      "id": "samba-moments-1",
+      "locator": "Appendix G.4 Figures 10",
+      "paper_horizon": 20000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.6
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "SGB",
+          "parameters": {
+            "eta": 0.05
+          }
+        },
+        {
+          "policy": "SAMBA",
+          "label": "SAMBA",
+          "parameters": {
+            "alpha": 0.1
+          }
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "samba-moments-2",
+      "locator": "Appendix G.4 Figures 10",
+      "paper_horizon": 20000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.1
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.4
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "SGB",
+          "parameters": {
+            "eta": 0.15
+          }
+        },
+        {
+          "policy": "SAMBA",
+          "label": "SAMBA",
+          "parameters": {
+            "alpha": 0.3
+          }
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "samba-moments-3",
+      "locator": "Appendix G.4 Figures 11",
+      "paper_horizon": 20000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.04
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "SGB",
+          "parameters": {
+            "eta": 0.2
+          }
+        },
+        {
+          "policy": "SAMBA",
+          "label": "SAMBA",
+          "parameters": {
+            "alpha": 0.2
+          }
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "samba-moments-4",
+      "locator": "Appendix G.4 Figures 11",
+      "paper_horizon": 20000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.1
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.09
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.09
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.08
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.08
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.08
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "SGB",
+          "parameters": {
+            "eta": 0.02
+          }
+        },
+        {
+          "policy": "SAMBA",
+          "label": "SAMBA",
+          "parameters": {
+            "alpha": 0.1
+          }
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "samba-moments-5",
+      "locator": "Appendix G.4 Figures 12",
+      "paper_horizon": 20000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.05
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.03
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "SGB",
+          "parameters": {
+            "eta": 0.08
+          }
+        },
+        {
+          "policy": "SAMBA",
+          "label": "SAMBA",
+          "parameters": {
+            "alpha": 0.4
+          }
+        },
+        {
+          "policy": "BernoulliThompsonSampling",
+          "label": "TS",
+          "parameters": {
+            "star": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-versus-rademacher",
+      "locator": "Appendix G.5 Figure 13",
+      "paper_horizon": 10000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.2
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          },
+          {
+            "distribution": "Rademacher",
+            "parameters": {
+              "mean": 0.0
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "Rademacher eta=.08",
+          "parameters": {
+            "eta": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "bernoulli-versus-rademacher-bernoulli",
+      "locator": "Appendix G.5 Figure 13",
+      "paper_horizon": 10000,
+      "paper_runs": 10000,
+      "problem": {
+        "arms": [
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.6
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          },
+          {
+            "distribution": "Bernoulli",
+            "parameters": {
+              "p": 0.5
+            }
+          }
+        ]
+      },
+      "policies": [
+        {
+          "policy": "SGB",
+          "label": "Bernoulli eta=.04",
+          "parameters": {
+            "eta": 0.04
+          }
+        }
+      ]
+    }
+  ],
+  "illustrations": []
+}

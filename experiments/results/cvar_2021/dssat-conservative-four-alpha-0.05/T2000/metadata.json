@@ -1,0 +1,606 @@
+{
+  "case": {
+    "id": "dssat-conservative-four-alpha-0.05",
+    "locator": "Section 4.2 Tables 3\u20134 / Figures 1\u20132; Appendix G.2 Tables 15\u201318 / Figures 10\u201317",
+    "paper_horizon": 10000,
+    "paper_runs": 1040,
+    "problem": {
+      "dataset": "cvar-dssat",
+      "objective": "cvar",
+      "alpha": 0.05,
+      "n_arms": 4,
+      "arm_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "upper_bound": 30000
+    },
+    "policies": [
+      {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.05,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 30000
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB unclipped",
+        "parameters": {
+          "alpha": 0.05,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 30000
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.05,
+          "anchor": 30000,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 30000
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.05,
+          "horizon": 10000,
+          "clip_cdf": true,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 30000
+            }
+          }
+        }
+      }
+    ],
+    "notes": "Original untransformed crop sample: all seven means and CVaRs match published rounded values. Rewards and regret are in kg/ha; paper tables in t/ha require division by 1000. Known upper bound 30000 kg/ha. The primary CVaR-UCB algorithm clips the CDF band at zero. Retain the unclipped companion-code convention as a separate diagnostic baseline; do not identify their results."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "0e3aaab94dd24c1c89453a843b4432dbb4c0d5c2c38a626a21193f98d3d0e18c",
+  "fingerprint": "b0360b82edfef17e91c57928da95b99dbbd17ac19dfa470f0f69d5261bf45aa8",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "U-UCB",
+      "recipe": {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.05,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 30000
+            }
+          }
+        }
+      },
+      "index": 0,
+      "runner_sha256": "6ea51d70b967be3010f97013a3e9a8c38ac3b5e4d499ec6d681f81bf6f2cbe0a",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 638446.8309631957,
+          "std": 498.080111654974,
+          "se": 49.808011165497405
+        },
+        "cumulative_reward": {
+          "mean": 6748900.65,
+          "std": 67169.23482320496,
+          "se": 6716.923482320495
+        },
+        "elapsed_seconds": {
+          "mean": 1.555273031960678,
+          "std": 0.3841713291027266,
+          "se": 0.03841713291027266
+        },
+        "running_maximum": {
+          "mean": 8329.0,
+          "std": 268.2511261237624,
+          "se": 26.825112612376238
+        },
+        "pull_counts": {
+          "mean": [
+            497.02,
+            497.82,
+            500.96,
+            504.2
+          ],
+          "std": [
+            0.619220755009345,
+            0.7300200633744891,
+            1.0910100963341396,
+            1.1976407785072416
+          ],
+          "se": [
+            0.0619220755009345,
+            0.07300200633744891,
+            0.10910100963341396,
+            0.11976407785072415
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 504.2,
+          "std": 1.1976407785072416,
+          "se": 0.11976407785072415
+        }
+      },
+      "reference_checks": [],
+      "reused_from": {
+        "fingerprint": "aa0a43b668347fa76ba43ff017ecd38d3b5d6cb6453e97e3ae5008fbaf22bd24",
+        "policy_index": 0,
+        "reason": "Same problem, policy parameters and seeds. Preserve the unclipped CVaR-UCB batch under its explicit diagnostic label; add the primary clipped algorithm as a new policy batch with the same paired seeds."
+      }
+    },
+    {
+      "label": "CVaR-UCB unclipped",
+      "recipe": {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB unclipped",
+        "parameters": {
+          "alpha": 0.05,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 30000
+            }
+          }
+        }
+      },
+      "index": 1,
+      "runner_sha256": "6ea51d70b967be3010f97013a3e9a8c38ac3b5e4d499ec6d681f81bf6f2cbe0a",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 366879.1175392062,
+          "std": 35214.23647118639,
+          "se": 3521.423647118639
+        },
+        "cumulative_reward": {
+          "mean": 7000686.55,
+          "std": 67206.36286275207,
+          "se": 6720.636286275207
+        },
+        "elapsed_seconds": {
+          "mean": 1.0130117616508505,
+          "std": 0.23253925232086686,
+          "se": 0.023253925232086685
+        },
+        "running_maximum": {
+          "mean": 8071.75,
+          "std": 299.8285494927211,
+          "se": 29.98285494927211
+        },
+        "pull_counts": {
+          "mean": [
+            184.97,
+            269.27,
+            536.4,
+            1009.36
+          ],
+          "std": [
+            38.18758987160647,
+            49.73238584685237,
+            68.8881394550307,
+            89.98816083746291
+          ],
+          "se": [
+            3.818758987160647,
+            4.9732385846852365,
+            6.8888139455030695,
+            8.998816083746291
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1009.36,
+          "std": 89.98816083746291,
+          "se": 8.998816083746291
+        }
+      },
+      "reference_checks": [],
+      "reused_from": {
+        "fingerprint": "aa0a43b668347fa76ba43ff017ecd38d3b5d6cb6453e97e3ae5008fbaf22bd24",
+        "policy_index": 1,
+        "reason": "Same problem, policy parameters and seeds. Preserve the unclipped CVaR-UCB batch under its explicit diagnostic label; add the primary clipped algorithm as a new policy batch with the same paired seeds."
+      }
+    },
+    {
+      "label": "B-CVTS",
+      "recipe": {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.05,
+          "anchor": 30000,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 30000
+            }
+          }
+        }
+      },
+      "index": 2,
+      "runner_sha256": "6ea51d70b967be3010f97013a3e9a8c38ac3b5e4d499ec6d681f81bf6f2cbe0a",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 124942.02045400073,
+          "std": 68245.60235468337,
+          "se": 6824.560235468338
+        },
+        "cumulative_reward": {
+          "mean": 7124450.59,
+          "std": 64386.21179048502,
+          "se": 6438.621179048501
+        },
+        "elapsed_seconds": {
+          "mean": 1.7549977287296497,
+          "std": 0.41258057469526277,
+          "se": 0.04125805746952628
+        },
+        "running_maximum": {
+          "mean": 7818.21,
+          "std": 332.62747370388126,
+          "se": 33.26274737038813
+        },
+        "pull_counts": {
+          "mean": [
+            47.72,
+            81.4,
+            235.57,
+            1635.31
+          ],
+          "std": [
+            33.497197229353716,
+            59.58441935861278,
+            197.14001869153046,
+            225.80252814610316
+          ],
+          "se": [
+            3.3497197229353715,
+            5.958441935861278,
+            19.714001869153044,
+            22.580252814610315
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1635.31,
+          "std": 225.80252814610316,
+          "se": 22.580252814610315
+        }
+      },
+      "reference_checks": [],
+      "reused_from": {
+        "fingerprint": "aa0a43b668347fa76ba43ff017ecd38d3b5d6cb6453e97e3ae5008fbaf22bd24",
+        "policy_index": 2,
+        "reason": "Same problem, policy parameters and seeds. Preserve the unclipped CVaR-UCB batch under its explicit diagnostic label; add the primary clipped algorithm as a new policy batch with the same paired seeds."
+      }
+    },
+    {
+      "label": "CVaR-UCB",
+      "recipe": {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.05,
+          "horizon": 10000,
+          "clip_cdf": true,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 30000
+            }
+          }
+        }
+      },
+      "index": 3,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 255781.37179240363,
+          "std": 35232.83560077852,
+          "se": 3523.2835600778517
+        },
+        "cumulative_reward": {
+          "mean": 7078637.1,
+          "std": 59384.807224073775,
+          "se": 5938.4807224073775
+        },
+        "elapsed_seconds": {
+          "mean": 1.1963139180504367,
+          "std": 0.20602412267911502,
+          "se": 0.020602412267911503
+        },
+        "running_maximum": {
+          "mean": 7979.46,
+          "std": 285.8167958816991,
+          "se": 28.58167958816991
+        },
+        "pull_counts": {
+          "mean": [
+            100.16,
+            172.29,
+            465.91,
+            1261.64
+          ],
+          "std": [
+            29.83480443300333,
+            47.819377121443445,
+            105.62809687050527,
+            111.43268294482917
+          ],
+          "se": [
+            2.983480443300333,
+            4.7819377121443445,
+            10.562809687050528,
+            11.143268294482917
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1261.64,
+          "std": 111.43268294482917,
+          "se": 11.143268294482917
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "87020edb2df536a1d04fc6bbb1101d5e502976d85865ce9909f7edac6d1a9ba4",
+  "provenance": "Preserved all three completed batches exactly; only the unclipped CVaR-UCB display label changed. Primary clipped CVaR-UCB is a new fourth policy. Numeric archive is unchanged before resumption.",
+  "resumed_with": [
+    "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9"
+  ]
+}

@@ -1,0 +1,956 @@
+{
+  "case": {
+    "id": "exponential-5",
+    "locator": "Appendix A.2; Tables 9\u201310",
+    "paper_horizon": 20000,
+    "paper_runs": 5000,
+    "problem": {
+      "arms": [
+        {
+          "distribution": "Exponential",
+          "parameters": {
+            "scale": 0.4
+          }
+        },
+        {
+          "distribution": "Exponential",
+          "parameters": {
+            "scale": 0.3
+          }
+        },
+        {
+          "distribution": "Exponential",
+          "parameters": {
+            "scale": 0.2
+          }
+        },
+        {
+          "distribution": "Exponential",
+          "parameters": {
+            "scale": 0.1
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "ExponentialThompsonSampling",
+        "label": "TS",
+        "parameters": {
+          "star": false
+        }
+      },
+      {
+        "policy": "IMED",
+        "label": "IMED",
+        "parameters": {
+          "divergence": {
+            "component": "ExponentialKL",
+            "parameters": {}
+          }
+        }
+      },
+      {
+        "policy": "BESA",
+        "label": "BESA",
+        "parameters": {}
+      },
+      {
+        "policy": "SSMC",
+        "label": "SSMC",
+        "parameters": {}
+      },
+      {
+        "policy": "RBSDA",
+        "label": "RB-SDA",
+        "parameters": {}
+      },
+      {
+        "policy": "WRSDA",
+        "label": "WR-SDA",
+        "parameters": {}
+      },
+      {
+        "policy": "LBSDA",
+        "label": "LB-SDA",
+        "parameters": {}
+      },
+      {
+        "policy": "LDSSDA",
+        "label": "LDS-SDA",
+        "parameters": {}
+      }
+    ],
+    "notes": "sqrt(log(1+round)) forced exploration when enabled; the +1 convention is explicit.",
+    "references": [
+      {
+        "policy": "TS",
+        "horizon": 20000,
+        "mean": 25.6,
+        "std": 51.2,
+        "runs": 5000,
+        "locator": "Table 9"
+      },
+      {
+        "policy": "IMED",
+        "horizon": 20000,
+        "mean": 24,
+        "std": 33.6,
+        "runs": 5000,
+        "locator": "Table 9"
+      },
+      {
+        "policy": "BESA",
+        "horizon": 20000,
+        "mean": 55.7,
+        "std": 219.9,
+        "runs": 5000,
+        "locator": "Table 9"
+      },
+      {
+        "policy": "SSMC",
+        "horizon": 20000,
+        "mean": 25.6,
+        "std": 23.4,
+        "runs": 5000,
+        "locator": "Table 9"
+      },
+      {
+        "policy": "RB-SDA",
+        "horizon": 20000,
+        "mean": 25.5,
+        "std": 46.7,
+        "runs": 5000,
+        "locator": "Table 9"
+      },
+      {
+        "policy": "WR-SDA",
+        "horizon": 20000,
+        "mean": 25,
+        "std": 24,
+        "runs": 5000,
+        "locator": "Table 9"
+      },
+      {
+        "policy": "LB-SDA",
+        "horizon": 20000,
+        "mean": 26.5,
+        "std": 36.8,
+        "runs": 5000,
+        "locator": "Table 9"
+      },
+      {
+        "policy": "LDS-SDA",
+        "horizon": 20000,
+        "mean": 24.7,
+        "std": 37.6,
+        "runs": 5000,
+        "locator": "Table 9"
+      }
+    ]
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "3018816229555ec19e7c0342613ecc63aa17dcf22ef4cbbf01f3d29410e39d9f",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "TS",
+      "recipe": {
+        "policy": "ExponentialThompsonSampling",
+        "label": "TS",
+        "parameters": {
+          "star": false
+        }
+      },
+      "index": 0,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 19.127999999999936,
+          "std": 22.20902119009735,
+          "se": 2.220902119009735
+        },
+        "cumulative_reward": {
+          "mean": 782.3389327105073,
+          "std": 31.35509197635266,
+          "se": 3.1355091976352663
+        },
+        "elapsed_seconds": {
+          "mean": 0.8350034290006443,
+          "std": 0.3237322585286266,
+          "se": 0.03237322585286266
+        },
+        "running_maximum": {
+          "mean": 3.2353069933104455,
+          "std": 0.496893003111776,
+          "se": 0.049689300311177596
+        },
+        "pull_counts": {
+          "mean": [
+            1849.89,
+            117.79,
+            23.47,
+            8.85
+          ],
+          "std": [
+            215.24835995808763,
+            209.29522404508137,
+            13.225667575902655,
+            3.343544964449099
+          ],
+          "se": [
+            21.524835995808765,
+            20.929522404508138,
+            1.3225667575902655,
+            0.3343544964449099
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1849.89,
+          "std": 215.24835995808763,
+          "se": 21.524835995808765
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "TS",
+          "horizon": 20000,
+          "mean": 25.6,
+          "std": 51.2,
+          "runs": 5000,
+          "locator": "Table 9",
+          "status": "not_comparable_horizon"
+        }
+      ]
+    },
+    {
+      "label": "IMED",
+      "recipe": {
+        "policy": "IMED",
+        "label": "IMED",
+        "parameters": {
+          "divergence": {
+            "component": "ExponentialKL",
+            "parameters": {}
+          }
+        }
+      },
+      "index": 1,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 17.34599999999999,
+          "std": 13.06976169281854,
+          "se": 1.306976169281854
+        },
+        "cumulative_reward": {
+          "mean": 783.9260969368067,
+          "std": 22.21063320153689,
+          "se": 2.221063320153689
+        },
+        "elapsed_seconds": {
+          "mean": 0.9805791037497693,
+          "std": 0.3320022122731179,
+          "se": 0.03320022122731179
+        },
+        "running_maximum": {
+          "mean": 3.2362774815608417,
+          "std": 0.505363025092869,
+          "se": 0.0505363025092869
+        },
+        "pull_counts": {
+          "mean": [
+            1867.71,
+            100.19,
+            23.03,
+            9.07
+          ],
+          "std": [
+            128.7521536546363,
+            128.43476471687404,
+            11.151350871648974,
+            3.09530436159501
+          ],
+          "se": [
+            12.875215365463628,
+            12.843476471687405,
+            1.1151350871648975,
+            0.309530436159501
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1867.71,
+          "std": 128.7521536546363,
+          "se": 12.875215365463628
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "IMED",
+          "horizon": 20000,
+          "mean": 24,
+          "std": 33.6,
+          "runs": 5000,
+          "locator": "Table 9",
+          "status": "not_comparable_horizon"
+        }
+      ]
+    },
+    {
+      "label": "BESA",
+      "recipe": {
+        "policy": "BESA",
+        "label": "BESA",
+        "parameters": {}
+      },
+      "index": 2,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 23.29199999999971,
+          "std": 40.034216880213975,
+          "se": 4.0034216880213975
+        },
+        "cumulative_reward": {
+          "mean": 778.3573665140757,
+          "std": 44.13613062604101,
+          "se": 4.413613062604101
+        },
+        "elapsed_seconds": {
+          "mean": 3.2621554557596393,
+          "std": 1.0889975845331246,
+          "se": 0.10889975845331246
+        },
+        "running_maximum": {
+          "mean": 3.2097348773155976,
+          "std": 0.5126286282113814,
+          "se": 0.05126286282113814
+        },
+        "pull_counts": {
+          "mean": [
+            1798.25,
+            176.6,
+            19.13,
+            6.02
+          ],
+          "std": [
+            392.1251958136829,
+            386.1046594911905,
+            17.571588063425203,
+            3.795212294936393
+          ],
+          "se": [
+            39.21251958136829,
+            38.610465949119046,
+            1.7571588063425203,
+            0.3795212294936393
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1798.25,
+          "std": 392.1251958136829,
+          "se": 39.21251958136829
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "BESA",
+          "horizon": 20000,
+          "mean": 55.7,
+          "std": 219.9,
+          "runs": 5000,
+          "locator": "Table 9",
+          "status": "not_comparable_horizon"
+        }
+      ]
+    },
+    {
+      "label": "SSMC",
+      "recipe": {
+        "policy": "SSMC",
+        "label": "SSMC",
+        "parameters": {}
+      },
+      "index": 3,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 17.987999999999925,
+          "std": 19.705397301964148,
+          "se": 1.9705397301964147
+        },
+        "cumulative_reward": {
+          "mean": 783.5517940832755,
+          "std": 29.165293110594853,
+          "se": 2.9165293110594854
+        },
+        "elapsed_seconds": {
+          "mean": 1.7205233526596566,
+          "std": 0.5497141289126323,
+          "se": 0.05497141289126323
+        },
+        "running_maximum": {
+          "mean": 3.2454218682286835,
+          "std": 0.48956525372169424,
+          "se": 0.04895652537216942
+        },
+        "pull_counts": {
+          "mean": [
+            1861.01,
+            107.0,
+            23.09,
+            8.9
+          ],
+          "std": [
+            194.77370941373957,
+            193.79922965311656,
+            11.962985843970152,
+            3.37698688242054
+          ],
+          "se": [
+            19.477370941373955,
+            19.379922965311657,
+            1.1962985843970153,
+            0.33769868824205396
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1861.01,
+          "std": 194.77370941373957,
+          "se": 19.477370941373955
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "SSMC",
+          "horizon": 20000,
+          "mean": 25.6,
+          "std": 23.4,
+          "runs": 5000,
+          "locator": "Table 9",
+          "status": "not_comparable_horizon"
+        }
+      ]
+    },
+    {
+      "label": "RB-SDA",
+      "recipe": {
+        "policy": "RBSDA",
+        "label": "RB-SDA",
+        "parameters": {}
+      },
+      "index": 4,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 19.767999999999862,
+          "std": 28.111598957717685,
+          "se": 2.8111598957717687
+        },
+        "cumulative_reward": {
+          "mean": 781.9160492728562,
+          "std": 34.277192294735954,
+          "se": 3.4277192294735954
+        },
+        "elapsed_seconds": {
+          "mean": 1.1305188170100156,
+          "std": 0.380689767755562,
+          "se": 0.0380689767755562
+        },
+        "running_maximum": {
+          "mean": 3.2447761334306517,
+          "std": 0.4999149002070405,
+          "se": 0.04999149002070405
+        },
+        "pull_counts": {
+          "mean": [
+            1838.33,
+            133.28,
+            20.77,
+            7.62
+          ],
+          "std": [
+            273.74389177263527,
+            268.0846044656708,
+            12.806134104680876,
+            3.326599258441364
+          ],
+          "se": [
+            27.374389177263527,
+            26.80846044656708,
+            1.2806134104680875,
+            0.3326599258441364
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1838.33,
+          "std": 273.74389177263527,
+          "se": 27.374389177263527
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "RB-SDA",
+          "horizon": 20000,
+          "mean": 25.5,
+          "std": 46.7,
+          "runs": 5000,
+          "locator": "Table 9",
+          "status": "not_comparable_horizon"
+        }
+      ]
+    },
+    {
+      "label": "WR-SDA",
+      "recipe": {
+        "policy": "WRSDA",
+        "label": "WR-SDA",
+        "parameters": {}
+      },
+      "index": 5,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 21.53699999999985,
+          "std": 28.658915988859775,
+          "se": 2.8658915988859777
+        },
+        "cumulative_reward": {
+          "mean": 780.0417892377878,
+          "std": 33.68092160887442,
+          "se": 3.368092160887442
+        },
+        "elapsed_seconds": {
+          "mean": 3.4063997626308993,
+          "std": 1.1493017950807232,
+          "se": 0.11493017950807231
+        },
+        "running_maximum": {
+          "mean": 3.240004879909784,
+          "std": 0.5115182728292985,
+          "se": 0.05115182728292985
+        },
+        "pull_counts": {
+          "mean": [
+            1823.58,
+            146.42,
+            21.05,
+            8.95
+          ],
+          "std": [
+            284.1782119755422,
+            283.4345337983622,
+            12.900062641771015,
+            3.90124300315899
+          ],
+          "se": [
+            28.41782119755422,
+            28.343453379836223,
+            1.2900062641771015,
+            0.390124300315899
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1823.58,
+          "std": 284.1782119755422,
+          "se": 28.41782119755422
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "WR-SDA",
+          "horizon": 20000,
+          "mean": 25,
+          "std": 24,
+          "runs": 5000,
+          "locator": "Table 9",
+          "status": "not_comparable_horizon"
+        }
+      ]
+    },
+    {
+      "label": "LB-SDA",
+      "recipe": {
+        "policy": "LBSDA",
+        "label": "LB-SDA",
+        "parameters": {}
+      },
+      "index": 6,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 16.970999999999993,
+          "std": 11.940223971301695,
+          "se": 1.1940223971301696
+        },
+        "cumulative_reward": {
+          "mean": 784.4743798104932,
+          "std": 22.831916003827697,
+          "se": 2.2831916003827697
+        },
+        "elapsed_seconds": {
+          "mean": 0.9625470634298108,
+          "std": 0.32368640339141547,
+          "se": 0.032368640339141545
+        },
+        "running_maximum": {
+          "mean": 3.2510839301618017,
+          "std": 0.49144990509441333,
+          "se": 0.049144990509441336
+        },
+        "pull_counts": {
+          "mean": [
+            1872.48,
+            93.96,
+            24.93,
+            8.63
+          ],
+          "std": [
+            113.71863914455221,
+            110.45515749923955,
+            13.713706923212179,
+            3.841966562934542
+          ],
+          "se": [
+            11.371863914455222,
+            11.045515749923954,
+            1.3713706923212179,
+            0.3841966562934542
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1872.48,
+          "std": 113.71863914455221,
+          "se": 11.371863914455222
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "LB-SDA",
+          "horizon": 20000,
+          "mean": 26.5,
+          "std": 36.8,
+          "runs": 5000,
+          "locator": "Table 9",
+          "status": "not_comparable_horizon"
+        }
+      ]
+    },
+    {
+      "label": "LDS-SDA",
+      "recipe": {
+        "policy": "LDSSDA",
+        "label": "LDS-SDA",
+        "parameters": {}
+      },
+      "index": 7,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 19.25799999999994,
+          "std": 19.787845366345824,
+          "se": 1.9787845366345824
+        },
+        "cumulative_reward": {
+          "mean": 782.1209843452474,
+          "std": 26.219133677463997,
+          "se": 2.6219133677463997
+        },
+        "elapsed_seconds": {
+          "mean": 1.855027020789712,
+          "std": 0.5991617650912958,
+          "se": 0.05991617650912958
+        },
+        "running_maximum": {
+          "mean": 3.2482405093378492,
+          "std": 0.497958478303769,
+          "se": 0.049795847830376896
+        },
+        "pull_counts": {
+          "mean": [
+            1846.13,
+            123.04,
+            22.95,
+            7.88
+          ],
+          "std": [
+            195.38543389356786,
+            194.16820366149372,
+            17.29563207543711,
+            3.4297568898148345
+          ],
+          "se": [
+            19.538543389356786,
+            19.416820366149373,
+            1.7295632075437108,
+            0.34297568898148345
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1846.13,
+          "std": 195.38543389356786,
+          "se": 19.538543389356786
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "LDS-SDA",
+          "horizon": 20000,
+          "mean": 24.7,
+          "std": 37.6,
+          "runs": 5000,
+          "locator": "Table 9",
+          "status": "not_comparable_horizon"
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "bfd0cabc23e33519f02fd0bf4e508cfa524fa221a10fe6c2304b63ea3da591a7"
+}

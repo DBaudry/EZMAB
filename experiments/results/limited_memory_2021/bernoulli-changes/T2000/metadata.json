@@ -1,0 +1,818 @@
+{
+  "case": {
+    "id": "bernoulli-changes",
+    "locator": "Section 5 Figures 2/4",
+    "paper_horizon": 10000,
+    "paper_runs": 2000,
+    "problem": {
+      "kind": "piecewise",
+      "segments": [
+        {
+          "start": 0,
+          "arms": [
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.5
+              }
+            },
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.3
+              }
+            },
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.4
+              }
+            }
+          ]
+        },
+        {
+          "start": 0.3,
+          "arms": [
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.3
+              }
+            },
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.7
+              }
+            },
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.2
+              }
+            }
+          ]
+        },
+        {
+          "start": 0.5,
+          "arms": [
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.5
+              }
+            },
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.3
+              }
+            },
+            {
+              "distribution": "Bernoulli",
+              "parameters": {
+                "p": 0.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "SlidingWindowSDA",
+        "label": "SW-LB-SDA",
+        "parameters": {},
+        "tuning": "nonstationary"
+      },
+      {
+        "policy": "SlidingWindowThompsonSampling",
+        "label": "SlidingWindowThompsonSampling",
+        "parameters": {
+          "posterior": {
+            "component": "BetaBernoulliPosterior",
+            "parameters": {}
+          }
+        },
+        "tuning": "nonstationary"
+      },
+      {
+        "policy": "DiscountedThompsonSampling",
+        "label": "DiscountedThompsonSampling",
+        "parameters": {
+          "posterior": {
+            "component": "BetaBernoulliPosterior",
+            "parameters": {}
+          }
+        },
+        "tuning": "nonstationary"
+      },
+      {
+        "policy": "SlidingWindowKLUCB",
+        "label": "SlidingWindowKLUCB",
+        "parameters": {},
+        "tuning": "nonstationary",
+        "scale": 1
+      },
+      {
+        "policy": "DiscountedKLUCB",
+        "label": "DiscountedKLUCB",
+        "parameters": {},
+        "tuning": "nonstationary",
+        "scale": 1
+      },
+      {
+        "policy": "CUSUMUCB",
+        "label": "CUSUMUCB",
+        "parameters": {},
+        "tuning": "nonstationary"
+      },
+      {
+        "policy": "MonitoredUCB",
+        "label": "MonitoredUCB",
+        "parameters": {},
+        "tuning": "nonstationary"
+      },
+      {
+        "policy": "EXP3S",
+        "label": "EXP3S",
+        "parameters": {},
+        "tuning": "nonstationary"
+      }
+    ],
+    "notes": "Change-point fractions rescale only in review mode. Paper text gives last sigma=.25; one notebook uses .5. This manifest follows the paper."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "b5212199e02a0f4ffeee75c2b3f42511bab444b7f18c5bd8bbf179bcc33e482b",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "SW-LB-SDA",
+      "recipe": {
+        "policy": "SlidingWindowSDA",
+        "label": "SW-LB-SDA",
+        "parameters": {},
+        "tuning": "nonstationary"
+      },
+      "index": 0,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 97.76599999999897,
+          "std": 19.35834442791744,
+          "se": 1.935834442791744
+        },
+        "cumulative_reward": {
+          "mean": 1079.59,
+          "std": 29.610636568297515,
+          "se": 2.9610636568297517
+        },
+        "elapsed_seconds": {
+          "mean": 0.4011403573503776,
+          "std": 0.11012753616326253,
+          "se": 0.011012753616326252
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            652.12,
+            494.7,
+            853.18
+          ],
+          "std": [
+            98.64765173038428,
+            36.321376959614625,
+            96.31538891274921
+          ],
+          "se": [
+            9.864765173038428,
+            3.6321376959614624,
+            9.631538891274921
+          ]
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "SlidingWindowThompsonSampling",
+      "recipe": {
+        "policy": "SlidingWindowThompsonSampling",
+        "label": "SlidingWindowThompsonSampling",
+        "parameters": {
+          "posterior": {
+            "component": "BetaBernoulliPosterior",
+            "parameters": {}
+          }
+        },
+        "tuning": "nonstationary"
+      },
+      "index": 1,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 104.30299999999873,
+          "std": 16.608093773454893,
+          "se": 1.6608093773454893
+        },
+        "cumulative_reward": {
+          "mean": 1070.72,
+          "std": 26.51589193771398,
+          "se": 2.651589193771398
+        },
+        "elapsed_seconds": {
+          "mean": 0.21737548076926033,
+          "std": 0.06548294296179161,
+          "se": 0.006548294296179161
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            647.66,
+            507.93,
+            844.41
+          ],
+          "std": [
+            100.22774268654564,
+            41.8009363869792,
+            98.5463122423445
+          ],
+          "se": [
+            10.022774268654564,
+            4.180093638697921,
+            9.85463122423445
+          ]
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "DiscountedThompsonSampling",
+      "recipe": {
+        "policy": "DiscountedThompsonSampling",
+        "label": "DiscountedThompsonSampling",
+        "parameters": {
+          "posterior": {
+            "component": "BetaBernoulliPosterior",
+            "parameters": {}
+          }
+        },
+        "tuning": "nonstationary"
+      },
+      "index": 2,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 109.37799999999861,
+          "std": 15.0941729341375,
+          "se": 1.50941729341375
+        },
+        "cumulative_reward": {
+          "mean": 1069.89,
+          "std": 23.77711955097619,
+          "se": 2.3777119550976193
+        },
+        "elapsed_seconds": {
+          "mean": 0.22253775098084588,
+          "std": 0.06354393257808999,
+          "se": 0.006354393257808999
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            639.79,
+            546.15,
+            814.06
+          ],
+          "std": [
+            90.52554692717767,
+            38.50550924769394,
+            92.43428678654566
+          ],
+          "se": [
+            9.052554692717766,
+            3.8505509247693936,
+            9.243428678654565
+          ]
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "SlidingWindowKLUCB",
+      "recipe": {
+        "policy": "SlidingWindowKLUCB",
+        "label": "SlidingWindowKLUCB",
+        "parameters": {},
+        "tuning": "nonstationary",
+        "scale": 1
+      },
+      "index": 3,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 109.85699999999852,
+          "std": 13.09732222612479,
+          "se": 1.309732222612479
+        },
+        "cumulative_reward": {
+          "mean": 1069.09,
+          "std": 24.453664698194356,
+          "se": 2.4453664698194357
+        },
+        "elapsed_seconds": {
+          "mean": 2.570226052269427,
+          "std": 0.49837126007765936,
+          "se": 0.049837126007765936
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            639.53,
+            534.2,
+            826.27
+          ],
+          "std": [
+            89.51501820839052,
+            44.69356946491465,
+            85.3634954979959
+          ],
+          "se": [
+            8.951501820839052,
+            4.469356946491465,
+            8.53634954979959
+          ]
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "DiscountedKLUCB",
+      "recipe": {
+        "policy": "DiscountedKLUCB",
+        "label": "DiscountedKLUCB",
+        "parameters": {},
+        "tuning": "nonstationary",
+        "scale": 1
+      },
+      "index": 4,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 110.65299999999861,
+          "std": 12.451598858837645,
+          "se": 1.2451598858837645
+        },
+        "cumulative_reward": {
+          "mean": 1067.16,
+          "std": 24.43780809824123,
+          "se": 2.443780809824123
+        },
+        "elapsed_seconds": {
+          "mean": 2.3770797538605986,
+          "std": 0.5552848262030885,
+          "se": 0.05552848262030885
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            633.94,
+            562.35,
+            803.71
+          ],
+          "std": [
+            81.17680168196534,
+            32.323295849053736,
+            75.3694328898753
+          ],
+          "se": [
+            8.117680168196534,
+            3.2323295849053735,
+            7.53694328898753
+          ]
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "CUSUMUCB",
+      "recipe": {
+        "policy": "CUSUMUCB",
+        "label": "CUSUMUCB",
+        "parameters": {},
+        "tuning": "nonstationary"
+      },
+      "index": 5,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 146.22599999999846,
+          "std": 45.52249886627746,
+          "se": 4.552249886627746
+        },
+        "cumulative_reward": {
+          "mean": 1031.38,
+          "std": 52.18939479715136,
+          "se": 5.218939479715136
+        },
+        "elapsed_seconds": {
+          "mean": 0.18025680007063782,
+          "std": 0.0362621519999979,
+          "se": 0.0036262151999997905
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            761.06,
+            513.84,
+            725.1
+          ],
+          "std": [
+            326.05703225483165,
+            85.99937984272522,
+            313.5543868858376
+          ],
+          "se": [
+            32.60570322548317,
+            8.599937984272522,
+            31.355438688583757
+          ]
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "MonitoredUCB",
+      "recipe": {
+        "policy": "MonitoredUCB",
+        "label": "MonitoredUCB",
+        "parameters": {},
+        "tuning": "nonstationary"
+      },
+      "index": 6,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 155.34199999999947,
+          "std": 23.636614210016365,
+          "se": 2.3636614210016367
+        },
+        "cumulative_reward": {
+          "mean": 1025.19,
+          "std": 32.73236899153465,
+          "se": 3.273236899153465
+        },
+        "elapsed_seconds": {
+          "mean": 0.22960192038997776,
+          "std": 0.027057516800641477,
+          "se": 0.0027057516800641475
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            532.32,
+            694.56,
+            773.12
+          ],
+          "std": [
+            116.63487705422656,
+            57.572496239370444,
+            124.52343741098083
+          ],
+          "se": [
+            11.663487705422657,
+            5.757249623937044,
+            12.452343741098083
+          ]
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "EXP3S",
+      "recipe": {
+        "policy": "EXP3S",
+        "label": "EXP3S",
+        "parameters": {},
+        "tuning": "nonstationary"
+      },
+      "index": 7,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 190.2000000000002,
+          "std": 23.836128253158787,
+          "se": 2.3836128253158786
+        },
+        "cumulative_reward": {
+          "mean": 990.3,
+          "std": 31.13330737783617,
+          "se": 3.1133307377836172
+        },
+        "elapsed_seconds": {
+          "mean": 0.23270573115965817,
+          "std": 0.07532565596394106,
+          "se": 0.007532565596394106
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            716.04,
+            543.8,
+            740.16
+          ],
+          "std": [
+            147.46401170277022,
+            64.3798701207736,
+            141.22449497094325
+          ],
+          "se": [
+            14.746401170277021,
+            6.43798701207736,
+            14.122449497094326
+          ]
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "1feb2319b2faf32fc6878c2de84fc1c64a0886bd01a58a5101544b70232b75ee"
+}

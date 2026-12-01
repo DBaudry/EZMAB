@@ -1,0 +1,3 @@
+policy,metric,coordinate,mean,std,se
+Suffix maxima,stored_values,0,8.11,2.696406137918777,0.2696406137918777
+Suffix maxima,harmonic_prediction,0,8.178368103610294,1.0711834781949522e-14,1.071183478194952e-15

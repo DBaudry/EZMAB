@@ -1,0 +1,519 @@
+{
+  "case": {
+    "id": "clipped-mixture-1-alpha-0.1",
+    "locator": "Appendix G.1.2; Table 9; Figure 9",
+    "paper_horizon": 10000,
+    "paper_runs": 5000,
+    "problem": {
+      "objective": "cvar",
+      "alpha": 0.1,
+      "arms": [
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.2,
+                  "scale": 0.1
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.5,
+                  "scale": 0.1
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0,
+                  "scale": 0.1
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 1,
+                  "scale": 0.1
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.1,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.1,
+          "anchor": 1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      }
+    ],
+    "notes": "Experiment 4 follows the paper modes; an early script instead includes (.4,.45)."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "af4fdbcd0348efa0a73f4c14220191373ed01d18604fd641bd873ab8d5e2a920",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "fingerprint": "e0f784e593d099b014287f844c60c2b1fe44da8a444530be52dce0015c5c2ec0",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "U-UCB",
+      "recipe": {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 0,
+      "status": "completed",
+      "execution": {
+        "n_jobs": 20,
+        "workers": 20,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 59.5266725582228,
+          "std": 0.4340670341327204,
+          "se": 0.04340670341327204
+        },
+        "cumulative_reward": {
+          "mean": 841.3234225696148,
+          "std": 16.71914796320643,
+          "se": 1.671914796320643
+        },
+        "elapsed_seconds": {
+          "mean": 1.1376818936201745,
+          "std": 0.34285081010544854,
+          "se": 0.03428508101054485
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            1073.62,
+            926.38
+          ],
+          "std": [
+            6.75514020520072,
+            6.755140205200717
+          ],
+          "se": [
+            0.675514020520072,
+            0.6755140205200717
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1073.62,
+          "std": 6.75514020520072,
+          "se": 0.675514020520072
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "CVaR-UCB",
+      "recipe": {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.1,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 1,
+      "status": "completed",
+      "execution": {
+        "n_jobs": 20,
+        "workers": 20,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 4.40098210616878,
+          "std": 1.3112170377762902,
+          "se": 0.13112170377762902
+        },
+        "cumulative_reward": {
+          "mean": 711.9504022299958,
+          "std": 10.066335285521811,
+          "se": 1.006633528552181
+        },
+        "elapsed_seconds": {
+          "mean": 0.8091083056996285,
+          "std": 0.24802693779696422,
+          "se": 0.024802693779696423
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            1931.51,
+            68.49
+          ],
+          "std": [
+            20.405730528060946,
+            20.405730528060943
+          ],
+          "se": [
+            2.040573052806095,
+            2.0405730528060944
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1931.51,
+          "std": 20.405730528060946,
+          "se": 2.040573052806095
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "B-CVTS",
+      "recipe": {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.1,
+          "anchor": 1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 2,
+      "status": "completed",
+      "execution": {
+        "n_jobs": 20,
+        "workers": 20,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.9021724159820379,
+          "std": 0.396205423350006,
+          "se": 0.039620542335000605
+        },
+        "cumulative_reward": {
+          "mean": 703.7474812905883,
+          "std": 8.39956948322013,
+          "se": 0.8399569483220131
+        },
+        "elapsed_seconds": {
+          "mean": 1.2477007056602452,
+          "std": 0.3519341205890498,
+          "se": 0.035193412058904985
+        },
+        "running_maximum": {
+          "mean": 0.9868858350789185,
+          "std": 0.044963128942662196,
+          "se": 0.00449631289426622
+        },
+        "pull_counts": {
+          "mean": [
+            1985.96,
+            14.04
+          ],
+          "std": [
+            6.165921330878777,
+            6.1659213308787715
+          ],
+          "se": [
+            0.6165921330878776,
+            0.6165921330878772
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1985.96,
+          "std": 6.165921330878777,
+          "se": 0.6165921330878776
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "verified_simulation_revision": "a729fb1",
+  "fingerprint_schema": 1,
+  "statistics_sha256": "aa0631da96d4aee4444b0e456a6f0c9e5d0cc3636d7f8a0fa225e47117015c4a"
+}

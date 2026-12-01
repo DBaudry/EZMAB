@@ -1,0 +1,419 @@
+{
+  "case": {
+    "id": "clipped-mixture-4-companion-modes-diagnostic",
+    "locator": "Appendix G.1.2 Table 12: parameter-consistency diagnostic (B-CVTS only)",
+    "paper_horizon": 10000,
+    "paper_runs": 5000,
+    "problem": {
+      "objective": "cvar",
+      "alpha": 0.5,
+      "arms": [
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.2,
+                  "scale": 0.1
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.5,
+                  "scale": 0.1
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.1,
+                  "scale": 0.1
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.65,
+                  "scale": 0.1
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.3,
+                  "scale": 0.1
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.6,
+                  "scale": 0.1
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.4,
+                  "scale": 0.1
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.45,
+                  "scale": 0.1
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.5,
+          "anchor": 1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      }
+    ],
+    "notes": "Dedicated 100-run, full-10,000-pull check of the Table 12 parameter inconsistency. The paper lists all four named modes, including (0,1); the companion script replaces that arm with (.4,.45). This diagnostic tests each stated input without changing the primary paper-described cases.",
+    "diagnostic_for": "clipped-mixture-4-alpha-0.5"
+  },
+  "horizon": 10000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "18e5aa93acccf83a0a396841c1d5f7bde4acfd2b3b7f3109f249f590898cb134",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    17,
+    19,
+    20,
+    22,
+    25,
+    27,
+    30,
+    33,
+    36,
+    39,
+    43,
+    47,
+    52,
+    57,
+    63,
+    69,
+    75,
+    83,
+    91,
+    100,
+    109,
+    120,
+    131,
+    144,
+    158,
+    173,
+    190,
+    200,
+    208,
+    229,
+    251,
+    275,
+    300,
+    301,
+    331,
+    363,
+    398,
+    400,
+    436,
+    478,
+    500,
+    524,
+    575,
+    600,
+    630,
+    691,
+    700,
+    758,
+    800,
+    831,
+    900,
+    912,
+    1000,
+    1096,
+    1100,
+    1200,
+    1202,
+    1300,
+    1318,
+    1400,
+    1445,
+    1500,
+    1584,
+    1600,
+    1700,
+    1737,
+    1800,
+    1900,
+    1905,
+    2000,
+    2089,
+    2100,
+    2200,
+    2290,
+    2300,
+    2400,
+    2500,
+    2511,
+    2600,
+    2700,
+    2754,
+    2800,
+    2900,
+    3000,
+    3019,
+    3100,
+    3200,
+    3300,
+    3311,
+    3400,
+    3500,
+    3600,
+    3630,
+    3700,
+    3800,
+    3900,
+    3981,
+    4000,
+    4100,
+    4200,
+    4300,
+    4365,
+    4400,
+    4500,
+    4600,
+    4700,
+    4786,
+    4800,
+    4900,
+    5000,
+    5100,
+    5200,
+    5248,
+    5300,
+    5400,
+    5500,
+    5600,
+    5700,
+    5754,
+    5800,
+    5900,
+    6000,
+    6100,
+    6200,
+    6300,
+    6309,
+    6400,
+    6500,
+    6600,
+    6700,
+    6800,
+    6900,
+    6918,
+    7000,
+    7100,
+    7200,
+    7300,
+    7400,
+    7500,
+    7585,
+    7600,
+    7700,
+    7800,
+    7900,
+    8000,
+    8100,
+    8200,
+    8300,
+    8317,
+    8400,
+    8500,
+    8600,
+    8700,
+    8800,
+    8900,
+    9000,
+    9100,
+    9120,
+    9200,
+    9300,
+    9400,
+    9500,
+    9600,
+    9700,
+    9800,
+    9900,
+    10000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "B-CVTS",
+      "recipe": {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.5,
+          "anchor": 1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 0,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 8,
+        "workers": 8,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 21.564475508452137,
+          "std": 5.494352148764381,
+          "se": 0.5494352148764381
+        },
+        "cumulative_reward": {
+          "mean": 4249.990212087208,
+          "std": 11.226261998507189,
+          "se": 1.122626199850719
+        },
+        "elapsed_seconds": {
+          "mean": 12.228541276730684,
+          "std": 3.320126718020683,
+          "se": 0.3320126718020683
+        },
+        "running_maximum": {
+          "mean": 0.8680411109540485,
+          "std": 0.04106142555740406,
+          "se": 0.004106142555740406
+        },
+        "pull_counts": {
+          "mean": [
+            30.69,
+            38.45,
+            164.98,
+            9765.88
+          ],
+          "std": [
+            13.36337146717463,
+            15.357277089248592,
+            88.41419740647032,
+            89.10625594471384
+          ],
+          "se": [
+            1.336337146717463,
+            1.5357277089248593,
+            8.841419740647032,
+            8.910625594471384
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 9765.88,
+          "std": 89.10625594471384,
+          "se": 8.910625594471384
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "af1698ccc0aa4c1a6a3341f1ab08c00bd41048730fa40059e5fdba72bce0d6a0"
+}

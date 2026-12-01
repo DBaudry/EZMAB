@@ -1,0 +1,533 @@
+{
+  "case": {
+    "id": "truncated-gaussian-semi",
+    "locator": "Appendix F.3.1 Figure 9",
+    "paper_horizon": 10000,
+    "paper_runs": 50,
+    "problem": {
+      "arms": [
+        {
+          "distribution": "TruncatedGaussian",
+          "parameters": {
+            "loc": 0.6,
+            "scale": 0.6324555320336759,
+            "lower": "-inf",
+            "upper": 1
+          }
+        },
+        {
+          "distribution": "TruncatedGaussian",
+          "parameters": {
+            "loc": 0.5,
+            "scale": 0.4472135954999579,
+            "lower": "-inf",
+            "upper": 1
+          }
+        },
+        {
+          "distribution": "TruncatedGaussian",
+          "parameters": {
+            "loc": 0.5,
+            "scale": 0.6324555320336759,
+            "lower": "-inf",
+            "upper": 1
+          }
+        },
+        {
+          "distribution": "TruncatedGaussian",
+          "parameters": {
+            "loc": 0.4,
+            "scale": 0.4472135954999579,
+            "lower": "-inf",
+            "upper": 1
+          }
+        },
+        {
+          "distribution": "TruncatedGaussian",
+          "parameters": {
+            "loc": 0.4,
+            "scale": 0.6324555320336759,
+            "lower": "-inf",
+            "upper": 1
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "EmpiricalIMED",
+        "label": "IMED",
+        "parameters": {
+          "divergence": {
+            "component": "BoundedKinf",
+            "parameters": {
+              "support": {
+                "component": "UpperBoundedSupport",
+                "parameters": {}
+              }
+            }
+          }
+        }
+      },
+      {
+        "policy": "FIMED",
+        "label": "FIMED",
+        "parameters": {
+          "divergence": {
+            "component": "BoundedKinf",
+            "parameters": {
+              "support": {
+                "component": "UpperBoundedSupport",
+                "parameters": {}
+              }
+            }
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED",
+        "parameters": {
+          "variant": "reference",
+          "support": {
+            "component": "UpperBoundedSupport",
+            "parameters": {}
+          }
+        }
+      }
+    ],
+    "notes": " The original repetition count is not explicit for this panel; 50 is a nominal reference default, not a reported paper count."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "1d7acb1952862df8c00560f3648f0deb12abfaca6d69ecb14469747781f79f86",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "IMED",
+      "recipe": {
+        "policy": "EmpiricalIMED",
+        "label": "IMED",
+        "parameters": {
+          "divergence": {
+            "component": "BoundedKinf",
+            "parameters": {
+              "support": {
+                "component": "UpperBoundedSupport",
+                "parameters": {}
+              }
+            }
+          }
+        }
+      },
+      "index": 0,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 41.031432045214835,
+          "std": 14.32874908060903,
+          "se": 1.4328749080609031
+        },
+        "cumulative_reward": {
+          "mean": 738.7483860374851,
+          "std": 20.986058159465603,
+          "se": 2.09860581594656
+        },
+        "elapsed_seconds": {
+          "mean": 4.762965046101454,
+          "std": 1.5069400045469814,
+          "se": 0.15069400045469813
+        },
+        "running_maximum": {
+          "mean": 0.9991235374534125,
+          "std": 0.0010078844118193181,
+          "se": 0.00010078844118193182
+        },
+        "pull_counts": {
+          "mean": [
+            172.9,
+            1547.12,
+            76.22,
+            159.15,
+            44.61
+          ],
+          "std": [
+            113.23725874321038,
+            180.76567118451413,
+            49.75182449321875,
+            112.42374520024003,
+            24.73818256799955
+          ],
+          "se": [
+            11.323725874321038,
+            18.076567118451415,
+            4.975182449321875,
+            11.242374520024004,
+            2.473818256799955
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1547.12,
+          "std": 180.76567118451413,
+          "se": 18.076567118451415
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "FIMED",
+      "recipe": {
+        "policy": "FIMED",
+        "label": "FIMED",
+        "parameters": {
+          "divergence": {
+            "component": "BoundedKinf",
+            "parameters": {
+              "support": {
+                "component": "UpperBoundedSupport",
+                "parameters": {}
+              }
+            }
+          }
+        }
+      },
+      "index": 1,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 41.54077729290242,
+          "std": 16.52901590130351,
+          "se": 1.652901590130351
+        },
+        "cumulative_reward": {
+          "mean": 738.3642051180625,
+          "std": 22.174144123558374,
+          "se": 2.2174144123558372
+        },
+        "elapsed_seconds": {
+          "mean": 1.1230939915002092,
+          "std": 0.4092988534874152,
+          "se": 0.04092988534874152
+        },
+        "running_maximum": {
+          "mean": 0.9991192392968273,
+          "std": 0.001022166743812058,
+          "se": 0.00010221667438120581
+        },
+        "pull_counts": {
+          "mean": [
+            177.07,
+            1547.3,
+            77.71,
+            149.5,
+            48.42
+          ],
+          "std": [
+            137.6489646700893,
+            219.68349592957227,
+            45.661091232309076,
+            121.90139250619534,
+            27.282354529748137
+          ],
+          "se": [
+            13.76489646700893,
+            21.968349592957228,
+            4.566109123230907,
+            12.190139250619534,
+            2.728235452974814
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1547.3,
+          "std": 219.68349592957227,
+          "se": 21.968349592957228
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "OIMED",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED",
+        "parameters": {
+          "variant": "reference",
+          "support": {
+            "component": "UpperBoundedSupport",
+            "parameters": {}
+          }
+        }
+      },
+      "index": 2,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 54.008273539919465,
+          "std": 21.81572886393701,
+          "se": 2.181572886393701
+        },
+        "cumulative_reward": {
+          "mean": 725.8264893522726,
+          "std": 28.581818585422493,
+          "se": 2.8581818585422494
+        },
+        "elapsed_seconds": {
+          "mean": 0.8763942529603083,
+          "std": 0.2903914570259492,
+          "se": 0.029039145702594922
+        },
+        "running_maximum": {
+          "mean": 0.9990986171299664,
+          "std": 0.0010379163941148645,
+          "se": 0.00010379163941148646
+        },
+        "pull_counts": {
+          "mean": [
+            198.68,
+            1446.42,
+            109.06,
+            165.24,
+            80.6
+          ],
+          "std": [
+            154.85561081865973,
+            256.88523476133037,
+            51.809444948373894,
+            99.77086070824811,
+            32.73153732035107
+          ],
+          "se": [
+            15.485561081865972,
+            25.688523476133035,
+            5.180944494837389,
+            9.97708607082481,
+            3.2731537320351074
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1446.42,
+          "std": 256.88523476133037,
+          "se": 25.688523476133035
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "20a73a2ac42f95b308b2971a4a9ae5d6f7f0f0c4d8af22fe3a43d6a8b5d33112"
+}

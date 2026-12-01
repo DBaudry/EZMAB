@@ -622,7 +622,9 @@ def run_manifest(
 ):
     path = Path(path)
     manifest = json.loads(path.read_text())
-    output = Path(output) if output else ROOT / "results" / manifest["id"]
+    output = (
+        Path(output) if output else ROOT.parent / "outputs" / "papers" / manifest["id"]
+    )
     output.mkdir(parents=True, exist_ok=True)
     write_json(output / "manifest.json", manifest)
     rows = []

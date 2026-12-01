@@ -1,0 +1,1024 @@
+{
+  "case": {
+    "id": "extreme-8",
+    "locator": "Section 5 / Appendix D.3 Figure 12; Tables 17\u201318",
+    "paper_horizon": 50000,
+    "paper_runs": 10000,
+    "problem": {
+      "objective": "extreme",
+      "arms": [
+        {
+          "distribution": "GeneralizedNormal",
+          "parameters": {
+            "shape": 0.2
+          }
+        },
+        {
+          "distribution": "GeneralizedNormal",
+          "parameters": {
+            "shape": 0.4
+          }
+        },
+        {
+          "distribution": "GeneralizedNormal",
+          "parameters": {
+            "shape": 0.6000000000000001
+          }
+        },
+        {
+          "distribution": "GeneralizedNormal",
+          "parameters": {
+            "shape": 0.8
+          }
+        },
+        {
+          "distribution": "GeneralizedNormal",
+          "parameters": {
+            "shape": 1.0
+          }
+        },
+        {
+          "distribution": "GeneralizedNormal",
+          "parameters": {
+            "shape": 1.2000000000000002
+          }
+        },
+        {
+          "distribution": "GeneralizedNormal",
+          "parameters": {
+            "shape": 1.4000000000000001
+          }
+        },
+        {
+          "distribution": "GeneralizedNormal",
+          "parameters": {
+            "shape": 1.6
+          }
+        }
+      ],
+      "dominant_arm": 0
+    },
+    "policies": [
+      {
+        "policy": "ThresholdAscent",
+        "label": "ThresholdAscent",
+        "parameters": {
+          "top_count": 100,
+          "delta": 0.1
+        },
+        "tuning": "horizon"
+      },
+      {
+        "policy": "ExtremeHunter",
+        "label": "ExtremeHunter",
+        "parameters": {},
+        "tuning": "extreme_hunter"
+      },
+      {
+        "policy": "ExtremeETC",
+        "label": "ExtremeETC",
+        "parameters": {},
+        "tuning": "extreme_hunter"
+      },
+      {
+        "policy": "MaxMedian",
+        "label": "MaxMedian",
+        "parameters": {}
+      },
+      {
+        "policy": "QoMaxETC",
+        "label": "QoMax-ETC q=0.5",
+        "parameters": {
+          "quantile": 0.5
+        },
+        "tuning": "qomax_etc"
+      },
+      {
+        "policy": "QoMaxSDA",
+        "label": "QoMax-SDA q=0.5",
+        "parameters": {
+          "quantile": 0.5
+        },
+        "tuning": "qomax_sda"
+      },
+      {
+        "policy": "QoMaxETC",
+        "label": "QoMax-ETC q=0.9",
+        "parameters": {
+          "quantile": 0.9
+        },
+        "tuning": "qomax_etc"
+      },
+      {
+        "policy": "QoMaxSDA",
+        "label": "QoMax-SDA q=0.9",
+        "parameters": {
+          "quantile": 0.9
+        },
+        "tuning": "qomax_sda"
+      }
+    ],
+    "horizons": [
+      1000,
+      2500,
+      5000,
+      7500,
+      9000,
+      10000,
+      15000,
+      20000,
+      30000,
+      50000
+    ],
+    "notes": "Every ETC horizon is a fresh simulation, never a prefix of a differently tuned ETC run. Proxy extreme regret must be computed from an across-trajectory quantile, not a mean maximum."
+  },
+  "horizon": 1000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "8517731b26b7b4853a9f475f1384f491d523263445a1dcf3518ddcc82d573600",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "d9aaf3f787862d84afd1f109806aba1452cf8cba9f609e3b7cfe49a43ca5100c",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    22,
+    23,
+    25,
+    27,
+    29,
+    30,
+    31,
+    33,
+    36,
+    38,
+    40,
+    41,
+    44,
+    47,
+    50,
+    51,
+    54,
+    58,
+    60,
+    63,
+    67,
+    70,
+    72,
+    77,
+    80,
+    83,
+    89,
+    90,
+    95,
+    100,
+    102,
+    109,
+    110,
+    117,
+    120,
+    125,
+    130,
+    134,
+    140,
+    144,
+    150,
+    154,
+    160,
+    165,
+    170,
+    177,
+    180,
+    190,
+    200,
+    204,
+    210,
+    218,
+    220,
+    230,
+    234,
+    240,
+    250,
+    251,
+    260,
+    269,
+    270,
+    280,
+    288,
+    290,
+    300,
+    309,
+    310,
+    320,
+    330,
+    331,
+    340,
+    350,
+    354,
+    360,
+    370,
+    380,
+    390,
+    400,
+    407,
+    410,
+    420,
+    430,
+    436,
+    440,
+    450,
+    460,
+    467,
+    470,
+    480,
+    490,
+    500,
+    501,
+    510,
+    520,
+    530,
+    537,
+    540,
+    550,
+    560,
+    570,
+    575,
+    580,
+    590,
+    600,
+    610,
+    616,
+    620,
+    630,
+    640,
+    650,
+    660,
+    670,
+    680,
+    690,
+    700,
+    707,
+    710,
+    720,
+    730,
+    740,
+    750,
+    758,
+    760,
+    770,
+    780,
+    790,
+    800,
+    810,
+    812,
+    820,
+    830,
+    840,
+    850,
+    860,
+    870,
+    880,
+    890,
+    900,
+    910,
+    920,
+    930,
+    933,
+    940,
+    950,
+    960,
+    970,
+    980,
+    990,
+    1000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "ThresholdAscent",
+      "recipe": {
+        "policy": "ThresholdAscent",
+        "label": "ThresholdAscent",
+        "parameters": {
+          "top_count": 100,
+          "delta": 0.1
+        },
+        "tuning": "horizon"
+      },
+      "index": 0,
+      "runner_sha256": "8517731b26b7b4853a9f475f1384f491d523263445a1dcf3518ddcc82d573600",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 769004.2775296156,
+        "quantile": 0.6594404426725206,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": -211723.71069028406,
+          "std": 1442004.8739019707,
+          "se": 144200.48739019706
+        },
+        "elapsed_seconds": {
+          "mean": 0.3620221685098659,
+          "std": 0.12536321211796164,
+          "se": 0.012536321211796164
+        },
+        "running_maximum": {
+          "mean": 498144.55748243927,
+          "std": 390320.92598471005,
+          "se": 39032.092598471005
+        },
+        "pull_counts": {
+          "mean": [
+            485.8,
+            80.24,
+            72.4,
+            72.3,
+            72.32,
+            72.33,
+            72.31,
+            72.3
+          ],
+          "std": [
+            5.688904671695281,
+            11.51382129477789,
+            1.0540925533894603,
+            1.0588730430094635,
+            1.0335776837194321,
+            0.9954949025535502,
+            0.9815983667138783,
+            1.0492902844351994
+          ],
+          "se": [
+            0.5688904671695281,
+            1.1513821294777888,
+            0.10540925533894603,
+            0.10588730430094635,
+            0.10335776837194321,
+            0.09954949025535502,
+            0.09815983667138783,
+            0.10492902844351995
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 485.8,
+          "std": 5.688904671695281,
+          "se": 0.5688904671695281
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.32058984357761827
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "ExtremeHunter",
+      "recipe": {
+        "policy": "ExtremeHunter",
+        "label": "ExtremeHunter",
+        "parameters": {},
+        "tuning": "extreme_hunter"
+      },
+      "index": 1,
+      "runner_sha256": "8517731b26b7b4853a9f475f1384f491d523263445a1dcf3518ddcc82d573600",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 769004.2775296156,
+        "quantile": 0.6594404426725206,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": 19432.201148024047,
+          "std": 569109.343428552,
+          "se": 56910.9343428552
+        },
+        "elapsed_seconds": {
+          "mean": 0.10438502861914457,
+          "std": 0.03636089840923914,
+          "se": 0.0036360898409239137
+        },
+        "running_maximum": {
+          "mean": 247081.19478917978,
+          "std": 181412.12992689598,
+          "se": 18141.212992689598
+        },
+        "pull_counts": {
+          "mean": [
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "se": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 125.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.6414388420539818
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "ExtremeETC",
+      "recipe": {
+        "policy": "ExtremeETC",
+        "label": "ExtremeETC",
+        "parameters": {},
+        "tuning": "extreme_hunter"
+      },
+      "index": 2,
+      "runner_sha256": "8517731b26b7b4853a9f475f1384f491d523263445a1dcf3518ddcc82d573600",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 769004.2775296156,
+        "quantile": 0.6594404426725206,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": 19432.201148024047,
+          "std": 569109.343428552,
+          "se": 56910.9343428552
+        },
+        "elapsed_seconds": {
+          "mean": 0.10670676348992857,
+          "std": 0.04085447574838268,
+          "se": 0.004085447574838268
+        },
+        "running_maximum": {
+          "mean": 247081.19478917978,
+          "std": 181412.12992689598,
+          "se": 18141.212992689598
+        },
+        "pull_counts": {
+          "mean": [
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "se": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 125.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.6414388420539818
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "MaxMedian",
+      "recipe": {
+        "policy": "MaxMedian",
+        "label": "MaxMedian",
+        "parameters": {}
+      },
+      "index": 3,
+      "runner_sha256": "8517731b26b7b4853a9f475f1384f491d523263445a1dcf3518ddcc82d573600",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 769004.2775296156,
+        "quantile": 0.6594404426725206,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": 4858.6851966871145,
+          "std": 822293.1558627661,
+          "se": 82229.31558627661
+        },
+        "elapsed_seconds": {
+          "mean": 0.32995495605064207,
+          "std": 0.10636928292211024,
+          "se": 0.010636928292211025
+        },
+        "running_maximum": {
+          "mean": 136552.22165116936,
+          "std": 283148.73670270335,
+          "se": 28314.873670270335
+        },
+        "pull_counts": {
+          "mean": [
+            150.92,
+            95.96,
+            19.35,
+            34.08,
+            50.54,
+            117.21,
+            154.17,
+            377.77
+          ],
+          "std": [
+            304.83357539298197,
+            262.11513084555384,
+            73.8858490298967,
+            111.3393828877194,
+            129.0300583569424,
+            186.09985887890264,
+            198.45397680341637,
+            330.95142476737516
+          ],
+          "se": [
+            30.483357539298197,
+            26.211513084555385,
+            7.38858490298967,
+            11.13393828877194,
+            12.90300583569424,
+            18.609985887890264,
+            19.845397680341637,
+            33.095142476737514
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 150.92,
+          "std": 304.83357539298197,
+          "se": 30.483357539298197
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.962983300438384
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "QoMax-ETC q=0.5",
+      "recipe": {
+        "policy": "QoMaxETC",
+        "label": "QoMax-ETC q=0.5",
+        "parameters": {
+          "quantile": 0.5
+        },
+        "tuning": "qomax_etc"
+      },
+      "index": 4,
+      "runner_sha256": "8517731b26b7b4853a9f475f1384f491d523263445a1dcf3518ddcc82d573600",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 769004.2775296156,
+        "quantile": 0.6594404426725206,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": 19432.201148024047,
+          "std": 569109.343428552,
+          "se": 56910.9343428552
+        },
+        "elapsed_seconds": {
+          "mean": 0.10440732072092943,
+          "std": 0.040387468020264786,
+          "se": 0.004038746802026478
+        },
+        "running_maximum": {
+          "mean": 247081.19478917978,
+          "std": 181412.12992689598,
+          "se": 18141.212992689598
+        },
+        "pull_counts": {
+          "mean": [
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "se": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 125.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.6414388420539818
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "QoMax-SDA q=0.5",
+      "recipe": {
+        "policy": "QoMaxSDA",
+        "label": "QoMax-SDA q=0.5",
+        "parameters": {
+          "quantile": 0.5
+        },
+        "tuning": "qomax_sda"
+      },
+      "index": 5,
+      "runner_sha256": "8517731b26b7b4853a9f475f1384f491d523263445a1dcf3518ddcc82d573600",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 769004.2775296156,
+        "quantile": 0.6594404426725206,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": -148797.38462117073,
+          "std": 1423149.6657763228,
+          "se": 142314.9665776323
+        },
+        "elapsed_seconds": {
+          "mean": 0.3962601953301055,
+          "std": 0.1486071192292126,
+          "se": 0.01486071192292126
+        },
+        "running_maximum": {
+          "mean": 622880.4431394753,
+          "std": 490806.17478567676,
+          "se": 49080.61747856768
+        },
+        "pull_counts": {
+          "mean": [
+            614.77,
+            55.23,
+            55.0,
+            55.0,
+            55.0,
+            55.0,
+            55.0,
+            55.0
+          ],
+          "std": [
+            2.3000000000000025,
+            2.300000000000004,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "se": [
+            0.23000000000000026,
+            0.23000000000000037,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 614.77,
+          "std": 2.3000000000000025,
+          "se": 0.23000000000000026
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.23535411065458012
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "QoMax-ETC q=0.9",
+      "recipe": {
+        "policy": "QoMaxETC",
+        "label": "QoMax-ETC q=0.9",
+        "parameters": {
+          "quantile": 0.9
+        },
+        "tuning": "qomax_etc"
+      },
+      "index": 6,
+      "runner_sha256": "8517731b26b7b4853a9f475f1384f491d523263445a1dcf3518ddcc82d573600",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 769004.2775296156,
+        "quantile": 0.6594404426725206,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": 19432.201148024047,
+          "std": 569109.343428552,
+          "se": 56910.9343428552
+        },
+        "elapsed_seconds": {
+          "mean": 0.10631934666933375,
+          "std": 0.04635740191964855,
+          "se": 0.004635740191964855
+        },
+        "running_maximum": {
+          "mean": 247081.19478917978,
+          "std": 181412.12992689598,
+          "se": 18141.212992689598
+        },
+        "pull_counts": {
+          "mean": [
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0,
+            125.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "se": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 125.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.6414388420539818
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "QoMax-SDA q=0.9",
+      "recipe": {
+        "policy": "QoMaxSDA",
+        "label": "QoMax-SDA q=0.9",
+        "parameters": {
+          "quantile": 0.9
+        },
+        "tuning": "qomax_sda"
+      },
+      "index": 7,
+      "runner_sha256": "8517731b26b7b4853a9f475f1384f491d523263445a1dcf3518ddcc82d573600",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 769004.2775296156,
+        "quantile": 0.6594404426725206,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": -116339.63706367303,
+          "std": 1468886.118387945,
+          "se": 146888.6118387945
+        },
+        "elapsed_seconds": {
+          "mean": 0.4035094690906408,
+          "std": 0.1699190329890705,
+          "se": 0.016991903298907048
+        },
+        "running_maximum": {
+          "mean": 614818.9552606455,
+          "std": 481692.69483752473,
+          "se": 48169.269483752476
+        },
+        "pull_counts": {
+          "mean": [
+            615.0,
+            55.0,
+            55.0,
+            55.0,
+            55.0,
+            55.0,
+            55.0,
+            55.0
+          ],
+          "std": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "se": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 615.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.24843228506386228
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "ee2b1160e0cfca8f27d0424124a0d3e64f9633646de41653cf2b5b2975c79034"
+}

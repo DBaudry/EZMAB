@@ -1,0 +1,777 @@
+{
+  "case": {
+    "id": "bernoulli-center",
+    "locator": "Section 4 / Appendix F Figure 3",
+    "paper_horizon": 10000,
+    "paper_runs": 50,
+    "problem": {
+      "arms": [
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.3
+          }
+        },
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.4
+          }
+        },
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.45
+          }
+        },
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.5
+          }
+        },
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.52
+          }
+        },
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.55
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "UCB",
+        "label": "UCB",
+        "parameters": {
+          "exploration": 1.0
+        }
+      },
+      {
+        "policy": "NPTS",
+        "label": "NPTS",
+        "parameters": {}
+      },
+      {
+        "policy": "IMED",
+        "label": "IMED / IMED-kl",
+        "parameters": {
+          "divergence": {
+            "component": "BernoulliKL",
+            "parameters": {}
+          }
+        }
+      },
+      {
+        "policy": "OIMED",
+        "label": "OIMED",
+        "parameters": {
+          "variant": "reference"
+        }
+      },
+      {
+        "policy": "FIMED",
+        "label": "FIMED",
+        "parameters": {}
+      },
+      {
+        "policy": "KLUCB",
+        "label": "kl-UCB / KL-UCB",
+        "parameters": {
+          "divergence": {
+            "component": "BernoulliKL",
+            "parameters": {}
+          },
+          "schedule": {
+            "component": "LogExploration",
+            "parameters": {
+              "loglog": 3
+            }
+          }
+        }
+      }
+    ],
+    "notes": "The numerical supplement is used for reference-mode online conventions. Leader ties follow the paper highest-mean rule; a helper in the old numerical code instead selects the smallest mean. On binary observations empirical K-inf equals Bernoulli KL. Follow the paper\u2019s combined baseline entries and companion code using the closed-form Bernoulli divergence; six distinct policies are compared. Floating-point tie breaking need not match a redundant numerical empirical solve."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "6ea51d70b967be3010f97013a3e9a8c38ac3b5e4d499ec6d681f81bf6f2cbe0a",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "d0715574b22b1cabd05f2450cc74ec4c26df2db36d7bd412c9d156617ea62e6f",
+  "fingerprint_schema": 2,
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "UCB",
+      "recipe": {
+        "policy": "UCB",
+        "label": "UCB",
+        "parameters": {
+          "exploration": 1.0
+        }
+      },
+      "index": 0,
+      "runner_sha256": "4e196f6662a25584cfff0bf194fee77bd437f212821adb56de2ef56240be0ef1",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 104.50009999999956,
+          "std": 11.042890166175683,
+          "se": 1.1042890166175683
+        },
+        "cumulative_reward": {
+          "mean": 990.94,
+          "std": 25.738317934570045,
+          "se": 2.5738317934570043
+        },
+        "elapsed_seconds": {
+          "mean": 0.21425116545156925,
+          "std": 0.06925012363820578,
+          "se": 0.006925012363820577
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            92.95,
+            164.51,
+            234.18,
+            382.01,
+            468.92,
+            657.43
+          ],
+          "std": [
+            23.014872222855008,
+            46.0937768318703,
+            62.650123541761516,
+            93.52291298139325,
+            96.69275301101156,
+            121.11420897715355
+          ],
+          "se": [
+            2.301487222285501,
+            4.60937768318703,
+            6.265012354176152,
+            9.352291298139324,
+            9.669275301101155,
+            12.111420897715355
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 657.43,
+          "std": 121.11420897715355,
+          "se": 12.111420897715355
+        }
+      },
+      "reference_checks": [],
+      "reused_from": {
+        "fingerprint": "fbfa88c1e8573d3f5563eb22b740a0fea21fe4254e989bf01316ac9dc2f8b7f5",
+        "policy_index": 0,
+        "reason": "Match the paper\u2019s six-policy grouping; retain the identical closed-form policy run and rename its combined entry."
+      }
+    },
+    {
+      "label": "NPTS",
+      "recipe": {
+        "policy": "NPTS",
+        "label": "NPTS",
+        "parameters": {}
+      },
+      "index": 1,
+      "runner_sha256": "4e196f6662a25584cfff0bf194fee77bd437f212821adb56de2ef56240be0ef1",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 56.150000000000155,
+          "std": 19.170797552211475,
+          "se": 1.9170797552211476
+        },
+        "cumulative_reward": {
+          "mean": 1045.18,
+          "std": 31.292810675936412,
+          "se": 3.129281067593641
+        },
+        "elapsed_seconds": {
+          "mean": 1.4758633680797357,
+          "std": 0.39402400783996094,
+          "se": 0.039402400783996094
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            31.97,
+            69.68,
+            112.27,
+            246.58,
+            471.65,
+            1067.85
+          ],
+          "std": [
+            14.666291317511083,
+            40.401990150001375,
+            78.800201891758,
+            193.18987258313223,
+            364.81749623004043,
+            433.3433186495228
+          ],
+          "se": [
+            1.4666291317511084,
+            4.0401990150001375,
+            7.8800201891757995,
+            19.31898725831322,
+            36.48174962300404,
+            43.33433186495228
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1067.85,
+          "std": 433.3433186495228,
+          "se": 43.33433186495228
+        }
+      },
+      "reference_checks": [],
+      "reused_from": {
+        "fingerprint": "fbfa88c1e8573d3f5563eb22b740a0fea21fe4254e989bf01316ac9dc2f8b7f5",
+        "policy_index": 1,
+        "reason": "Match the paper\u2019s six-policy grouping; retain the identical closed-form policy run and rename its combined entry."
+      }
+    },
+    {
+      "label": "IMED / IMED-kl",
+      "recipe": {
+        "policy": "IMED",
+        "label": "IMED / IMED-kl",
+        "parameters": {
+          "divergence": {
+            "component": "BernoulliKL",
+            "parameters": {}
+          }
+        }
+      },
+      "index": 2,
+      "runner_sha256": "4e196f6662a25584cfff0bf194fee77bd437f212821adb56de2ef56240be0ef1",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 58.06690000000006,
+          "std": 18.8073988070887,
+          "se": 1.88073988070887
+        },
+        "cumulative_reward": {
+          "mean": 1043.14,
+          "std": 30.600396115479324,
+          "se": 3.0600396115479325
+        },
+        "elapsed_seconds": {
+          "mean": 0.3381816906205495,
+          "std": 0.12596776880997146,
+          "se": 0.012596776880997146
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            31.16,
+            64.61,
+            115.46,
+            295.14,
+            476.08,
+            1017.55
+          ],
+          "std": [
+            17.29174497974234,
+            40.30587470026591,
+            90.6428689802441,
+            197.72054659406174,
+            311.6410678192384,
+            408.65792602744216
+          ],
+          "se": [
+            1.729174497974234,
+            4.030587470026591,
+            9.06428689802441,
+            19.772054659406173,
+            31.16410678192384,
+            40.865792602744214
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1017.55,
+          "std": 408.65792602744216,
+          "se": 40.865792602744214
+        }
+      },
+      "reference_checks": [],
+      "reused_from": {
+        "fingerprint": "fbfa88c1e8573d3f5563eb22b740a0fea21fe4254e989bf01316ac9dc2f8b7f5",
+        "policy_index": 3,
+        "reason": "Match the paper\u2019s six-policy grouping; retain the identical closed-form policy run and rename its combined entry."
+      }
+    },
+    {
+      "label": "OIMED",
+      "recipe": {
+        "policy": "OIMED",
+        "label": "OIMED",
+        "parameters": {
+          "variant": "reference"
+        }
+      },
+      "index": 3,
+      "runner_sha256": "4e196f6662a25584cfff0bf194fee77bd437f212821adb56de2ef56240be0ef1",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 62.21430000000006,
+          "std": 23.084914889698908,
+          "se": 2.308491488969891
+        },
+        "cumulative_reward": {
+          "mean": 1038.39,
+          "std": 29.02903283739828,
+          "se": 2.902903283739828
+        },
+        "elapsed_seconds": {
+          "mean": 0.27985293779842324,
+          "std": 0.10077093428726516,
+          "se": 0.010077093428726517
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            55.61,
+            80.76,
+            113.55,
+            237.11,
+            432.91,
+            1080.06
+          ],
+          "std": [
+            24.91678879061994,
+            39.317439007404964,
+            61.25808542799089,
+            202.1944206385867,
+            388.87582331587026,
+            465.5551659312272
+          ],
+          "se": [
+            2.491678879061994,
+            3.9317439007404964,
+            6.125808542799089,
+            20.219442063858672,
+            38.887582331587026,
+            46.55551659312272
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1080.06,
+          "std": 465.5551659312272,
+          "se": 46.55551659312272
+        }
+      },
+      "reference_checks": [],
+      "reused_from": {
+        "fingerprint": "fbfa88c1e8573d3f5563eb22b740a0fea21fe4254e989bf01316ac9dc2f8b7f5",
+        "policy_index": 4,
+        "reason": "Match the paper\u2019s six-policy grouping; retain the identical closed-form policy run and rename its combined entry."
+      }
+    },
+    {
+      "label": "FIMED",
+      "recipe": {
+        "policy": "FIMED",
+        "label": "FIMED",
+        "parameters": {}
+      },
+      "index": 4,
+      "runner_sha256": "4e196f6662a25584cfff0bf194fee77bd437f212821adb56de2ef56240be0ef1",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 52.86170000000013,
+          "std": 17.420178074621163,
+          "se": 1.7420178074621162
+        },
+        "cumulative_reward": {
+          "mean": 1046.56,
+          "std": 27.784277219428624,
+          "se": 2.7784277219428626
+        },
+        "elapsed_seconds": {
+          "mean": 0.6877257187003852,
+          "std": 0.2972353764276986,
+          "se": 0.02972353764276986
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            30.7,
+            61.86,
+            104.22,
+            252.23,
+            429.14,
+            1121.85
+          ],
+          "std": [
+            19.076930909590594,
+            39.07181163763032,
+            75.30551645185633,
+            202.65858511598296,
+            291.9268283856644,
+            365.4834179383228
+          ],
+          "se": [
+            1.9076930909590595,
+            3.907181163763032,
+            7.530551645185634,
+            20.265858511598296,
+            29.19268283856644,
+            36.54834179383228
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1121.85,
+          "std": 365.4834179383228,
+          "se": 36.54834179383228
+        }
+      },
+      "reference_checks": [],
+      "reused_from": {
+        "fingerprint": "fbfa88c1e8573d3f5563eb22b740a0fea21fe4254e989bf01316ac9dc2f8b7f5",
+        "policy_index": 5,
+        "reason": "Match the paper\u2019s six-policy grouping; retain the identical closed-form policy run and rename its combined entry."
+      }
+    },
+    {
+      "label": "kl-UCB / KL-UCB",
+      "recipe": {
+        "policy": "KLUCB",
+        "label": "kl-UCB / KL-UCB",
+        "parameters": {
+          "divergence": {
+            "component": "BernoulliKL",
+            "parameters": {}
+          },
+          "schedule": {
+            "component": "LogExploration",
+            "parameters": {
+              "loglog": 3
+            }
+          }
+        }
+      },
+      "index": 5,
+      "runner_sha256": "4e196f6662a25584cfff0bf194fee77bd437f212821adb56de2ef56240be0ef1",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 16,
+        "workers": 16,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 81.10939999999977,
+          "std": 11.593736189351462,
+          "se": 1.1593736189351462
+        },
+        "cumulative_reward": {
+          "mean": 1018.72,
+          "std": 28.708595130090124,
+          "se": 2.8708595130090124
+        },
+        "elapsed_seconds": {
+          "mean": 4.652825853138784,
+          "std": 1.0767883979992847,
+          "se": 0.10767883979992847
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            58.79,
+            111.42,
+            180.66,
+            349.17,
+            472.48,
+            827.48
+          ],
+          "std": [
+            23.18885791308255,
+            41.446370361729095,
+            62.94798558245443,
+            139.37421866429537,
+            166.19281001598745,
+            202.38329870806928
+          ],
+          "se": [
+            2.3188857913082552,
+            4.1446370361729095,
+            6.294798558245443,
+            13.937421866429537,
+            16.619281001598743,
+            20.23832987080693
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 827.48,
+          "std": 202.38329870806928,
+          "se": 20.23832987080693
+        }
+      },
+      "reference_checks": [],
+      "reused_from": {
+        "fingerprint": "fbfa88c1e8573d3f5563eb22b740a0fea21fe4254e989bf01316ac9dc2f8b7f5",
+        "policy_index": 6,
+        "reason": "Match the paper\u2019s six-policy grouping; retain the identical closed-form policy run and rename its combined entry."
+      }
+    }
+  ],
+  "complete": true,
+  "statistics_sha256": "d3884f62dad4fe03912611a3ce2b0e2778ef30e8420b67267cd8b9b842f7ffc4",
+  "provenance": "Retained six fully completed 100-run batches; omitted redundant generic empirical baselines as in the companion Bernoulli scripts. Original source artifact fingerprint retained per policy."
+}

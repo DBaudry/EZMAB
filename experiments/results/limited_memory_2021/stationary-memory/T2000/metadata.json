@@ -1,0 +1,515 @@
+{
+  "case": {
+    "id": "stationary-memory",
+    "locator": "Section 5 Figure 3; Table 1 storage discussion",
+    "paper_horizon": 10000,
+    "paper_runs": 2000,
+    "problem": {
+      "arms": [
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.05
+          }
+        },
+        {
+          "distribution": "Bernoulli",
+          "parameters": {
+            "p": 0.15
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "LBSDA",
+        "label": "LB-SDA",
+        "parameters": {}
+      },
+      {
+        "policy": "LimitedMemorySDA",
+        "label": "LB-SDA-LM",
+        "parameters": {
+          "memory": {
+            "component": "LogPower",
+            "parameters": {
+              "power": 2,
+              "offset": 50
+            }
+          }
+        },
+        "tuning": "limited_memory"
+      },
+      {
+        "policy": "BernoulliThompsonSampling",
+        "label": "TS",
+        "parameters": {
+          "star": false
+        }
+      },
+      {
+        "policy": "KLUCB",
+        "label": "kl-UCB",
+        "parameters": {
+          "divergence": {
+            "component": "BernoulliKL",
+            "parameters": {}
+          }
+        }
+      }
+    ]
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "e5435ed671cbc88cabbbf8ce6181f1b5fb2e4a59b45221ac91173df4e0c4c9e4",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "LB-SDA",
+      "recipe": {
+        "policy": "LBSDA",
+        "label": "LB-SDA",
+        "parameters": {}
+      },
+      "index": 0,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 7.591999999999988,
+          "std": 3.5580519014389465,
+          "se": 0.35580519014389467
+        },
+        "cumulative_reward": {
+          "mean": 290.68,
+          "std": 16.4248395284506,
+          "se": 1.64248395284506
+        },
+        "elapsed_seconds": {
+          "mean": 0.14225538919999964,
+          "std": 0.05539785925469866,
+          "se": 0.005539785925469866
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            75.92,
+            1924.08
+          ],
+          "std": [
+            35.5805190143895,
+            35.580519014389516
+          ],
+          "se": [
+            3.55805190143895,
+            3.558051901438952
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1924.08,
+          "std": 35.580519014389516,
+          "se": 3.558051901438952
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "LB-SDA-LM",
+      "recipe": {
+        "policy": "LimitedMemorySDA",
+        "label": "LB-SDA-LM",
+        "parameters": {
+          "memory": {
+            "component": "LogPower",
+            "parameters": {
+              "power": 2,
+              "offset": 50
+            }
+          }
+        },
+        "tuning": "limited_memory"
+      },
+      "index": 1,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 8.901,
+          "std": 7.177257783647594,
+          "se": 0.7177257783647594
+        },
+        "cumulative_reward": {
+          "mean": 289.3,
+          "std": 17.337120798326275,
+          "se": 1.7337120798326275
+        },
+        "elapsed_seconds": {
+          "mean": 0.17625962293925113,
+          "std": 0.06902835893135954,
+          "se": 0.0069028358931359545
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            89.01,
+            1910.99
+          ],
+          "std": [
+            71.77257783647548,
+            71.77257783647548
+          ],
+          "se": [
+            7.177257783647548,
+            7.177257783647548
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1910.99,
+          "std": 71.77257783647548,
+          "se": 7.177257783647548
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "TS",
+      "recipe": {
+        "policy": "BernoulliThompsonSampling",
+        "label": "TS",
+        "parameters": {
+          "star": false
+        }
+      },
+      "index": 2,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 7.062999999999991,
+          "std": 2.9090820864765106,
+          "se": 0.29090820864765105
+        },
+        "cumulative_reward": {
+          "mean": 291.79,
+          "std": 15.769997726151653,
+          "se": 1.5769997726151652
+        },
+        "elapsed_seconds": {
+          "mean": 0.16497872279025613,
+          "std": 0.058981015584645385,
+          "se": 0.005898101558464539
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            70.63,
+            1929.37
+          ],
+          "std": [
+            29.0908208647652,
+            29.090820864765217
+          ],
+          "se": [
+            2.90908208647652,
+            2.9090820864765217
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1929.37,
+          "std": 29.090820864765217,
+          "se": 2.9090820864765217
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "kl-UCB",
+      "recipe": {
+        "policy": "KLUCB",
+        "label": "kl-UCB",
+        "parameters": {
+          "divergence": {
+            "component": "BernoulliKL",
+            "parameters": {}
+          }
+        }
+      },
+      "index": 3,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 9.825999999999986,
+          "std": 4.413652373344241,
+          "se": 0.44136523733442407
+        },
+        "cumulative_reward": {
+          "mean": 288.75,
+          "std": 16.343765994062903,
+          "se": 1.6343765994062902
+        },
+        "elapsed_seconds": {
+          "mean": 1.7496044720802457,
+          "std": 0.5014899290245105,
+          "se": 0.05014899290245105
+        },
+        "running_maximum": {
+          "mean": 1.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "pull_counts": {
+          "mean": [
+            98.26,
+            1901.74
+          ],
+          "std": [
+            44.136523733442445,
+            44.13652373344244
+          ],
+          "se": [
+            4.413652373344244,
+            4.413652373344243
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1901.74,
+          "std": 44.13652373344244,
+          "se": 4.413652373344243
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "4b53fb2f42cb20986954eb03337c3cbece1ecafc5589153d2596a27046baf8a3"
+}

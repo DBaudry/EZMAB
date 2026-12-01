@@ -77,14 +77,19 @@ def _paper_reports(directory, manifests, all_runs, comparisons):
             "",
             "These results combine every saved review and matched-horizon run. Completion records execution; the assessment separately evaluates agreement with published results.",
             "",
-            "| Case | T | Repetitions | Completed policies | Execution |",
-            "| --- | ---: | ---: | ---: | --- |",
+            "| Case | T | Repetitions | Completed policies | Execution | Curves |",
+            "| --- | ---: | ---: | ---: | --- | --- |",
         ]
         for case, path, run in saved:
             relative = path.parent.relative_to(output).as_posix()
             completed = sum(r["status"] == "completed" for r in run["policies"])
+            plot = (
+                f"[SVG]({relative}/curves.svg)"
+                if path.with_name("curves.svg").exists()
+                else "—"
+            )
             lines.append(
-                f"| [{case['id']}]({relative}/metadata.json) | {run['horizon']} | {run['runs']} | {completed}/{len(case['policies'])} | {'complete' if run['complete'] else 'incomplete'} |"
+                f"| [{case['id']}]({relative}/metadata.json) | {run['horizon']} | {run['runs']} | {completed}/{len(case['policies'])} | {'complete' if run['complete'] else 'incomplete'} | {plot} |"
             )
         counts = Counter(c["status"] for c in comparisons if c["paper"] == paper)
         lines += [
@@ -111,6 +116,7 @@ def assess(directory):
         [],
     )
     final_statistics = []
+    parameter_checks, prefix_checks = [], []
     for paper, manifest in manifests.items():
         for case in manifest["cases"]:
             record = {
@@ -122,7 +128,10 @@ def assess(directory):
             if case.get("blocked"):
                 cases.append({**record, "status": "blocked", "reason": case["blocked"]})
                 continue
-            files = sorted((directory / paper / case["id"]).glob("T*/metadata.json"))
+            files = sorted(
+                (directory / paper / case["id"]).glob("T*/metadata.json"),
+                key=lambda path: int(path.parent.name[1:]),
+            )
             runs = [json.loads(p.read_text()) for p in files]
             if not runs:
                 cases.append({**record, "status": "missing", "reason": "No saved run."})
@@ -161,10 +170,11 @@ def assess(directory):
                         )
                     continue  # First policy is still running; metadata precedes results.
                 # Evaluate only targets actually represented by a stored checkpoint.
+                target_case = case.get("diagnostic_for", case["id"])
                 applicable = [
                     r
                     for r in targets
-                    if r["paper"] == paper and r["case"] == case["id"]
+                    if r["paper"] == paper and r["case"] == target_case
                 ]
                 with np.load(
                     path.with_name("statistics.npz"), allow_pickle=False
@@ -214,7 +224,49 @@ def assess(directory):
                             check.update(
                                 run_horizon=run["horizon"], run_repetitions=run["runs"]
                             )
-                            comparisons.append(check)
+                            if "diagnostic_for" in case:
+                                original = next(
+                                    c
+                                    for c in manifest["cases"]
+                                    if c["id"] == target_case
+                                )
+                                check.update(
+                                    diagnostic_case=case["id"],
+                                    same_problem_as_paper=case["problem"]
+                                    == original["problem"],
+                                )
+                                parameter_checks.append(check)
+                            else:
+                                comparisons.append(check)
+                        if (
+                            paper
+                            in {"sda_2020", "cvar_2021", "fast_nonparametric_2023"}
+                            and "diagnostic_for" not in case
+                            and row["recipe"].get("tuning")
+                            not in {"horizon", "nonstationary", "revenue"}
+                        ):
+                            for reference in applicable:
+                                metric = reference.get("metric", "pseudo_regret")
+                                if metric != "pseudo_regret":
+                                    continue
+                                if (
+                                    reference["policy"] != row["label"]
+                                    or reference["horizon"] <= run["horizon"]
+                                ):
+                                    continue
+                                estimate = float(stats[metric]["mean"][-1])
+                                if estimate > reference["mean"]:
+                                    prefix_checks.append(
+                                        {
+                                            **reference,
+                                            "run_horizon": run["horizon"],
+                                            "estimate": estimate,
+                                            "monte_carlo_se": float(
+                                                stats[metric]["se"][-1]
+                                            ),
+                                            "note": "A shorter prefix already exceeds the later printed mean. This is a consistency screen, not a matched-horizon test; it assumes identical inputs and an unchanged anytime policy. Published variance may be unavailable.",
+                                        }
+                                    )
                     # The unit of paired uncertainty is one independently seeded
                     # problem/trajectory, not individual pulls within a trajectory.
                     completed = [
@@ -319,6 +371,23 @@ def assess(directory):
         if key not in unique or score > unique[key][0]:
             unique[key] = (score, row)
     comparisons = [r for _, r in unique.values()]
+    prefix_unique = {}
+    for row in prefix_checks:
+        key = (
+            row["paper"],
+            row["case"],
+            row["policy"],
+            row["horizon"],
+            row.get("metric", "pseudo_regret"),
+        )
+        if key in unique and unique[key][1]["status"] != "not_comparable_horizon":
+            continue
+        if (
+            key not in prefix_unique
+            or row["run_horizon"] > prefix_unique[key]["run_horizon"]
+        ):
+            prefix_unique[key] = row
+    prefix_checks = list(prefix_unique.values())
     failures = [
         {
             "paper": p,
@@ -337,6 +406,8 @@ def assess(directory):
         "paired_comparisons": paired,
         "failure_rate_checks": failure_rates,
         "diagnostic_checks": diagnostics,
+        "parameter_checks": parameter_checks,
+        "prefix_consistency_checks": prefix_checks,
         "execution_failures": failures,
         "counts": {
             "case_status": dict(Counter(c["status"] for c in cases)),
@@ -440,6 +511,35 @@ def assess(directory):
         lines.append(
             "No matched table entry exceeds the descriptive tolerance among the entries with published uncertainty."
         )
+    if prefix_checks or parameter_checks:
+        lines += [
+            "",
+            "## Input and solver consistency checks",
+            "",
+            "A shortened curve can still expose a discrepancy if it already exceeds a later printed cumulative regret. This screen assumes unchanged inputs and policy tuning; it is not a matched-horizon test.",
+            "",
+            "| Case / policy | Review T / mean ± SE | Later paper T / mean |",
+            "| --- | --- | --- |",
+        ]
+        for r in prefix_checks:
+            lines.append(
+                f"| {r['paper']}/{r['case']} / {r['policy']} | {r['run_horizon']} / {r['estimate']:.3f} ± {r['monte_carlo_se']:.3f} | {r['horizon']} / {r['mean']} |"
+            )
+        lines += [
+            "",
+            "Dedicated full-horizon parameter diagnostics:",
+            "",
+            "| Diagnostic | Same problem as paper prose | Paper target | Estimate ± SE | Descriptive comparison |",
+            "| --- | --- | ---: | --- | --- |",
+        ]
+        for r in parameter_checks:
+            lines.append(
+                f"| {r['diagnostic_case']} | {r['same_problem_as_paper']} | {r['mean']} | {r.get('estimate',float('nan')):.3f} ± {r.get('monte_carlo_se',float('nan')):.3f} | {r['status']} |"
+            )
+        lines += [
+            "",
+            "The differing-input diagnostic cannot establish agreement with the prose's experiment. See [findings](FINDINGS.md) for the parameter discrepancy and the [deterministic confidence-solver counterexample](fast_nonparametric_2023/diagnostics/confidence-inversion.json).",
+        ]
     if diagnostics:
         lines += [
             "",

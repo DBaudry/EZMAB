@@ -190,6 +190,22 @@ def test_sgb_schedule_conventions_and_cvar_confidence_budget():
     )
     policy = MODELS.make_policy(cvar["policies"][1], cvar["problem"], 2000)
     assert policy.horizon == 10000 and not policy.clip_cdf
+    from scipy.integrate import quad
+    from experiments.benchmarks import sgb_two_arm_bound
+
+    eta, gap = 0.05, 0.1
+    c_eta = quad(lambda u: 2 * (1 - u) * np.exp(2 * eta * u), 0, 1)[0]
+    expected = np.log1p(4 * eta * gap * 20000) / (2 * eta) + gap / (
+        2 * eta * (gap - eta * c_eta)
+    )
+    assert sgb_two_arm_bound([20000], gap, eta)[0] == pytest.approx(expected)
+    with pytest.raises(ValueError, match="requires"):
+        sgb_two_arm_bound([20000], gap, 0.5)
+    from experiments.benchmarks import confidence_inversion_diagnostic
+
+    diagnostic = confidence_inversion_diagnostic()
+    assert diagnostic["converged_divergence"] == pytest.approx(diagnostic["level"])
+    assert diagnostic["companion_divergence"] > 4 * diagnostic["level"]
 
 
 def test_published_targets_resolve_to_real_cases_and_policy_labels():

@@ -1,0 +1,880 @@
+{
+  "case": {
+    "id": "small-alpha-mixture",
+    "locator": "Appendix G.1.2; Table 13",
+    "paper_horizon": 10000,
+    "paper_runs": 5000,
+    "problem": {
+      "objective": "cvar",
+      "alpha": 0.01,
+      "arms": [
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.3,
+                  "scale": 0.05
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.6,
+                  "scale": 0.05
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.25,
+                  "scale": 0.05
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.65,
+                  "scale": 0.05
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.3,
+                  "scale": 0.06
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.6,
+                  "scale": 0.06
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.25,
+                  "scale": 0.06
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.65,
+                  "scale": 0.06
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.3,
+                  "scale": 0.07
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.6,
+                  "scale": 0.07
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.25,
+                  "scale": 0.07
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.65,
+                  "scale": 0.07
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.01,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.01,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.01,
+          "anchor": 1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      }
+    ],
+    "checkpoints": [
+      1000,
+      5000,
+      10000
+    ],
+    "references": [
+      {
+        "policy": "U-UCB",
+        "horizon": 1000,
+        "mean": 49.1,
+        "std": 0.3,
+        "runs": 5000,
+        "locator": "Table 13",
+        "rounding": 0.1
+      },
+      {
+        "policy": "U-UCB",
+        "horizon": 5000,
+        "mean": 245,
+        "std": 1.1,
+        "runs": 5000,
+        "locator": "Table 13",
+        "rounding": 0.1
+      },
+      {
+        "policy": "U-UCB",
+        "horizon": 10000,
+        "mean": 489.1,
+        "std": 2.2,
+        "runs": 5000,
+        "locator": "Table 13",
+        "rounding": 0.1
+      },
+      {
+        "policy": "CVaR-UCB",
+        "horizon": 1000,
+        "mean": 53.2,
+        "std": 5.6,
+        "runs": 5000,
+        "locator": "Table 13",
+        "rounding": 0.1
+      },
+      {
+        "policy": "CVaR-UCB",
+        "horizon": 5000,
+        "mean": 263.2,
+        "std": 24.7,
+        "runs": 5000,
+        "locator": "Table 13",
+        "rounding": 0.1
+      },
+      {
+        "policy": "CVaR-UCB",
+        "horizon": 10000,
+        "mean": 518.4,
+        "std": 45,
+        "runs": 5000,
+        "locator": "Table 13",
+        "rounding": 0.1
+      },
+      {
+        "policy": "B-CVTS",
+        "horizon": 1000,
+        "mean": 18,
+        "std": 37,
+        "runs": 5000,
+        "locator": "Table 13",
+        "rounding": 0.1
+      },
+      {
+        "policy": "B-CVTS",
+        "horizon": 5000,
+        "mean": 35.5,
+        "std": 51,
+        "runs": 5000,
+        "locator": "Table 13",
+        "rounding": 0.1
+      },
+      {
+        "policy": "B-CVTS",
+        "horizon": 10000,
+        "mean": 41,
+        "std": 66,
+        "runs": 5000,
+        "locator": "Table 13",
+        "rounding": 0.1
+      }
+    ]
+  },
+  "horizon": 10000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "5793e5f5bcbb399793491f5b2177722f00523a29da3a6921cc10e55de5e29e6b",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    17,
+    19,
+    20,
+    22,
+    25,
+    27,
+    30,
+    33,
+    36,
+    39,
+    43,
+    47,
+    52,
+    57,
+    63,
+    69,
+    75,
+    83,
+    91,
+    100,
+    109,
+    120,
+    131,
+    144,
+    158,
+    173,
+    190,
+    200,
+    208,
+    229,
+    251,
+    275,
+    300,
+    301,
+    331,
+    363,
+    398,
+    400,
+    436,
+    478,
+    500,
+    524,
+    575,
+    600,
+    630,
+    691,
+    700,
+    758,
+    800,
+    831,
+    900,
+    912,
+    1000,
+    1096,
+    1100,
+    1200,
+    1202,
+    1300,
+    1318,
+    1400,
+    1445,
+    1500,
+    1584,
+    1600,
+    1700,
+    1737,
+    1800,
+    1900,
+    1905,
+    2000,
+    2089,
+    2100,
+    2200,
+    2290,
+    2300,
+    2400,
+    2500,
+    2511,
+    2600,
+    2700,
+    2754,
+    2800,
+    2900,
+    3000,
+    3019,
+    3100,
+    3200,
+    3300,
+    3311,
+    3400,
+    3500,
+    3600,
+    3630,
+    3700,
+    3800,
+    3900,
+    3981,
+    4000,
+    4100,
+    4200,
+    4300,
+    4365,
+    4400,
+    4500,
+    4600,
+    4700,
+    4786,
+    4800,
+    4900,
+    5000,
+    5100,
+    5200,
+    5248,
+    5300,
+    5400,
+    5500,
+    5600,
+    5700,
+    5754,
+    5800,
+    5900,
+    6000,
+    6100,
+    6200,
+    6300,
+    6309,
+    6400,
+    6500,
+    6600,
+    6700,
+    6800,
+    6900,
+    6918,
+    7000,
+    7100,
+    7200,
+    7300,
+    7400,
+    7500,
+    7585,
+    7600,
+    7700,
+    7800,
+    7900,
+    8000,
+    8100,
+    8200,
+    8300,
+    8317,
+    8400,
+    8500,
+    8600,
+    8700,
+    8800,
+    8900,
+    9000,
+    9100,
+    9120,
+    9200,
+    9300,
+    9400,
+    9500,
+    9600,
+    9700,
+    9800,
+    9900,
+    10000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "U-UCB",
+      "recipe": {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.01,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 0,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 6,
+        "workers": 6,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 489.10432553260296,
+          "std": 0.27173274250690843,
+          "se": 0.027173274250690844
+        },
+        "cumulative_reward": {
+          "mean": 4501.432099322191,
+          "std": 18.191973836716716,
+          "se": 1.8191973836716717
+        },
+        "elapsed_seconds": {
+          "mean": 19.880164828080595,
+          "std": 4.551854195613342,
+          "se": 0.4551854195613342
+        },
+        "running_maximum": {
+          "mean": 0.8781680217149673,
+          "std": 0.02455365986931187,
+          "se": 0.002455365986931187
+        },
+        "pull_counts": {
+          "mean": [
+            1688.93,
+            1666.21,
+            1677.55,
+            1655.83,
+            1666.48,
+            1645.0
+          ],
+          "std": [
+            2.5435797569170058,
+            2.4875244275740855,
+            2.854643567766365,
+            2.885193829596797,
+            3.2519768657469794,
+            3.39637358595216
+          ],
+          "se": [
+            0.2543579756917006,
+            0.24875244275740854,
+            0.2854643567766365,
+            0.2885193829596797,
+            0.32519768657469794,
+            0.33963735859521604
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1688.93,
+          "std": 2.5435797569170058,
+          "se": 0.2543579756917006
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "U-UCB",
+          "horizon": 1000,
+          "mean": 49.1,
+          "std": 0.3,
+          "runs": 5000,
+          "locator": "Table 13",
+          "rounding": 0.1,
+          "estimate": 49.08266897111061,
+          "monte_carlo_se": 0.003927950799726803,
+          "status": "within_3_combined_se",
+          "combined_se": 0.005781764219083517,
+          "note": "Descriptive 3-SE check, not an equivalence test or a multiple-comparison guarantee."
+        },
+        {
+          "policy": "U-UCB",
+          "horizon": 5000,
+          "mean": 245,
+          "std": 1.1,
+          "runs": 5000,
+          "locator": "Table 13",
+          "rounding": 0.1,
+          "estimate": 244.90384010365014,
+          "monte_carlo_se": 0.013805601431683042,
+          "status": "within_3_combined_se",
+          "combined_se": 0.02079890936781275,
+          "note": "Descriptive 3-SE check, not an equivalence test or a multiple-comparison guarantee."
+        },
+        {
+          "policy": "U-UCB",
+          "horizon": 10000,
+          "mean": 489.1,
+          "std": 2.2,
+          "runs": 5000,
+          "locator": "Table 13",
+          "rounding": 0.1,
+          "estimate": 489.10432553260296,
+          "monte_carlo_se": 0.027173274250690844,
+          "status": "within_3_combined_se",
+          "combined_se": 0.04130843537951127,
+          "note": "Descriptive 3-SE check, not an equivalence test or a multiple-comparison guarantee."
+        }
+      ]
+    },
+    {
+      "label": "CVaR-UCB",
+      "recipe": {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.01,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 1,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 6,
+        "workers": 6,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 518.0346074202708,
+          "std": 44.84563420689003,
+          "se": 4.484563420689003
+        },
+        "cumulative_reward": {
+          "mean": 4501.498394323188,
+          "std": 17.847955510355423,
+          "se": 1.7847955510355422
+        },
+        "elapsed_seconds": {
+          "mean": 14.333955174759904,
+          "std": 2.9609013071838683,
+          "se": 0.29609013071838686
+        },
+        "running_maximum": {
+          "mean": 0.8791664504615784,
+          "std": 0.02457704858763981,
+          "se": 0.0024577048587639807
+        },
+        "pull_counts": {
+          "mean": [
+            1299.87,
+            1043.81,
+            1802.73,
+            1611.61,
+            2291.0,
+            1950.98
+          ],
+          "std": [
+            503.5085718428156,
+            437.6978039421236,
+            606.8250185443189,
+            620.8442751933884,
+            762.385397912037,
+            532.4228208877041
+          ],
+          "se": [
+            50.350857184281566,
+            43.76978039421236,
+            60.68250185443189,
+            62.08442751933884,
+            76.23853979120369,
+            53.24228208877041
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1299.87,
+          "std": 503.5085718428156,
+          "se": 50.350857184281566
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "CVaR-UCB",
+          "horizon": 1000,
+          "mean": 53.2,
+          "std": 5.6,
+          "runs": 5000,
+          "locator": "Table 13",
+          "rounding": 0.1,
+          "estimate": 52.22204970792226,
+          "monte_carlo_se": 0.5411550168826033,
+          "status": "within_3_combined_se",
+          "combined_se": 0.5469193288751191,
+          "note": "Descriptive 3-SE check, not an equivalence test or a multiple-comparison guarantee."
+        },
+        {
+          "policy": "CVaR-UCB",
+          "horizon": 5000,
+          "mean": 263.2,
+          "std": 24.7,
+          "runs": 5000,
+          "locator": "Table 13",
+          "rounding": 0.1,
+          "estimate": 263.79389651632414,
+          "monte_carlo_se": 2.4406078633950825,
+          "status": "within_3_combined_se",
+          "combined_se": 2.465478603205858,
+          "note": "Descriptive 3-SE check, not an equivalence test or a multiple-comparison guarantee."
+        },
+        {
+          "policy": "CVaR-UCB",
+          "horizon": 10000,
+          "mean": 518.4,
+          "std": 45,
+          "runs": 5000,
+          "locator": "Table 13",
+          "rounding": 0.1,
+          "estimate": 518.0346074202708,
+          "monte_carlo_se": 4.484563420689003,
+          "status": "within_3_combined_se",
+          "combined_se": 4.529493246951788,
+          "note": "Descriptive 3-SE check, not an equivalence test or a multiple-comparison guarantee."
+        }
+      ]
+    },
+    {
+      "label": "B-CVTS",
+      "recipe": {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.01,
+          "anchor": 1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 2,
+      "runner_sha256": "7431faa8040ac6d1f737a97651dbf0f8549a98c612515fbbf18123167241fcf9",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 6,
+        "workers": 6,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 38.07643161689958,
+          "std": 14.154256641273873,
+          "se": 1.4154256641273872
+        },
+        "cumulative_reward": {
+          "mean": 4500.950697826045,
+          "std": 15.262224241520368,
+          "se": 1.5262224241520368
+        },
+        "elapsed_seconds": {
+          "mean": 23.12978483917017,
+          "std": 3.5300627244621685,
+          "se": 0.35300627244621685
+        },
+        "running_maximum": {
+          "mean": 0.811254522137132,
+          "std": 0.024467989473071286,
+          "se": 0.0024467989473071286
+        },
+        "pull_counts": {
+          "mean": [
+            9012.42,
+            96.65,
+            563.28,
+            60.92,
+            223.11,
+            43.62
+          ],
+          "std": [
+            415.77152768356234,
+            65.77085643015116,
+            345.09963661516537,
+            48.976118690849745,
+            141.92876965776054,
+            27.889674422515927
+          ],
+          "se": [
+            41.577152768356235,
+            6.577085643015115,
+            34.50996366151654,
+            4.897611869084974,
+            14.192876965776055,
+            2.7889674422515927
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 9012.42,
+          "std": 415.77152768356234,
+          "se": 41.577152768356235
+        }
+      },
+      "reference_checks": [
+        {
+          "policy": "B-CVTS",
+          "horizon": 1000,
+          "mean": 18,
+          "std": 37,
+          "runs": 5000,
+          "locator": "Table 13",
+          "rounding": 0.1,
+          "estimate": 17.796058859060903,
+          "monte_carlo_se": 0.6525107940499872,
+          "status": "within_3_combined_se",
+          "combined_se": 0.8364032139774122,
+          "note": "Descriptive 3-SE check, not an equivalence test or a multiple-comparison guarantee."
+        },
+        {
+          "policy": "B-CVTS",
+          "horizon": 5000,
+          "mean": 35.5,
+          "std": 51,
+          "runs": 5000,
+          "locator": "Table 13",
+          "rounding": 0.1,
+          "estimate": 33.058799640846665,
+          "monte_carlo_se": 1.3216170807260432,
+          "status": "within_3_combined_se",
+          "combined_se": 1.5056133992718146,
+          "note": "Descriptive 3-SE check, not an equivalence test or a multiple-comparison guarantee."
+        },
+        {
+          "policy": "B-CVTS",
+          "horizon": 10000,
+          "mean": 41,
+          "std": 66,
+          "runs": 5000,
+          "locator": "Table 13",
+          "rounding": 0.1,
+          "estimate": 38.07643161689958,
+          "monte_carlo_se": 1.4154256641273872,
+          "status": "within_3_combined_se",
+          "combined_se": 1.6954733293893052,
+          "note": "Descriptive 3-SE check, not an equivalence test or a multiple-comparison guarantee."
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "9f0b5b833e6a2cf8c66ed3e2c52ef153dd81c4340bff018988224cdeae55eacc"
+}

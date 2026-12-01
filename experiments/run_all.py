@@ -13,7 +13,9 @@ from experiments._runner import run_manifest
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output", type=Path, default=Path(__file__).parent / "results"
+        "--output",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "outputs" / "papers",
     )
     parser.add_argument("--runs", type=int, default=100)
     parser.add_argument("--jobs", type=int, default=-1)

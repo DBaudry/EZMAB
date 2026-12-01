@@ -1,0 +1,3 @@
+# Review generated scientific figures as images rather than XML path dumps.
+experiments/results/**/*.svg -diff linguist-generated=true
+experiments/results/**/*.csv text eol=lf

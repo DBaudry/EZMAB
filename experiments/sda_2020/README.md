@@ -52,3 +52,5 @@ Every row identifies its source display. Distribution illustrations and theoreti
 ## Saved results
 
 Each case/horizon produces `statistics.npz` and `metadata.json`, plus `curves.svg` when plotting is enabled. Arrays retain pointwise means, sample standard deviations/standard errors, nine trajectory quantiles, final per-run values and all run seeds. Recipe settings, original/effective budgets, software versions and source hashes are recorded. The parent writes a `summary.json` and `REPORT.md` containing execution failures and matched-horizon reference checks. See [the common methodology](../README.md).
+
+[Saved review results](../results/sda_2020/REPORT.md) · [Cross-paper findings](../results/FINDINGS.md)

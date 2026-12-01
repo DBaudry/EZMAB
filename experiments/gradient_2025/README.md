@@ -56,6 +56,13 @@ the assessment additionally compares the two-arm Figure 1 failure fraction at
 T=20,000 when that full-horizon run is available. A 100-run sample cannot estimate
 the smallest published failure probabilities precisely.
 
+For the two main cases, `endpoint-diagnostics.svg` includes the mean and dashed
+10–90% trajectory quantiles on a linear time axis. The two-arm plot adds the
+explicit Theorem 1 bound for the smallest learning rate. The ten-arm histogram
+adds the paper's inverse-learning-rate reference markers, calibrated from the
+smallest-rate mean. Histograms use normalized empirical densities. These markers
+are visual comparators rather than estimated asymptotic rates.
+
 After the full two-arm T=20,000 case has completed, reproduce all three rows of
 the Figure 1 failure table with:
 
@@ -69,3 +76,5 @@ It adds no independent samples. Integer pull counts avoid rounding errors at
 the paper's regret threshold.
 
 Each case/horizon produces `statistics.npz` and `metadata.json`, plus `curves.svg` when plotting is enabled. Arrays retain pointwise means, sample standard deviations/standard errors, nine trajectory quantiles, final per-run values and all run seeds. Recipe settings, original/effective budgets, software versions and source hashes are recorded. The parent writes a `summary.json` and `REPORT.md` containing execution failures and matched-horizon reference checks. See [the common methodology](../README.md).
+
+[Saved review results](../results/gradient_2025/REPORT.md) · [Cross-paper findings](../results/FINDINGS.md)

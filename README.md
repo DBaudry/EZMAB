@@ -168,3 +168,5 @@ release tasks. Policy attribution is collected in the [bibliography](docs/refere
 [Experiments](experiments/README.md) organizes nine paper suites with parallel
 100-run review settings, portable aggregate statistics and explicit reproduction
 limits. The older engineering examples live in `experiments/validation/`.
+
+The [saved paper review](experiments/results/README.md) contains 100-run comparisons, figures and aggregated statistics. Read the [findings](experiments/results/FINDINGS.md) for confirmed checks, source inconsistencies and results that remain unverified.

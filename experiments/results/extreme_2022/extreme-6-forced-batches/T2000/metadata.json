@@ -1,0 +1,430 @@
+{
+  "case": {
+    "id": "extreme-6-forced-batches",
+    "locator": "Appendix D.3.1 additional forced-exploration comparison for Experiment 6",
+    "paper_horizon": 50000,
+    "paper_runs": 10000,
+    "problem": {
+      "objective": "extreme",
+      "arms": [
+        {
+          "distribution": "Pareto",
+          "parameters": {
+            "shape": 1.5
+          }
+        },
+        {
+          "distribution": "Pareto",
+          "parameters": {
+            "shape": 3
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "Dirac",
+                "parameters": {
+                  "value": 0
+                }
+              },
+              {
+                "distribution": "Pareto",
+                "parameters": {
+                  "shape": 1.1
+                }
+              }
+            ],
+            "weights": [
+              0.8,
+              0.2
+            ]
+          }
+        }
+      ],
+      "dominant_arm": 2,
+      "preparation": "qomax-forced-100"
+    },
+    "policies": [
+      {
+        "policy": "QoMaxSDA",
+        "label": "QoMax-SDA q=0.5",
+        "parameters": {
+          "quantile": 0.5
+        },
+        "tuning": "qomax_sda"
+      },
+      {
+        "policy": "QoMaxSDA",
+        "label": "QoMax-SDA q=0.9",
+        "parameters": {
+          "quantile": 0.9
+        },
+        "tuning": "qomax_sda"
+      }
+    ],
+    "horizons": [
+      1000,
+      2500,
+      5000,
+      7500,
+      9000,
+      10000,
+      15000,
+      20000,
+      30000,
+      50000
+    ],
+    "notes": "Minimum 100 observations per batch, gamma=2/3, q=.5/.9. The threshold is max(100,log(round)^1.5), equal to 100 throughout all published horizons. Short review budgets may end during forced exploration."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "f50628638623fb36ce1a32c146fc018552aef8dad7e5dc37d8d863811f9b9c73",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "3078017ebc33d359c71dbc7070eaa6ab82b39cbfc0e228886850f7b4ceddddf9",
+  "fingerprint": "fa9777534276f41eeba0016bf272acd10adaff1a3e24300c356e38444fb31ea9",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "QoMax-SDA q=0.5",
+      "recipe": {
+        "policy": "QoMaxSDA",
+        "label": "QoMax-SDA q=0.5",
+        "parameters": {
+          "quantile": 0.5
+        },
+        "tuning": "qomax_sda"
+      },
+      "index": 0,
+      "runner_sha256": "f50628638623fb36ce1a32c146fc018552aef8dad7e5dc37d8d863811f9b9c73",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 2437.531742328152,
+        "quantile": 0.9275250219674528,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 2,
+        "workers": 2,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": 3864.293260689862,
+          "std": 1849.6773585497149,
+          "se": 184.9677358549715
+        },
+        "elapsed_seconds": {
+          "mean": 0.258083293629461,
+          "std": 0.041538280112814255,
+          "se": 0.0041538280112814255
+        },
+        "running_maximum": {
+          "mean": 466.73202472254366,
+          "std": 1709.899302278239,
+          "se": 170.9899302278239
+        },
+        "pull_counts": {
+          "mean": [
+            666.24,
+            666.86,
+            666.9
+          ],
+          "std": [
+            6.396210999608691,
+            6.025233136023394,
+            6.191391873668902
+          ],
+          "se": [
+            0.6396210999608691,
+            0.6025233136023395,
+            0.6191391873668902
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 666.9,
+          "std": 6.191391873668902,
+          "se": 0.6191391873668902
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.7159283742063414
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "QoMax-SDA q=0.9",
+      "recipe": {
+        "policy": "QoMaxSDA",
+        "label": "QoMax-SDA q=0.9",
+        "parameters": {
+          "quantile": 0.9
+        },
+        "tuning": "qomax_sda"
+      },
+      "index": 1,
+      "runner_sha256": "f50628638623fb36ce1a32c146fc018552aef8dad7e5dc37d8d863811f9b9c73",
+      "extreme_benchmark": {
+        "expected_oracle_maximum": 2437.531742328152,
+        "quantile": 0.9275250219674528,
+        "note": "Final-horizon proxy, not mean-maximum regret; bootstrap intervals may be unstable for heavy tails at R=100."
+      },
+      "status": "completed",
+      "execution": {
+        "n_jobs": 2,
+        "workers": 2,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 0.0,
+          "std": 0.0,
+          "se": 0.0
+        },
+        "cumulative_reward": {
+          "mean": 3716.0943559428065,
+          "std": 670.7983518469773,
+          "se": 67.07983518469773
+        },
+        "elapsed_seconds": {
+          "mean": 0.23992343335892655,
+          "std": 0.04307553014861106,
+          "se": 0.004307553014861106
+        },
+        "running_maximum": {
+          "mean": 326.86093348158425,
+          "std": 547.3693673431358,
+          "se": 54.73693673431357
+        },
+        "pull_counts": {
+          "mean": [
+            666.36,
+            666.52,
+            667.12
+          ],
+          "std": [
+            6.352475060473632,
+            6.199511222180288,
+            6.059102843881029
+          ],
+          "se": [
+            0.6352475060473632,
+            0.6199511222180287,
+            0.6059102843881029
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 667.12,
+          "std": 6.059102843881029,
+          "se": 0.6059102843881029
+        },
+        "proxy_extreme_regret": {
+          "mean": 0.6657653971956219
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "8a2f5700dad466612180326a0b2a71abe531d1db12f32d6aeaf6bb95dfb2beb9"
+}

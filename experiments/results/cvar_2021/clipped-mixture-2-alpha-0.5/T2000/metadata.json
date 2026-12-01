@@ -1,0 +1,519 @@
+{
+  "case": {
+    "id": "clipped-mixture-2-alpha-0.5",
+    "locator": "Appendix G.1.2; Table 10; Figure 9",
+    "paper_horizon": 10000,
+    "paper_runs": 5000,
+    "problem": {
+      "objective": "cvar",
+      "alpha": 0.5,
+      "arms": [
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.2,
+                  "scale": 0.1
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.5,
+                  "scale": 0.1
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "distribution": "Mixture",
+          "parameters": {
+            "components": [
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.3,
+                  "scale": 0.1
+                }
+              },
+              {
+                "distribution": "ClippedGaussian",
+                "parameters": {
+                  "loc": 0.6,
+                  "scale": 0.1
+                }
+              }
+            ],
+            "weights": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.5,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.5,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.5,
+          "anchor": 1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      }
+    ],
+    "notes": "Experiment 4 follows the paper modes; an early script instead includes (.4,.45)."
+  },
+  "horizon": 2000,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "af4fdbcd0348efa0a73f4c14220191373ed01d18604fd641bd873ab8d5e2a920",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "fingerprint": "26ad0d3d06a1fd3279881c1e3c0dc8fdc9dda2c4e6de198ddd9eb77e8685bcaa",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    35,
+    38,
+    40,
+    41,
+    44,
+    48,
+    52,
+    56,
+    60,
+    65,
+    70,
+    76,
+    80,
+    82,
+    88,
+    95,
+    100,
+    103,
+    111,
+    120,
+    129,
+    139,
+    140,
+    150,
+    160,
+    162,
+    175,
+    180,
+    189,
+    200,
+    204,
+    220,
+    238,
+    240,
+    256,
+    260,
+    277,
+    280,
+    299,
+    300,
+    320,
+    322,
+    340,
+    348,
+    360,
+    375,
+    380,
+    400,
+    405,
+    420,
+    437,
+    440,
+    460,
+    471,
+    480,
+    500,
+    509,
+    520,
+    540,
+    549,
+    560,
+    580,
+    592,
+    600,
+    620,
+    639,
+    640,
+    660,
+    680,
+    690,
+    700,
+    720,
+    740,
+    744,
+    760,
+    780,
+    800,
+    803,
+    820,
+    840,
+    860,
+    866,
+    880,
+    900,
+    920,
+    935,
+    940,
+    960,
+    980,
+    1000,
+    1009,
+    1020,
+    1040,
+    1060,
+    1080,
+    1088,
+    1100,
+    1120,
+    1140,
+    1160,
+    1174,
+    1180,
+    1200,
+    1220,
+    1240,
+    1260,
+    1267,
+    1280,
+    1300,
+    1320,
+    1340,
+    1360,
+    1367,
+    1380,
+    1400,
+    1420,
+    1440,
+    1460,
+    1475,
+    1480,
+    1500,
+    1520,
+    1540,
+    1560,
+    1580,
+    1592,
+    1600,
+    1620,
+    1640,
+    1660,
+    1680,
+    1700,
+    1717,
+    1720,
+    1740,
+    1760,
+    1780,
+    1800,
+    1820,
+    1840,
+    1853,
+    1860,
+    1880,
+    1900,
+    1920,
+    1940,
+    1960,
+    1980,
+    2000
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "U-UCB",
+      "recipe": {
+        "policy": "BrownUCB",
+        "label": "U-UCB",
+        "parameters": {
+          "alpha": 0.5,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 0,
+      "status": "completed",
+      "execution": {
+        "n_jobs": 20,
+        "workers": 20,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 51.24706098947122,
+          "std": 3.72522175987031,
+          "se": 0.372522175987031
+        },
+        "cumulative_reward": {
+          "mean": 848.5421474702214,
+          "std": 9.858353060519867,
+          "se": 0.9858353060519868
+        },
+        "elapsed_seconds": {
+          "mean": 0.9241346629703184,
+          "std": 0.19684326315744338,
+          "se": 0.01968432631574434
+        },
+        "running_maximum": {
+          "mean": 0.9166528859797772,
+          "std": 0.03274737030467947,
+          "se": 0.0032747370304679465
+        },
+        "pull_counts": {
+          "mean": [
+            516.66,
+            1483.34
+          ],
+          "std": [
+            37.55675032466859,
+            37.5567503246686
+          ],
+          "se": [
+            3.755675032466859,
+            3.75567503246686
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1483.34,
+          "std": 37.5567503246686,
+          "se": 3.75567503246686
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "CVaR-UCB",
+      "recipe": {
+        "policy": "CVaRUCB",
+        "label": "CVaR-UCB",
+        "parameters": {
+          "alpha": 0.5,
+          "horizon": 10000,
+          "clip_cdf": false,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 1,
+      "status": "completed",
+      "execution": {
+        "n_jobs": 20,
+        "workers": 20,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 22.19357003908633,
+          "std": 4.208743549882911,
+          "se": 0.42087435498829107
+        },
+        "cumulative_reward": {
+          "mean": 877.7096891704014,
+          "std": 9.507179196216827,
+          "se": 0.9507179196216826
+        },
+        "elapsed_seconds": {
+          "mean": 0.6439694808992499,
+          "std": 0.11917626899417472,
+          "se": 0.011917626899417472
+        },
+        "running_maximum": {
+          "mean": 0.9171271111074346,
+          "std": 0.032689920319811716,
+          "se": 0.0032689920319811717
+        },
+        "pull_counts": {
+          "mean": [
+            223.75,
+            1776.25
+          ],
+          "std": [
+            42.43149559209312,
+            42.43149559209312
+          ],
+          "se": [
+            4.2431495592093125,
+            4.2431495592093125
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1776.25,
+          "std": 42.43149559209312,
+          "se": 4.2431495592093125
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "B-CVTS",
+      "recipe": {
+        "policy": "CVaRNPTS",
+        "label": "B-CVTS",
+        "parameters": {
+          "alpha": 0.5,
+          "anchor": 1,
+          "support": {
+            "component": "BoundedSupport",
+            "parameters": {
+              "lower": 0,
+              "upper": 1
+            }
+          }
+        }
+      },
+      "index": 2,
+      "status": "completed",
+      "execution": {
+        "n_jobs": 20,
+        "workers": 20,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 4.527984233672807,
+          "std": 2.427310578842802,
+          "se": 0.2427310578842802
+        },
+        "cumulative_reward": {
+          "mean": 895.4503439501588,
+          "std": 8.38989777409225,
+          "se": 0.838989777409225
+        },
+        "elapsed_seconds": {
+          "mean": 1.0470532911394548,
+          "std": 0.20841131144706657,
+          "se": 0.020841131144706655
+        },
+        "running_maximum": {
+          "mean": 0.9195662878690659,
+          "std": 0.03141055620194972,
+          "se": 0.003141055620194972
+        },
+        "pull_counts": {
+          "mean": [
+            45.65,
+            1954.35
+          ],
+          "std": [
+            24.471535722264367,
+            24.471535722264356
+          ],
+          "se": [
+            2.4471535722264366,
+            2.4471535722264357
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 1954.35,
+          "std": 24.471535722264356,
+          "se": 2.4471535722264357
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "verified_simulation_revision": "a729fb1",
+  "fingerprint_schema": 1,
+  "statistics_sha256": "196eafbb62292059e07c369a86d5bfea4822b190ec616c0999ac68d86a7a91d1"
+}

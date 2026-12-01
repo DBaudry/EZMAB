@@ -1,0 +1,113 @@
+policy,metric,coordinate,mean,std,se
+ThresholdAscent,pseudo_regret,0,0.0,0.0,0.0
+ThresholdAscent,cumulative_reward,0,-211723.71069028406,1442004.8739019707,144200.48739019706
+ThresholdAscent,elapsed_seconds,0,0.3620221685098659,0.12536321211796164,0.012536321211796164
+ThresholdAscent,running_maximum,0,498144.55748243927,390320.92598471005,39032.092598471005
+ThresholdAscent,pull_counts,0,485.8,5.688904671695281,0.5688904671695281
+ThresholdAscent,pull_counts,1,80.24,11.51382129477789,1.1513821294777888
+ThresholdAscent,pull_counts,2,72.4,1.0540925533894603,0.10540925533894603
+ThresholdAscent,pull_counts,3,72.3,1.0588730430094635,0.10588730430094635
+ThresholdAscent,pull_counts,4,72.32,1.0335776837194321,0.10335776837194321
+ThresholdAscent,pull_counts,5,72.33,0.9954949025535502,0.09954949025535502
+ThresholdAscent,pull_counts,6,72.31,0.9815983667138783,0.09815983667138783
+ThresholdAscent,pull_counts,7,72.3,1.0492902844351994,0.10492902844351995
+ThresholdAscent,best_arm_pulls,0,485.8,5.688904671695281,0.5688904671695281
+ThresholdAscent,proxy_extreme_regret,0,0.32058984357761827,nan,nan
+ExtremeHunter,pseudo_regret,0,0.0,0.0,0.0
+ExtremeHunter,cumulative_reward,0,19432.201148024047,569109.343428552,56910.9343428552
+ExtremeHunter,elapsed_seconds,0,0.10438502861914457,0.03636089840923914,0.0036360898409239137
+ExtremeHunter,running_maximum,0,247081.19478917978,181412.12992689598,18141.212992689598
+ExtremeHunter,pull_counts,0,125.0,0.0,0.0
+ExtremeHunter,pull_counts,1,125.0,0.0,0.0
+ExtremeHunter,pull_counts,2,125.0,0.0,0.0
+ExtremeHunter,pull_counts,3,125.0,0.0,0.0
+ExtremeHunter,pull_counts,4,125.0,0.0,0.0
+ExtremeHunter,pull_counts,5,125.0,0.0,0.0
+ExtremeHunter,pull_counts,6,125.0,0.0,0.0
+ExtremeHunter,pull_counts,7,125.0,0.0,0.0
+ExtremeHunter,best_arm_pulls,0,125.0,0.0,0.0
+ExtremeHunter,proxy_extreme_regret,0,0.6414388420539818,nan,nan
+ExtremeETC,pseudo_regret,0,0.0,0.0,0.0
+ExtremeETC,cumulative_reward,0,19432.201148024047,569109.343428552,56910.9343428552
+ExtremeETC,elapsed_seconds,0,0.10670676348992857,0.04085447574838268,0.004085447574838268
+ExtremeETC,running_maximum,0,247081.19478917978,181412.12992689598,18141.212992689598
+ExtremeETC,pull_counts,0,125.0,0.0,0.0
+ExtremeETC,pull_counts,1,125.0,0.0,0.0
+ExtremeETC,pull_counts,2,125.0,0.0,0.0
+ExtremeETC,pull_counts,3,125.0,0.0,0.0
+ExtremeETC,pull_counts,4,125.0,0.0,0.0
+ExtremeETC,pull_counts,5,125.0,0.0,0.0
+ExtremeETC,pull_counts,6,125.0,0.0,0.0
+ExtremeETC,pull_counts,7,125.0,0.0,0.0
+ExtremeETC,best_arm_pulls,0,125.0,0.0,0.0
+ExtremeETC,proxy_extreme_regret,0,0.6414388420539818,nan,nan
+MaxMedian,pseudo_regret,0,0.0,0.0,0.0
+MaxMedian,cumulative_reward,0,4858.6851966871145,822293.1558627661,82229.31558627661
+MaxMedian,elapsed_seconds,0,0.32995495605064207,0.10636928292211024,0.010636928292211025
+MaxMedian,running_maximum,0,136552.22165116936,283148.73670270335,28314.873670270335
+MaxMedian,pull_counts,0,150.92,304.83357539298197,30.483357539298197
+MaxMedian,pull_counts,1,95.96,262.11513084555384,26.211513084555385
+MaxMedian,pull_counts,2,19.35,73.8858490298967,7.38858490298967
+MaxMedian,pull_counts,3,34.08,111.3393828877194,11.13393828877194
+MaxMedian,pull_counts,4,50.54,129.0300583569424,12.90300583569424
+MaxMedian,pull_counts,5,117.21,186.09985887890264,18.609985887890264
+MaxMedian,pull_counts,6,154.17,198.45397680341637,19.845397680341637
+MaxMedian,pull_counts,7,377.77,330.95142476737516,33.095142476737514
+MaxMedian,best_arm_pulls,0,150.92,304.83357539298197,30.483357539298197
+MaxMedian,proxy_extreme_regret,0,0.962983300438384,nan,nan
+QoMax-ETC q=0.5,pseudo_regret,0,0.0,0.0,0.0
+QoMax-ETC q=0.5,cumulative_reward,0,19432.201148024047,569109.343428552,56910.9343428552
+QoMax-ETC q=0.5,elapsed_seconds,0,0.10440732072092943,0.040387468020264786,0.004038746802026478
+QoMax-ETC q=0.5,running_maximum,0,247081.19478917978,181412.12992689598,18141.212992689598
+QoMax-ETC q=0.5,pull_counts,0,125.0,0.0,0.0
+QoMax-ETC q=0.5,pull_counts,1,125.0,0.0,0.0
+QoMax-ETC q=0.5,pull_counts,2,125.0,0.0,0.0
+QoMax-ETC q=0.5,pull_counts,3,125.0,0.0,0.0
+QoMax-ETC q=0.5,pull_counts,4,125.0,0.0,0.0
+QoMax-ETC q=0.5,pull_counts,5,125.0,0.0,0.0
+QoMax-ETC q=0.5,pull_counts,6,125.0,0.0,0.0
+QoMax-ETC q=0.5,pull_counts,7,125.0,0.0,0.0
+QoMax-ETC q=0.5,best_arm_pulls,0,125.0,0.0,0.0
+QoMax-ETC q=0.5,proxy_extreme_regret,0,0.6414388420539818,nan,nan
+QoMax-SDA q=0.5,pseudo_regret,0,0.0,0.0,0.0
+QoMax-SDA q=0.5,cumulative_reward,0,-148797.38462117073,1423149.6657763228,142314.9665776323
+QoMax-SDA q=0.5,elapsed_seconds,0,0.3962601953301055,0.1486071192292126,0.01486071192292126
+QoMax-SDA q=0.5,running_maximum,0,622880.4431394753,490806.17478567676,49080.61747856768
+QoMax-SDA q=0.5,pull_counts,0,614.77,2.3000000000000025,0.23000000000000026
+QoMax-SDA q=0.5,pull_counts,1,55.23,2.300000000000004,0.23000000000000037
+QoMax-SDA q=0.5,pull_counts,2,55.0,0.0,0.0
+QoMax-SDA q=0.5,pull_counts,3,55.0,0.0,0.0
+QoMax-SDA q=0.5,pull_counts,4,55.0,0.0,0.0
+QoMax-SDA q=0.5,pull_counts,5,55.0,0.0,0.0
+QoMax-SDA q=0.5,pull_counts,6,55.0,0.0,0.0
+QoMax-SDA q=0.5,pull_counts,7,55.0,0.0,0.0
+QoMax-SDA q=0.5,best_arm_pulls,0,614.77,2.3000000000000025,0.23000000000000026
+QoMax-SDA q=0.5,proxy_extreme_regret,0,0.23535411065458012,nan,nan
+QoMax-ETC q=0.9,pseudo_regret,0,0.0,0.0,0.0
+QoMax-ETC q=0.9,cumulative_reward,0,19432.201148024047,569109.343428552,56910.9343428552
+QoMax-ETC q=0.9,elapsed_seconds,0,0.10631934666933375,0.04635740191964855,0.004635740191964855
+QoMax-ETC q=0.9,running_maximum,0,247081.19478917978,181412.12992689598,18141.212992689598
+QoMax-ETC q=0.9,pull_counts,0,125.0,0.0,0.0
+QoMax-ETC q=0.9,pull_counts,1,125.0,0.0,0.0
+QoMax-ETC q=0.9,pull_counts,2,125.0,0.0,0.0
+QoMax-ETC q=0.9,pull_counts,3,125.0,0.0,0.0
+QoMax-ETC q=0.9,pull_counts,4,125.0,0.0,0.0
+QoMax-ETC q=0.9,pull_counts,5,125.0,0.0,0.0
+QoMax-ETC q=0.9,pull_counts,6,125.0,0.0,0.0
+QoMax-ETC q=0.9,pull_counts,7,125.0,0.0,0.0
+QoMax-ETC q=0.9,best_arm_pulls,0,125.0,0.0,0.0
+QoMax-ETC q=0.9,proxy_extreme_regret,0,0.6414388420539818,nan,nan
+QoMax-SDA q=0.9,pseudo_regret,0,0.0,0.0,0.0
+QoMax-SDA q=0.9,cumulative_reward,0,-116339.63706367303,1468886.118387945,146888.6118387945
+QoMax-SDA q=0.9,elapsed_seconds,0,0.4035094690906408,0.1699190329890705,0.016991903298907048
+QoMax-SDA q=0.9,running_maximum,0,614818.9552606455,481692.69483752473,48169.269483752476
+QoMax-SDA q=0.9,pull_counts,0,615.0,0.0,0.0
+QoMax-SDA q=0.9,pull_counts,1,55.0,0.0,0.0
+QoMax-SDA q=0.9,pull_counts,2,55.0,0.0,0.0
+QoMax-SDA q=0.9,pull_counts,3,55.0,0.0,0.0
+QoMax-SDA q=0.9,pull_counts,4,55.0,0.0,0.0
+QoMax-SDA q=0.9,pull_counts,5,55.0,0.0,0.0
+QoMax-SDA q=0.9,pull_counts,6,55.0,0.0,0.0
+QoMax-SDA q=0.9,pull_counts,7,55.0,0.0,0.0
+QoMax-SDA q=0.9,best_arm_pulls,0,615.0,0.0,0.0
+QoMax-SDA q=0.9,proxy_extreme_regret,0,0.24843228506386228,nan,nan

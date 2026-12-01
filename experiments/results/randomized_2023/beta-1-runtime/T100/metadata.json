@@ -1,0 +1,293 @@
+{
+  "case": {
+    "id": "beta-1-runtime",
+    "locator": "Section 6 Table 1a",
+    "paper_horizon": 5000,
+    "paper_runs": 100,
+    "problem": {
+      "arms": [
+        {
+          "distribution": "Beta",
+          "parameters": {
+            "alpha": 1.0,
+            "beta": 1.0
+          }
+        },
+        {
+          "distribution": "Beta",
+          "parameters": {
+            "alpha": 2.0,
+            "beta": 3.0
+          }
+        }
+      ]
+    },
+    "policies": [
+      {
+        "policy": "NPTS",
+        "label": "NPTS",
+        "parameters": {}
+      },
+      {
+        "policy": "NPTSStar",
+        "label": "NPTS*",
+        "parameters": {}
+      }
+    ],
+    "horizons": [
+      100,
+      500,
+      1000,
+      2000,
+      5000
+    ],
+    "notes": "Instrumented per-trajectory times under parallel load; compare relative speed, not published milliseconds."
+  },
+  "horizon": 100,
+  "runs": 100,
+  "seed": 42,
+  "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.26.3",
+    "scipy": "1.14.1",
+    "ezmab": "0.2.0",
+    "implementation_sha256": "2b3038ae5d57add3292e68b0160324c02cd00e09c3653ec7b30fc12fb72e963c"
+  },
+  "simulation_sha256": "6b61fa2de272ad702fca96e2f772d745da61840391175788fc509a80b04f1096",
+  "fingerprint": "bab52669f95bda8fd36a99d199fc99c2d578f143c034450c92adbfe19d257b13",
+  "steps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "quantile_levels": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "policies": [
+    {
+      "label": "NPTS",
+      "recipe": {
+        "policy": "NPTS",
+        "label": "NPTS",
+        "parameters": {}
+      },
+      "index": 0,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 2.5309999999999997,
+          "std": 1.4452775763593886,
+          "se": 0.14452775763593886
+        },
+        "cumulative_reward": {
+          "mean": 47.4469634389763,
+          "std": 3.2471538655064505,
+          "se": 0.324715386550645
+        },
+        "elapsed_seconds": {
+          "mean": 0.040284999379655344,
+          "std": 0.009280554009137099,
+          "se": 0.0009280554009137099
+        },
+        "running_maximum": {
+          "mean": 0.9838942586098258,
+          "std": 0.021911118723276675,
+          "se": 0.0021911118723276675
+        },
+        "pull_counts": {
+          "mean": [
+            74.69,
+            25.31
+          ],
+          "std": [
+            14.452775763593902,
+            14.4527757635939
+          ],
+          "se": [
+            1.4452775763593901,
+            1.44527757635939
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 74.69,
+          "std": 14.452775763593902,
+          "se": 1.4452775763593901
+        }
+      },
+      "reference_checks": []
+    },
+    {
+      "label": "NPTS*",
+      "recipe": {
+        "policy": "NPTSStar",
+        "label": "NPTS*",
+        "parameters": {}
+      },
+      "index": 1,
+      "runner_sha256": "1484cb656ce1b20052a169525d5bbc9754206a15619f87cb19fbb4f9b45707d7",
+      "status": "completed",
+      "execution": {
+        "n_jobs": 4,
+        "workers": 4,
+        "executor": "joblib"
+      },
+      "final": {
+        "pseudo_regret": {
+          "mean": 2.292,
+          "std": 1.87803249721778,
+          "se": 0.187803249721778
+        },
+        "cumulative_reward": {
+          "mean": 47.704874154212455,
+          "std": 3.247811722020807,
+          "se": 0.3247811722020807
+        },
+        "elapsed_seconds": {
+          "mean": 0.03262074523081537,
+          "std": 0.005782439276727732,
+          "se": 0.0005782439276727732
+        },
+        "running_maximum": {
+          "mean": 0.9862069339912692,
+          "std": 0.01948907679232876,
+          "se": 0.0019489076792328758
+        },
+        "pull_counts": {
+          "mean": [
+            77.08,
+            22.92
+          ],
+          "std": [
+            18.78032497217782,
+            18.78032497217782
+          ],
+          "se": [
+            1.878032497217782,
+            1.878032497217782
+          ]
+        },
+        "best_arm_pulls": {
+          "mean": 77.08,
+          "std": 18.78032497217782,
+          "se": 1.878032497217782
+        }
+      },
+      "reference_checks": []
+    }
+  ],
+  "complete": true,
+  "fingerprint_schema": 2,
+  "statistics_sha256": "9be7990c1c24cdcf3d5ff9d9f277fe3a7c25ac3d5e02ab10877e7bac66e7d366"
+}
